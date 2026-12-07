@@ -397,7 +397,7 @@ h3 {
 .hero-top {
   display: flex;
   align-items: flex-end;
-  padding-bottom: 0;
+
   border-bottom: 1px solid var(--line);
   position: relative;
 }
@@ -1285,9 +1285,7 @@ html.lenis body {
 
 /* Hero illustration sizing on small screens */
 @media (max-width: 767px) {
-  .hero-top {
-    padding-bottom: 0;
-  }
+  .hero-top {}
   .hero-profile {
     gap: 0;
   }
