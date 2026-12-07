@@ -400,6 +400,7 @@ h3 {
 
   border-bottom: 1px solid var(--line);
   position: relative;
+  z-index: 2;
 }
 .hero-profile {
   display: flex;
@@ -417,6 +418,7 @@ h3 {
   position: relative;
   z-index: 2;
   margin-bottom: -10px;
+  transform: translateY(8px);
 }
 .hero-profile-image img {
   display: block;
@@ -448,6 +450,8 @@ h3 {
 }
 
 .hero-main {
+  position: relative;
+  z-index: 1;
   padding-top: 58px;
   padding-bottom: 64px;
 }
@@ -1293,6 +1297,7 @@ html.lenis body {
     width: 100px;
     height: 100px;
     margin-bottom: -9px;
+    transform: none;
   }
   .hero-profile-info {
     padding: 0 0 12px 18px;
