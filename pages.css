@@ -548,3 +548,89 @@ body.cs-body {
     min-height: 220px;
   }
 }
+
+
+/* =========================================================
+   TYPOGRAPHY SYSTEM — page-specific roles
+========================================================= */
+.page-header h1,
+.about-text-left h1,
+.projects-header-spacing h1,
+.cs-hero h1,
+.contact-page-header h1 {
+  font-family: var(--font-display);
+  font-size: var(--type-headline-display);
+  font-weight: 500;
+  line-height: var(--type-headline-display-line);
+  letter-spacing: -0.03em;
+}
+.exp-title,
+.cs-text-left h2,
+.cs-next h2,
+.bento-value {
+  font-family: var(--font-display);
+  font-size: var(--type-headline-md);
+  font-weight: 500;
+  line-height: var(--type-headline-md-line);
+  letter-spacing: -0.02em;
+}
+.about-text-left .signature {
+  font-family: var(--font-display);
+  font-size: var(--type-headline-sm);
+  font-weight: 500;
+  line-height: var(--type-headline-sm-line);
+  letter-spacing: -0.03em;
+}
+.page-header p.subtitle,
+.about-text-left p,
+.projects-header-spacing p.subtitle,
+.meta-col p,
+.cs-text-left p {
+  font-family: var(--font-body);
+  font-size: var(--type-body-md);
+  font-weight: 400;
+  line-height: var(--type-body-md-line);
+  letter-spacing: 0;
+}
+.cs-hero p,
+.contact-page-header p {
+  font-family: var(--font-body);
+  font-size: var(--type-body-lg);
+  font-weight: 400;
+  line-height: var(--type-body-lg-line);
+  letter-spacing: -0.02em;
+}
+.exp-detail {
+  font-family: var(--font-body);
+  font-size: var(--type-body-sm);
+  font-weight: 400;
+  line-height: var(--type-body-sm-line);
+  letter-spacing: 0;
+}
+.section-label,
+.exp-number,
+.cs-tags span,
+.meta-col h4,
+.cs-next span,
+.bento-label {
+  font-family: var(--font-label);
+  font-size: var(--type-label-sm);
+  font-weight: 500;
+  line-height: var(--type-label-sm-line);
+  letter-spacing: 0.06em;
+}
+@media (max-width: 640px) {
+  .page-header h1,
+  .about-text-left h1,
+  .projects-header-spacing h1,
+  .cs-hero h1,
+  .contact-page-header h1 {
+    font-size: clamp(34px, 8.5vw, var(--type-headline-display));
+  }
+  .exp-title,
+  .cs-text-left h2,
+  .cs-next h2,
+  .bento-value {
+    font-size: clamp(24px, 7vw, var(--type-headline-md));
+  }
+}
