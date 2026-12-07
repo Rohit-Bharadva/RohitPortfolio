@@ -1273,3 +1273,21 @@ html.lenis body {
   overflow: hidden;
 }
 
+
+
+/* Hero illustration sizing on small screens */
+@media (max-width: 767px) {
+  .hero-profile {
+    gap: 14px;
+  }
+  .hero-profile-image {
+    width: 92px;
+    height: 92px;
+  }
+  .hero-profile-info h2 {
+    font-size: 23px;
+  }
+  .hero-profile-info p {
+    font-size: 15px;
+  }
+}
