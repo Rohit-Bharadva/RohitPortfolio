@@ -55,33 +55,9 @@
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-soft: cubic-bezier(0.16, 0.84, 0.44, 1);
 
-  /* Typography families (custom font files can be added later) */
-  --font-display: "Söhne Kräftig", "Manrope", sans-serif;
-  --font-body: "Groww Sans Regular", "Manrope", sans-serif;
-  --font-label: "Groww Sans Medium", "Groww Sans Regular", "Manrope", sans-serif;
-  --font-mono: var(--font-label);
-
-  /* Typography scale */
-  --type-headline-display: 44px;
-  --type-headline-display-line: 1.15;
-  --type-headline-lg: 32px;
-  --type-headline-lg-line: 44.8px;
-  --type-headline-md: 28px;
-  --type-headline-md-line: 1.21;
-  --type-headline-sm: 21px;
-  --type-headline-sm-line: 29px;
-  --type-body-lg: 18px;
-  --type-body-lg-line: 27px;
-  --type-body-md: 16px;
-  --type-body-md-line: 24px;
-  --type-body-sm: 14px;
-  --type-body-sm-line: 20px;
-  --type-label-lg: 16px;
-  --type-label-lg-line: 24px;
-  --type-label-md: 14px;
-  --type-label-md-line: 20px;
-  --type-label-sm: 12px;
-  --type-label-sm-line: 16px;
+  --font-display: "Manrope", sans-serif;
+  --font-body: "Manrope", sans-serif;
+  --font-mono: "Manrope", sans-serif;
 }
 
 /* =========================================================
@@ -100,9 +76,8 @@ body {
   background: var(--bg);
   color: var(--ink);
   font-family: var(--font-body);
-  font-size: var(--type-body-md);
-  line-height: var(--type-body-md-line);
-  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.5;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
   position: relative;
@@ -1321,115 +1296,3 @@ html.lenis body {
   overflow: hidden;
 }
 
-
-/* =========================================================
-   TYPOGRAPHY SYSTEM — supplied type scale
-========================================================= */
-.hero-main h1 {
-  font-family: var(--font-display);
-  font-size: var(--type-headline-display);
-  font-weight: 500;
-  line-height: var(--type-headline-display-line);
-  letter-spacing: -0.03em;
-}
-.section-heading h2,
-.exp-section > h2,
-.about-copy h2,
-.contact-section h2 {
-  font-family: var(--font-display);
-  font-size: var(--type-headline-lg);
-  font-weight: 500;
-  line-height: var(--type-headline-lg-line);
-  letter-spacing: -0.03em;
-}
-.brand,
-.hero-profile-info h2,
-.project-info h3,
-.service-title,
-.exp-role h3,
-.approach-grid h3 {
-  font-family: var(--font-display);
-  font-size: var(--type-headline-sm);
-  font-weight: 500;
-  line-height: var(--type-headline-sm-line);
-  letter-spacing: -0.03em;
-}
-.exp-role h3 {
-  font-size: var(--type-headline-md);
-  line-height: var(--type-headline-md-line);
-  letter-spacing: -0.02em;
-}
-.hero-description,
-.service-cta p {
-  font-family: var(--font-body);
-  font-size: var(--type-body-lg);
-  font-weight: 400;
-  line-height: var(--type-body-lg-line);
-  letter-spacing: -0.02em;
-}
-.skills-intro p,
-.about-copy p {
-  font-family: var(--font-body);
-  font-size: var(--type-body-md);
-  font-weight: 400;
-  line-height: var(--type-body-md-line);
-  letter-spacing: 0;
-}
-.project-info p,
-.service-desc,
-.exp-role p,
-.approach-grid p {
-  font-family: var(--font-body);
-  font-size: var(--type-body-sm);
-  font-weight: 400;
-  line-height: var(--type-body-sm-line);
-  letter-spacing: 0;
-}
-.main-nav > a:not(.nav-cta),
-.text-link,
-.hero-profile-info p,
-.exp-role span,
-.exp-date,
-.contact-details {
-  font-family: var(--font-label);
-  font-size: var(--type-label-md);
-  font-weight: 500;
-  line-height: var(--type-label-md-line);
-  letter-spacing: 0.01em;
-}
-.nav-cta,
-.button {
-  font-family: var(--font-label);
-  font-size: var(--type-label-lg);
-  font-weight: 500;
-  line-height: var(--type-label-lg-line);
-  letter-spacing: 0;
-}
-.hero-status,
-.project-tags span,
-.tool-chip {
-  font-family: var(--font-label);
-  font-size: var(--type-label-sm);
-  font-weight: 500;
-  line-height: var(--type-label-sm-line);
-  letter-spacing: 0.06em;
-}
-.site-footer {
-  font-family: var(--font-label);
-  font-size: var(--type-label-sm);
-  font-weight: 500;
-  line-height: var(--type-label-sm-line);
-  letter-spacing: 0.06em;
-}
-@media (max-width: 640px) {
-  .hero-main h1 {
-    font-size: clamp(34px, 8.5vw, var(--type-headline-display));
-  }
-  .section-heading h2,
-  .exp-section > h2,
-  .about-copy h2,
-  .contact-section h2 {
-    font-size: clamp(26px, 7vw, var(--type-headline-lg));
-    line-height: 1.25;
-  }
-}
