@@ -407,8 +407,8 @@ h3 {
   gap: 0;
 }
 .hero-profile-image {
-  width: 160px;
-  height: 160px;
+  width: 180px;
+  height: 180px;
   flex-shrink: 0;
   display: grid;
   place-items: center;
