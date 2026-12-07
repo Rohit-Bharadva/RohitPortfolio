@@ -283,29 +283,7 @@ body::before {
 .mono {
   font-family: var(--font-mono);
 }
-mark.hl {
-  background: transparent;
-  color: inherit;
-  position: relative;
-  padding: 0 0.08em;
-}
-mark.hl::after {
-  content: "";
-  position: absolute;
-  left: -2%;
-  right: -2%;
-  bottom: 0.05em;
-  height: 0.34em;
-  background: var(--marker);
-  z-index: -1;
-  border-radius: 3px;
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 0.6s var(--ease-soft) 0.1s;
-}
-.reveal.is-visible mark.hl::after {
-  transform: scaleX(1);
-}
+
 
 /* =========================================================
    BUTTONS
