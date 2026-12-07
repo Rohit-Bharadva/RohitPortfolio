@@ -407,8 +407,8 @@ h3 {
   gap: 0;
 }
 .hero-profile-image {
-  width: 148px;
-  height: 148px;
+  width: 160px;
+  height: 160px;
   flex-shrink: 0;
   display: grid;
   place-items: center;
@@ -1290,9 +1290,9 @@ html.lenis body {
     gap: 0;
   }
   .hero-profile-image {
-    width: 92px;
-    height: 92px;
-    margin-bottom: -8px;
+    width: 100px;
+    height: 100px;
+    margin-bottom: -9px;
   }
   .hero-profile-info {
     padding: 0 0 12px 18px;
