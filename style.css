@@ -138,20 +138,28 @@ h3 {
 ========================================================= */
 .site-header {
   position: sticky;
-  top: 0;
+  top: 14px;
   z-index: 1000;
-  border-bottom: 1px solid var(--line);
-  background: rgba(245, 246, 248, 0.78);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  background: transparent;
+  border: 0;
 }
 .nav-wrap {
-  min-height: 76px;
+  position: relative;
+  width: min(calc(100% - 36px), 1320px);
+  min-height: 72px;
+  padding: 0 26px;
   display: flex;
   align-items: center;
   justify-content: space-between;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: var(--radius-pill);
+  background: rgba(20, 22, 27, 0.84);
+  box-shadow: 0 12px 34px rgba(20, 22, 27, 0.16);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
 }
 .brand {
+  color: #ffffff;
   font-family: var(--font-display);
   font-size: 21px;
   font-weight: 700;
@@ -167,7 +175,7 @@ h3 {
 }
 .main-nav > a:not(.nav-cta) {
   position: relative;
-  color: var(--ink-2);
+  color: rgba(255, 255, 255, 0.78);
   font-size: 13px;
   font-weight: 500;
   transition: color 0.3s var(--ease);
@@ -183,7 +191,7 @@ h3 {
   transition: width 0.35s var(--ease);
 }
 .main-nav > a:not(.nav-cta):hover {
-  color: var(--ink);
+  color: #ffffff;
 }
 .main-nav > a:not(.nav-cta):hover::after {
   width: 100%;
@@ -198,9 +206,9 @@ h3 {
   align-items: center;
   gap: 8px;
   padding: 10px 18px;
-  background: var(--ink);
-  color: var(--white);
-  border: 1px solid var(--ink);
+  background: #ffffff;
+  color: var(--ink);
+  border: 1px solid #ffffff;
   border-radius: var(--radius-pill);
   font-size: 13px;
   font-weight: 700;
@@ -210,6 +218,7 @@ h3 {
     box-shadow 0.3s var(--ease);
 }
 .nav-cta:hover {
+  color: #ffffff;
   background: var(--accent);
   border-color: var(--accent);
   transform: translateY(-2px);
@@ -224,15 +233,15 @@ h3 {
   justify-content: center;
   flex-direction: column;
   gap: 5px;
-  border: 1px solid var(--line-2);
+  border: 1px solid rgba(255, 255, 255, 0.35);
   border-radius: 50%;
-  background: var(--surface);
+  background: rgba(255, 255, 255, 0.08);
   cursor: pointer;
 }
 .menu-toggle span {
   width: 16px;
   height: 1.5px;
-  background: var(--ink);
+  background: #ffffff;
   transition:
     transform 0.3s var(--ease),
     opacity 0.3s var(--ease);
@@ -1156,31 +1165,37 @@ h3 {
     width: calc(100% - 32px);
   }
   .nav-wrap {
-    min-height: 66px;
+    width: calc(100% - 24px);
+    min-height: 64px;
+    padding: 0 18px;
   }
   .menu-toggle {
     display: flex;
   }
   .main-nav {
     position: absolute;
-    top: 66px;
+    top: calc(100% + 10px);
     left: 0;
     width: 100%;
     display: none;
     flex-direction: column;
     align-items: stretch;
     gap: 0;
-    padding: 16px;
-    background: var(--surface);
-    border-bottom: 1px solid var(--line);
-    box-shadow: var(--shadow-md);
+    padding: 16px 20px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 24px;
+    background: rgba(20, 22, 27, 0.94);
+    box-shadow: 0 16px 36px rgba(20, 22, 27, 0.2);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
   }
   .main-nav.is-open {
     display: flex;
   }
   .main-nav > a:not(.nav-cta) {
     padding: 14px 4px;
-    border-bottom: 1px solid var(--line);
+    color: rgba(255, 255, 255, 0.82);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
   }
   .main-nav .nav-cta {
     margin-top: 14px;
