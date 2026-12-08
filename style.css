@@ -155,10 +155,10 @@ h3 {
   justify-content: space-between;
   border: 1px solid var(--line);
   border-radius: 20px;
-  background: rgba(255, 255, 255, 0.92);
+  background: rgba(255, 255, 255, 0.72);
   box-shadow: 0 8px 24px rgba(20, 22, 27, 0.055);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(22px) saturate(150%);
+  -webkit-backdrop-filter: blur(22px) saturate(150%);
 }
 .brand {
   color: var(--ink);
@@ -1187,10 +1187,10 @@ h3 {
     padding: 16px 20px;
     border: 1px solid var(--line);
     border-radius: 18px;
-    background: rgba(255, 255, 255, 0.98);
+    background: rgba(255, 255, 255, 0.82);
     box-shadow: 0 12px 28px rgba(20, 22, 27, 0.08);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(22px) saturate(150%);
+    -webkit-backdrop-filter: blur(22px) saturate(150%);
   }
   .main-nav.is-open {
     display: flex;
