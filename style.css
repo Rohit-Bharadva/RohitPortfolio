@@ -431,7 +431,8 @@ h3 {
   align-self: flex-end;
   position: relative;
   z-index: 1;
-  padding: 0 0 20px 4px;
+  padding: 0 0 20px 28px;
+  transform: translateX(-24px);
 }
 .hero-profile-info h2 {
   margin-bottom: 8px;
