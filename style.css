@@ -611,18 +611,38 @@ h3 {
   gap: 20px;
   padding: 22px 0 8px;
 }
-.project-info::after {
-  content: "View case study  ↗";
-  flex-shrink: 0;
-  margin-bottom: 2px;
-  color: var(--accent);
-  font-size: 12px;
-  font-weight: 700;
-  white-space: nowrap;
+.project-info > div {
+  flex: 1;
+  min-width: 0;
+}
+.project-card-action {
+  width: 48px;
+  height: 48px;
+  flex: 0 0 48px;
+  display: grid;
+  place-items: center;
+  color: var(--ink);
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  transition:
+    color 0.35s var(--ease),
+    background 0.35s var(--ease),
+    border-color 0.35s var(--ease),
+    transform 0.35s var(--ease);
+}
+.project-card-action svg {
+  display: block;
   transition: transform 0.35s var(--ease);
 }
-.featured-card:hover .project-info::after {
-  transform: translate(3px, -2px);
+.featured-card:hover .project-card-action {
+  color: var(--accent-dark);
+  background: var(--accent-tint);
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+.featured-card:hover .project-card-action svg {
+  transform: translateX(2px);
 }
 .project-number {
   display: block;
@@ -643,36 +663,7 @@ h3 {
   line-height: 1.65;
   max-width: 440px;
 }
-.project-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  padding: 10px 0 0;
-}
-.project-tags span {
-  padding: 6px 12px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-pill);
-  font-size: 11.5px;
-  color: var(--ink-2);
-  font-family: var(--font-mono);
-  background: transparent;
-  transition:
-    border-color 0.7s var(--ease-soft),
-    color 0.7s var(--ease-soft),
-    background 0.7s var(--ease-soft);
-}
-.project-tags span:nth-child(2) {
-  transition-delay: 0.05s;
-}
-.project-tags span:nth-child(3) {
-  transition-delay: 0.1s;
-}
-.featured-card:hover .project-tags span {
-  border-color: var(--accent);
-  color: var(--accent-dark);
-  background: var(--accent-tint);
-}
+
 /* =========================================================
    SERVICES
 ========================================================= */
@@ -1267,16 +1258,15 @@ h3 {
     padding-top: 64px;
   }
   .project-info {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 10px;
+    flex-direction: row;
+    align-items: flex-end;
+    gap: 14px;
     padding-top: 18px;
   }
-  .project-info::after {
-    margin-top: 2px;
-  }
-  .project-tags {
-    padding-top: 10px;
+  .project-card-action {
+    width: 42px;
+    height: 42px;
+    flex-basis: 42px;
   }
   .exp-card {
     flex-direction: column;
