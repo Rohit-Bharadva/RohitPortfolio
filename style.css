@@ -605,45 +605,10 @@ h3 {
   transform: scale(1.035);
 }
 .project-info {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 20px;
+  display: block;
   padding: 22px 0 8px;
 }
-.project-info > div {
-  flex: 1;
-  min-width: 0;
-}
-.project-card-action {
-  width: 48px;
-  height: 48px;
-  flex: 0 0 48px;
-  display: grid;
-  place-items: center;
-  color: var(--ink);
-  background: var(--surface-2);
-  border: 1px solid var(--line);
-  border-radius: 50%;
-  transition:
-    color 0.35s var(--ease),
-    background 0.35s var(--ease),
-    border-color 0.35s var(--ease),
-    transform 0.35s var(--ease);
-}
-.project-card-action svg {
-  display: block;
-  transition: transform 0.35s var(--ease);
-}
-.featured-card:hover .project-card-action {
-  color: var(--accent-dark);
-  background: var(--accent-tint);
-  border-color: var(--accent);
-  transform: translateY(-2px);
-}
-.featured-card:hover .project-card-action svg {
-  transform: translateX(2px);
-}
+
 .project-number {
   display: block;
   margin-bottom: 12px;
@@ -1258,15 +1223,7 @@ h3 {
     padding-top: 64px;
   }
   .project-info {
-    flex-direction: row;
-    align-items: flex-end;
-    gap: 14px;
     padding-top: 18px;
-  }
-  .project-card-action {
-    width: 42px;
-    height: 42px;
-    flex-basis: 42px;
   }
   .exp-card {
     flex-direction: column;
