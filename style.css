@@ -145,21 +145,21 @@ h3 {
 }
 .nav-wrap {
   position: relative;
-  width: min(calc(100% - 36px), 1320px);
-  min-height: 72px;
+  width: min(calc(100% - 48px), var(--container));
+  min-height: 70px;
   padding: 0 26px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  border-radius: var(--radius-pill);
-  background: rgba(20, 22, 27, 0.84);
-  box-shadow: 0 12px 34px rgba(20, 22, 27, 0.16);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 8px 24px rgba(20, 22, 27, 0.055);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
 }
 .brand {
-  color: #ffffff;
+  color: var(--ink);
   font-family: var(--font-display);
   font-size: 21px;
   font-weight: 700;
@@ -175,7 +175,7 @@ h3 {
 }
 .main-nav > a:not(.nav-cta) {
   position: relative;
-  color: rgba(255, 255, 255, 0.78);
+  color: var(--ink-2);
   font-size: 13px;
   font-weight: 500;
   transition: color 0.3s var(--ease);
@@ -191,7 +191,7 @@ h3 {
   transition: width 0.35s var(--ease);
 }
 .main-nav > a:not(.nav-cta):hover {
-  color: #ffffff;
+  color: var(--accent);
 }
 .main-nav > a:not(.nav-cta):hover::after {
   width: 100%;
@@ -206,9 +206,9 @@ h3 {
   align-items: center;
   gap: 8px;
   padding: 10px 18px;
-  background: #ffffff;
-  color: var(--ink);
-  border: 1px solid #ffffff;
+  background: var(--ink);
+  color: var(--white);
+  border: 1px solid var(--ink);
   border-radius: var(--radius-pill);
   font-size: 13px;
   font-weight: 700;
@@ -218,7 +218,7 @@ h3 {
     box-shadow 0.3s var(--ease);
 }
 .nav-cta:hover {
-  color: #ffffff;
+  color: var(--white);
   background: var(--accent);
   border-color: var(--accent);
   transform: translateY(-2px);
@@ -233,15 +233,15 @@ h3 {
   justify-content: center;
   flex-direction: column;
   gap: 5px;
-  border: 1px solid rgba(255, 255, 255, 0.35);
+  border: 1px solid var(--line-2);
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.08);
+  background: var(--surface);
   cursor: pointer;
 }
 .menu-toggle span {
   width: 16px;
   height: 1.5px;
-  background: #ffffff;
+  background: var(--ink);
   transition:
     transform 0.3s var(--ease),
     opacity 0.3s var(--ease);
@@ -1165,16 +1165,17 @@ h3 {
     width: calc(100% - 32px);
   }
   .nav-wrap {
-    width: calc(100% - 24px);
+    width: calc(100% - 32px);
     min-height: 64px;
     padding: 0 18px;
+    border-radius: 18px;
   }
   .menu-toggle {
     display: flex;
   }
   .main-nav {
     position: absolute;
-    top: calc(100% + 10px);
+    top: calc(100% + 8px);
     left: 0;
     width: 100%;
     display: none;
@@ -1182,20 +1183,20 @@ h3 {
     align-items: stretch;
     gap: 0;
     padding: 16px 20px;
-    border: 1px solid rgba(255, 255, 255, 0.18);
-    border-radius: 24px;
-    background: rgba(20, 22, 27, 0.94);
-    box-shadow: 0 16px 36px rgba(20, 22, 27, 0.2);
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.98);
+    box-shadow: 0 12px 28px rgba(20, 22, 27, 0.08);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
   }
   .main-nav.is-open {
     display: flex;
   }
   .main-nav > a:not(.nav-cta) {
     padding: 14px 4px;
-    color: rgba(255, 255, 255, 0.82);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    color: var(--ink-2);
+    border-bottom: 1px solid var(--line);
   }
   .main-nav .nav-cta {
     margin-top: 14px;
