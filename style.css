@@ -70,7 +70,7 @@
 }
 html {
   scroll-behavior: auto;
-  overflow-x: hidden; /* Add this line to stop mobile horizontal scroll */
+  overflow-x: clip;
 }
 body {
   background: var(--bg);
@@ -79,7 +79,7 @@ body {
   font-size: 16px;
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
+  overflow-x: clip;
   position: relative;
 }
 img {
@@ -145,7 +145,9 @@ h3 {
 }
 .nav-wrap {
   position: relative;
-  width: min(calc(100% - 48px), var(--container));
+  width: calc(100% - var(--section-gutter) - var(--section-gutter));
+  max-width: none;
+  margin-inline: auto;
   min-height: 70px;
   padding: 0 26px;
   display: flex;
@@ -1165,7 +1167,7 @@ h3 {
     width: calc(100% - 32px);
   }
   .nav-wrap {
-    width: calc(100% - 32px);
+    width: calc(100% - var(--section-gutter) - var(--section-gutter));
     min-height: 64px;
     padding: 0 18px;
     border-radius: 18px;
