@@ -608,10 +608,11 @@ h3 {
   max-width: 70%;
   object-fit: cover;
   object-position: center top;
+  transform: translateY(12px);
   transform-origin: center top;
 }
 .featured-card:hover .project-visual--device img {
-  transform: translateY(-3px) scale(1.015);
+  transform: translateY(9px) scale(1.015);
 }
 .project-visual img {
   width: 100%;
