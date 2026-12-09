@@ -25,7 +25,7 @@
         <a href="index.html" class="brand" aria-label="Rohit Bharadva home">Rohit<span>.</span></a>
         <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false"><span></span><span></span></button>
         <nav class="main-nav" aria-label="Primary navigation">
-          <a href="Projects.html">Projects</a>
+          <a href="index.html#work">Projects</a>
           <a href="index.html#experience">Experience</a>
           <a href="AboutMe.html">About</a>
           <a href="Contact.html" class="nav-cta magnetic">Let's talk</a>
@@ -150,47 +150,45 @@
 
         <div class="cs-next reveal">
           <span>Next case study</span>
-          <h2 onclick="location.href='CaseStudy.html?project=collab-bro'">Collab Bro. &rarr;</h2>
+          <h2 onclick="location.href='CaseStudy.html?project=canadian-citizenship'">Canadian Citizenship Test-Prep App &rarr;</h2>
         </div>
       </article>
 
-      <!-- ============================ COLLAB BRO ============================ -->
-      <article id="collab-bro-content" class="project-content">
+      <!-- ============================ CANADIAN CITIZENSHIP TEST-PREP ============================ -->
+      <article id="canadian-citizenship-content" class="project-content">
         <section class="cs-hero reveal">
-          <h1>Collab Bro.</h1>
-          <p>Collaborative platform for brands and influencers to connect.</p>
-          <div class="cs-tags"><span>Collaboration</span><span>Influencer Marketing</span></div>
+          <h1>Canadian Citizenship Test-Prep App</h1>
+          <p>An education-focused mobile app designed to support Canadian citizenship exam preparation.</p>
+          <div class="cs-tags"><span>Education</span><span>Exam Preparation</span><span>Mobile App</span></div>
         </section>
 
         <section class="cs-meta reveal">
-          <div class="meta-col"><h4>Role</h4><p>UI/UX Designer</p></div>
-          <div class="meta-col"><h4>Timeline</h4><p>2 Weeks</p></div>
-          <div class="meta-col"><h4>Platform</h4><p>Web Platform</p></div>
-          <div class="meta-col"><h4>Tools</h4><p>Figma, Prototyping</p></div>
+          <div class="meta-col"><h4>Role</h4><p>Product Designer / UI/UX Designer</p></div>
+          <div class="meta-col"><h4>Client</h4><p>Freelance Client</p></div>
+          <div class="meta-col"><h4>Platform</h4><p>Mobile App</p></div>
+          <div class="meta-col"><h4>Tools</h4><p>Figma, Adobe Illustrator</p></div>
         </section>
 
         <div class="cs-main-visual inspector reveal" data-cursor-label="Full view">
-          <img src="images/Collab bro.png" onerror="this.src='https://placehold.co/1200x600/EEF0F4/565A66?text=Collab+Bro'" alt="Collab Bro interface" />
+          <img src="images/Citizenship App - Mockup.png" alt="Canadian Citizenship test-preparation app phone mockup" />
           <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
-          
         </div>
 
         <section class="cs-split-section reveal">
           <div class="cs-text-left">
-            <h2>Bridging the gap</h2>
-            <p>Finding the right creator for a brand campaign usually means endless emails and messy spreadsheets, with no easy way to compare engagement or fit at a glance.</p>
-            <p>Collab Bro borrows the swipe-to-match pattern people already know, but tunes it for professional decisions — surfacing engagement rate, audience fit, and past collaborations right where the decision gets made.</p>
+            <h2>Exam preparation in one place</h2>
+            <p>The mobile app concept brings the essential parts of citizenship test preparation into one structured experience.</p>
+            <p>The experience covers onboarding, an exam-date countdown, chapter-based audio lessons, timed mock tests, progress tracking and a premium upgrade flow.</p>
           </div>
           <div class="cs-visual-right inspector" data-cursor-label="Zoom in">
-            <img src="images/Collab bro 2.png" onerror="this.src='https://placehold.co/400x800/EEF0F4/565A66?text=Collab+Bro'" alt="Collab Bro feature screens" />
+            <img src="images/Citizenship App - Mockup.png" alt="Canadian Citizenship app mock tests and study progress screen" />
             <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
-            
           </div>
         </section>
 
         <div class="cs-next reveal">
-          <span>Back to all work</span>
-          <h2 onclick="location.href='Projects.html'">View Projects &rarr;</h2>
+          <span>Back to portfolio</span>
+          <h2 onclick="location.href='index.html#work'">View all projects &rarr;</h2>
         </div>
       </article>
     </main>
@@ -208,12 +206,12 @@
       (function () {
         const params = new URLSearchParams(window.location.search);
         const projectId = params.get("project");
-        const valid = ["mealora", "car-rental", "fitness-buddy", "collab-bro"];
+        const valid = ["mealora", "car-rental", "fitness-buddy", "canadian-citizenship"];
         const titles = {
           mealora: "Mealora",
           "car-rental": "Car Rental App",
           "fitness-buddy": "Fitness Buddy",
-          "collab-bro": "Collab Bro.",
+          "canadian-citizenship": "Canadian Citizenship Test-Prep App",
         };
 
         document.querySelectorAll(".project-content").forEach((el) => (el.style.display = "none"));
