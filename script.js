@@ -187,54 +187,214 @@ document.addEventListener("DOMContentLoaded", () => {
       function drawBoy() {
         const x = Math.round(player.x);
         const feet = Math.round(player.feet);
-        const running = gameState === "running";
-        const step = Math.sin(phase) > 0;
-        rect(x + 8, groundY + 2, 34, 3, "#c3c7d0");
+        const crouched = player.ducking && !player.jumping;
+        const airborne = player.jumping;
+        const running = gameState === "running" && !airborne && !crouched;
+        const stride = running ? Math.sin(phase * 0.82) : 0;
+        const armSwing = running ? Math.sin(phase * 0.82 + Math.PI) : 0;
+        const top = feet - (crouched ? 42 : 64);
 
-        if (player.ducking && !player.jumping) {
-          const top = feet - 31;
-          rect(x + 20, top + 3, 17, 12, palette.skin);
-          rect(x + 19, top, 18, 7, palette.ink);
-          rect(x + 30, top + 9, 8, 3, palette.skinShade);
-          rect(x + 6, top + 15, 27, 11, palette.ink);
-          rect(x + 3, top + 19, 9, 7, palette.mid);
-          rect(x + 14, top + 25, 18, 5, palette.mid);
-          rect(x + 2, top + 26, 12, 4, palette.ink);
-          rect(x + 29, top + 25, 13, 4, palette.ink);
-          return;
+        const colors = {
+          outline: "#3b201e",
+          hair: "#713b2d",
+          hairDeep: "#4a2824",
+          hairMid: "#a65332",
+          hairLight: "#e17b3d",
+          hairGold: "#ffb45f",
+          skin: "#ffc49f",
+          skinLight: "#ffdabd",
+          skinShade: "#e88f70",
+          cheek: "#f28a78",
+          shirt: "#ff851f",
+          shirtLight: "#ffad35",
+          shirtShade: "#d95b16",
+          shorts: "#55362f",
+          shoe: "#34262a",
+          sole: "#f6d5bd",
+          eye: "#47251f"
+        };
+
+        function ellipse(cx, cy, rx, ry, fill, stroke = null, lineWidth = 1) {
+          ctx.beginPath();
+          ctx.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2);
+          ctx.fillStyle = fill;
+          ctx.fill();
+          if (stroke) {
+            ctx.strokeStyle = stroke;
+            ctx.lineWidth = lineWidth;
+            ctx.stroke();
+          }
         }
 
-        const top = feet - 55;
-        // Head and hair.
-        rect(x + 15, top + 1, 20, 7, palette.ink);
-        rect(x + 11, top + 6, 26, 7, palette.ink);
-        rect(x + 15, top + 10, 21, 15, palette.skin);
-        rect(x + 12, top + 8, 7, 12, palette.ink);
-        rect(x + 32, top + 17, 5, 3, palette.skinShade);
-        rect(x + 30, top + 15, 2, 2, palette.ink);
+        function polygon(points, fill, stroke = null, lineWidth = 1.5) {
+          ctx.beginPath();
+          ctx.moveTo(points[0][0], points[0][1]);
+          for (let i = 1; i < points.length; i++) ctx.lineTo(points[i][0], points[i][1]);
+          ctx.closePath();
+          ctx.fillStyle = fill;
+          ctx.fill();
+          if (stroke) {
+            ctx.strokeStyle = stroke;
+            ctx.lineWidth = lineWidth;
+            ctx.lineJoin = "round";
+            ctx.stroke();
+          }
+        }
 
-        // Shirt and backpack.
-        rect(x + 10, top + 25, 25, 20, palette.ink);
-        rect(x + 7, top + 28, 5, 13, palette.mid);
-        rect(x + 34, top + 28, 5, 12, palette.skin);
-        rect(x + 12, top + 27, 4, 16, palette.mid);
+        function strokePath(points, color, width) {
+          ctx.beginPath();
+          ctx.moveTo(points[0][0], points[0][1]);
+          for (let i = 1; i < points.length; i++) ctx.lineTo(points[i][0], points[i][1]);
+          ctx.lineCap = "round";
+          ctx.lineJoin = "round";
+          ctx.strokeStyle = colors.outline;
+          ctx.lineWidth = width + 3;
+          ctx.stroke();
+          ctx.strokeStyle = color;
+          ctx.lineWidth = width;
+          ctx.stroke();
+        }
 
-        // Alternating legs give the little runner a simple pixel run cycle.
-        if (running && step) {
-          rect(x + 5, top + 32, 5, 11, palette.skin);
-          rect(x + 13, top + 43, 7, 10, palette.mid);
-          rect(x + 27, top + 44, 7, 7, palette.mid);
-          rect(x + 9, top + 51, 10, 4, palette.ink);
-          rect(x + 28, top + 49, 10, 4, palette.ink);
+        // Soft shadow keeps the larger character grounded in the runner lane.
+        ellipse(x + 29, groundY + 3, crouched ? 24 : 25, 2.5, "#c3c7d0");
+
+        // Legs animate in opposite directions while the boy runs.
+        if (!crouched) {
+          const hipY = feet - 12;
+          const legA = airborne ? -4 : stride * 6;
+          const legB = airborne ? 5 : -stride * 6;
+          const footAY = airborne ? feet - 8 : feet - 2 + Math.max(0, legA * 0.35);
+          const footBY = airborne ? feet - 12 : feet - 2 + Math.max(0, legB * 0.35);
+
+          strokePath([[x + 24, hipY], [x + 19 + legA, feet - 10], [x + 15 + legA, footAY]], colors.skinShade, 7);
+          strokePath([[x + 32, hipY], [x + 36 + legB, feet - 10], [x + 42 + legB, footBY]], colors.skin, 7);
+          polygon([[x + 8 + legA, footAY - 1], [x + 21 + legA, footAY - 1], [x + 23 + legA, footAY + 4], [x + 10 + legA, footAY + 4]], colors.shoe, colors.outline, 1.5);
+          polygon([[x + 36 + legB, footBY - 1], [x + 49 + legB, footBY - 1], [x + 50 + legB, footBY + 4], [x + 37 + legB, footBY + 4]], colors.shoe, colors.outline, 1.5);
+          rect(x + 11 + legA, footAY + 2, 10, 1, colors.sole);
+          rect(x + 39 + legB, footBY + 2, 9, 1, colors.sole);
         } else {
-          rect(x + 5, top + 29, 5, 12, palette.skin);
-          rect(x + 14, top + 44, 7, 7, palette.mid);
-          rect(x + 26, top + 43, 7, 10, palette.mid);
-          rect(x + 12, top + 49, 10, 4, palette.ink);
-          rect(x + 26, top + 51, 10, 4, palette.ink);
+          strokePath([[x + 22, feet - 10], [x + 14, feet - 4], [x + 28, feet - 3]], colors.skinShade, 8);
+          strokePath([[x + 33, feet - 10], [x + 40, feet - 4], [x + 49, feet - 4]], colors.skin, 8);
+          polygon([[x + 23, feet - 5], [x + 34, feet - 5], [x + 36, feet - 1], [x + 23, feet - 1]], colors.shoe, colors.outline, 1.5);
+          polygon([[x + 43, feet - 6], [x + 54, feet - 6], [x + 55, feet - 2], [x + 43, feet - 2]], colors.shoe, colors.outline, 1.5);
         }
-      }
 
+        // Far arm swings back and forth, behind the orange shirt.
+        if (!crouched) {
+          strokePath(
+            [[x + 17, top + 40], [x + 9 - armSwing * 0.5, top + 46], [x + 12 - armSwing, top + 53]],
+            colors.skinShade, 6
+          );
+          ellipse(x + 12 - armSwing, top + 53, 4, 4, colors.skin);
+        } else {
+          strokePath([[x + 17, top + 32], [x + 8, top + 36], [x + 14, top + 39]], colors.skinShade, 6);
+        }
+
+        // Neck and oversized orange T-shirt.
+        rect(x + 24, top + 31, 12, 10, colors.skinShade);
+        polygon(
+          [[x + 17, top + 38], [x + 23, top + 35], [x + 36, top + 35], [x + 44, top + 41],
+           [x + 42, top + 57], [x + 17, top + 57], [x + 13, top + 43]],
+          colors.shirt, colors.outline, 2
+        );
+        polygon([[x + 19, top + 40], [x + 24, top + 38], [x + 28, top + 42], [x + 26, top + 55], [x + 19, top + 54]], colors.shirtLight);
+        polygon([[x + 32, top + 42], [x + 40, top + 41], [x + 39, top + 55], [x + 32, top + 55]], colors.shirtShade);
+        ellipse(x + 29, top + 39, 5, 2.6, colors.outline);
+        ellipse(x + 29, top + 39, 3.7, 1.6, colors.skinShade);
+
+        if (!crouched) {
+          // Shorts show beneath the longer shirt hem.
+          polygon([[x + 18, top + 54], [x + 42, top + 54], [x + 40, feet - 10], [x + 30, feet - 12], [x + 27, feet - 8], [x + 18, feet - 10]], colors.shorts, colors.outline, 1.5);
+        }
+
+        // Near arm pumps forward on each stride.
+        if (!crouched) {
+          strokePath(
+            [[x + 40, top + 41], [x + 47 + armSwing * 0.45, top + 46], [x + 43 + armSwing, top + 52]],
+            colors.skin, 6
+          );
+          ellipse(x + 43 + armSwing, top + 52, 4, 4, colors.skinLight);
+        } else {
+          strokePath([[x + 40, top + 33], [x + 48, top + 37], [x + 44, top + 40]], colors.skin, 6);
+        }
+
+        // Ears and face: rounded cheeks, large bright eyes and a small smile.
+        const faceTop = top + 9;
+        ellipse(x + 12, faceTop + 20, 5.5, 7, colors.skin, colors.outline, 1.5);
+        ellipse(x + 47, faceTop + 20, 5.5, 7, colors.skin, colors.outline, 1.5);
+        ellipse(x + 29, faceTop + 19, 19, 22, colors.skin, colors.outline, 1.7);
+        ellipse(x + 30, faceTop + 25, 15, 13, colors.skinLight);
+        ellipse(x + 19, faceTop + 27, 4.5, 2.6, colors.cheek);
+        ellipse(x + 40, faceTop + 27, 4.5, 2.6, colors.cheek);
+
+        // Big anime-style eyes, each with a dark iris and tiny catchlights.
+        ellipse(x + 22, faceTop + 18, 6.8, 8.2, "#ffffff", colors.outline, 1.5);
+        ellipse(x + 37, faceTop + 18, 6.8, 8.2, "#ffffff", colors.outline, 1.5);
+        ellipse(x + 23, faceTop + 19, 4.5, 6.1, colors.eye);
+        ellipse(x + 38, faceTop + 19, 4.5, 6.1, colors.eye);
+        ellipse(x + 23, faceTop + 21, 2.1, 3, "#160f12");
+        ellipse(x + 38, faceTop + 21, 2.1, 3, "#160f12");
+        ellipse(x + 21, faceTop + 16, 1.8, 2.1, "#ffffff");
+        ellipse(x + 36, faceTop + 16, 1.8, 2.1, "#ffffff");
+
+        // Expressive eyebrows and tiny nose.
+        strokePath([[x + 16, faceTop + 9], [x + 21, faceTop + 7], [x + 26, faceTop + 9]], colors.hairDeep, 2);
+        strokePath([[x + 33, faceTop + 9], [x + 38, faceTop + 7], [x + 43, faceTop + 9]], colors.hairDeep, 2);
+        ellipse(x + 30, faceTop + 25, 1.7, 1.2, colors.skinShade);
+
+        ctx.beginPath();
+        ctx.moveTo(x + 24, faceTop + 31);
+        ctx.quadraticCurveTo(x + 30, faceTop + 37, x + 37, faceTop + 31);
+        ctx.strokeStyle = colors.outline;
+        ctx.lineWidth = 1.8;
+        ctx.lineCap = "round";
+        ctx.stroke();
+
+        // Big, tousled chestnut hair with separate swept spikes.
+        polygon(
+          [[x + 9, faceTop + 18], [x + 5, faceTop + 10], [x + 9, faceTop + 5],
+           [x + 4, faceTop + 1], [x + 17, faceTop + 4], [x + 15, faceTop - 4],
+           [x + 25, faceTop + 1], [x + 31, faceTop - 8], [x + 36, faceTop + 1],
+           [x + 47, faceTop - 4], [x + 44, faceTop + 5], [x + 54, faceTop + 7],
+           [x + 49, faceTop + 17], [x + 46, faceTop + 23], [x + 42, faceTop + 13],
+           [x + 37, faceTop + 9], [x + 31, faceTop + 17], [x + 26, faceTop + 11],
+           [x + 20, faceTop + 18], [x + 15, faceTop + 13]],
+          colors.hair, colors.outline, 2
+        );
+        polygon(
+          [[x + 8, faceTop + 10], [x + 5, faceTop + 2], [x + 16, faceTop + 7],
+           [x + 22, faceTop + 2], [x + 31, faceTop - 4], [x + 34, faceTop + 4],
+           [x + 27, faceTop + 11], [x + 20, faceTop + 9], [x + 14, faceTop + 15]],
+          colors.hairMid
+        );
+        polygon(
+          [[x + 15, faceTop + 5], [x + 22, faceTop + 1], [x + 27, faceTop + 4],
+           [x + 20, faceTop + 8], [x + 14, faceTop + 11]],
+          colors.hairLight
+        );
+        polygon(
+          [[x + 27, faceTop + 1], [x + 31, faceTop - 6], [x + 34, faceTop + 2],
+           [x + 31, faceTop + 8]],
+          colors.hairGold
+        );
+        polygon(
+          [[x + 38, faceTop + 4], [x + 47, faceTop + 1], [x + 43, faceTop + 8],
+           [x + 37, faceTop + 10]],
+          colors.hairMid
+        );
+        // Swept fringe leaves the eyes visible.
+        polygon(
+          [[x + 13, faceTop + 11], [x + 23, faceTop + 7], [x + 29, faceTop + 11],
+           [x + 34, faceTop + 6], [x + 39, faceTop + 11], [x + 34, faceTop + 17],
+           [x + 29, faceTop + 14], [x + 23, faceTop + 19], [x + 18, faceTop + 15]],
+          colors.hair, colors.outline, 1.4
+        );
+        polygon(
+          [[x + 15, faceTop + 11], [x + 23, faceTop + 8], [x + 27, faceTop + 12],
+           [x + 21, faceTop + 14]],
+          colors.hairMid
+        );
+      }
       function drawScene() {
         drawBackground();
         obstacles.forEach((obstacle) => {
@@ -371,12 +531,12 @@ document.addEventListener("DOMContentLoaded", () => {
         });
         obstacles = obstacles.filter((obstacle) => obstacle.x + obstacle.width > -30);
 
-        const playerHeight = player.ducking ? 25 : 48;
+        const playerHeight = player.ducking ? 34 : 61;
         const playerBox = {
-          x: player.x + 10,
+          x: player.x + 8,
           y: player.feet - playerHeight,
-          width: 25,
-          height: playerHeight - 2
+          width: 45,
+          height: playerHeight - 3
         };
 
         for (const obstacle of obstacles) {
