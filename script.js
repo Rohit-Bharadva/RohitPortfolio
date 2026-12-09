@@ -54,9 +54,9 @@ document.addEventListener("DOMContentLoaded", () => {
       const GAME_HEIGHT = 176;
       const GROUND_OFFSET = 27;
       const palette = {
-        sky: "#eef0f4",
-        ground: "#e3e5ea",
-        line: "#93969f",
+        sky: "#f5f6f8",
+        ground: "#f5f6f8",
+        line: "#e3e5ea",
         ink: "#14161b",
         mid: "#565a66",
         light: "#cdd0d8",
@@ -136,19 +136,19 @@ document.addEventListener("DOMContentLoaded", () => {
           const buildingHeight = heights[index < 0 ? index + heights.length : index];
           const buildingWidth = 42 + ((i + 8) % 3) * 8;
           const y = ground - buildingHeight;
-          rect(x, y, buildingWidth, buildingHeight, "#d8dbe2");
+          rect(x, y, buildingWidth, buildingHeight, "#eceef2");
           rect(x + 6, y + 8, 5, 5, "#eef0f4");
           rect(x + 19, y + 8, 5, 5, "#eef0f4");
           rect(x + 6, y + 20, 5, 5, "#eef0f4");
           if (buildingHeight > 38) rect(x + 19, y + 20, 5, 5, "#eef0f4");
-          rect(x + buildingWidth - 5, y - 5, 3, 5, "#cdd0d8");
+          rect(x + buildingWidth - 5, y - 5, 3, 5, "#e3e5ea");
         }
 
         rect(0, ground, w, GAME_HEIGHT - ground, palette.ground);
         rect(0, ground, w, 2, palette.line);
         const dashOffset = (distance * 1.25) % 42;
         for (let x = -dashOffset; x < w + 30; x += 42) {
-          rect(x, ground + 12, 19, 2, "#c3c7d0");
+          rect(x, ground + 12, 19, 2, "#e3e5ea");
         }
       }
 
