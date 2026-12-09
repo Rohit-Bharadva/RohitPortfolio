@@ -264,8 +264,8 @@ document.addEventListener("DOMContentLoaded", () => {
         rect(pedal2X - 3, pedal2Y - 1, 7, 3, palette.mid);
 
         // Rider leans toward the handlebar when ducking beneath an airplane.
-        const headTop = crouched ? feet - 45 : feet - 62;
-        const bodyTop = crouched ? feet - 31 : feet - 43;
+        const headTop = crouched ? feet - 33 : feet - 62;
+        const bodyTop = crouched ? feet - 23 : feet - 43;
         const bodyX = crouched ? x + 26 : x + 24;
 
         // Far arm and far leg.
