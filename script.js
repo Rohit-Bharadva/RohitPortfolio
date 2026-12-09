@@ -192,7 +192,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const running = gameState === "running" && !airborne && !crouched;
         const stride = running ? Math.sin(phase * 0.82) : 0;
         const armSwing = running ? Math.sin(phase * 0.82 + Math.PI) : 0;
-        const top = feet - (crouched ? 42 : 64);
+        const top = feet - 64;
 
         const colors = {
           outline: "#3b201e",
@@ -257,6 +257,14 @@ document.addEventListener("DOMContentLoaded", () => {
 
         // Soft shadow keeps the larger character grounded in the runner lane.
         ellipse(x + 29, groundY + 3, crouched ? 24 : 25, 2.5, "#c3c7d0");
+
+        // Squash the same character down into a low ducking pose.
+        if (crouched) {
+          ctx.save();
+          ctx.translate(0, feet);
+          ctx.scale(1, 0.52);
+          ctx.translate(0, -feet);
+        }
 
         // Legs animate in opposite directions while the boy runs.
         if (!crouched) {
@@ -395,6 +403,7 @@ document.addEventListener("DOMContentLoaded", () => {
            [x + 21, faceTop + 14]],
           colors.hairMid
         );
+        if (crouched) ctx.restore();
       }
       function drawScene() {
         drawBackground();
