@@ -126,36 +126,34 @@
         </nav>
       </div>
 
-      <section class="footer-game container" data-footer-game aria-label="Rohit Run mini game">
-        <div class="footer-game-head">
-          <span class="footer-game-name"><span aria-hidden="true"></span> ROHIT RUN</span>
-          <div class="footer-game-readout">
-            <span>SCORE <b data-game-score>000</b></span>
-            <span>BEST <b data-game-best>000</b></span>
-          </div>
-          <button class="footer-game-start" type="button" data-game-start>Start run <span aria-hidden="true">↗</span></button>
-        </div>
+      <div class="footer-pixel-landscape" aria-hidden="true">
+        <svg viewBox="0 0 1440 220" role="presentation" preserveAspectRatio="xMidYMax slice">
+          <defs>
+            <pattern id="footer-dot-pattern" width="12" height="12" patternUnits="userSpaceOnUse">
+              <circle cx="2.4" cy="2.4" r="1.75" fill="#565a66" />
+            </pattern>
+            <pattern id="footer-dot-pattern-front" width="10" height="10" patternUnits="userSpaceOnUse">
+              <circle cx="2.2" cy="2.2" r="1.65" fill="#14161b" />
+            </pattern>
+            <clipPath id="footer-far-hills">
+              <path d="M0 154 H60 V145 H120 V128 H180 V137 H240 V120 H300 V108 H360 V119 H420 V139 H480 V148 H540 V137 H600 V116 H660 V94 H720 V82 H780 V98 H840 V121 H900 V141 H960 V133 H1020 V113 H1080 V100 H1140 V112 H1200 V133 H1260 V145 H1320 V136 H1380 V149 H1440 V220 H0 Z" />
+            </clipPath>
+            <clipPath id="footer-near-hills">
+              <path d="M0 184 H90 V175 H180 V183 H270 V169 H360 V160 H450 V174 H540 V188 H630 V177 H720 V162 H810 V171 H900 V187 H990 V179 H1080 V164 H1170 V171 H1260 V187 H1350 V177 H1440 V184 H1440 V220 H0 Z" />
+            </clipPath>
+            <clipPath id="footer-pixel-sun">
+              <circle cx="1090" cy="62" r="25" />
+            </clipPath>
+          </defs>
 
-        <div class="footer-game-stage" data-game-stage tabindex="0" aria-describedby="footer-game-help">
-          <canvas class="footer-game-canvas" data-game-canvas aria-label="A pixel-art boy runs through a small city, jumping over buildings and avoiding low-flying airplanes."></canvas>
-          <div class="footer-game-overlay" data-game-overlay>
-            <span data-game-prompt>PRESS SPACE OR TAP TO START</span>
-          </div>
-        </div>
-
-        <div class="footer-game-foot">
-          <p id="footer-game-help">SPACE / ↑ JUMP <span>·</span> ↓ DUCK</p>
-          <div class="footer-game-touch">
-            <button type="button" data-game-jump>Jump</button>
-            <button type="button" data-game-duck>Duck</button>
-          </div>
-          <span class="footer-game-distance" data-game-distance>0 M</span>
-        </div>
-        <span class="footer-game-sr" data-game-status role="status" aria-live="polite">Game ready. Press Start run to play.</span>
-      </section>
+          <circle cx="1090" cy="62" r="25" fill="url(#footer-dot-pattern)" clip-path="url(#footer-pixel-sun)" opacity=".58" />
+          <rect width="1440" height="220" fill="url(#footer-dot-pattern)" clip-path="url(#footer-far-hills)" opacity=".62" />
+          <rect width="1440" height="220" fill="url(#footer-dot-pattern-front)" clip-path="url(#footer-near-hills)" opacity=".52" />
+        </svg>
+      </div>
     </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/lenis/dist/lenis.min.js"></script>
-    <script src="script.js?v=chibi-runner-20261209"></script>
+    <script src="script.js?v=pixel-footer-20261209"></script>
   </body>
 </html>
