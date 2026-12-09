@@ -248,28 +248,29 @@
         </nav>
       </div>
 
-      <section class="footer-game" data-footer-game aria-label="Rohit Run mini game">
+      <section class="footer-game" data-footer-game aria-label="Pixel Quest platform game">
         <div class="footer-game-head">
-          <span class="footer-game-name"><span aria-hidden="true"></span> ROHIT RUN</span>
+          <span class="footer-game-name"><span aria-hidden="true"></span> PIXEL QUEST</span>
           <div class="footer-game-readout">
             <span>SCORE <b data-game-score>000</b></span>
             <span>BEST <b data-game-best>000</b></span>
           </div>
-          <button class="footer-game-start" type="button" data-game-start>Start run <span aria-hidden="true">↗</span></button>
+          <button class="footer-game-start" type="button" data-game-start>Play level <span aria-hidden="true">↗</span></button>
         </div>
 
         <div class="footer-game-stage" data-game-stage tabindex="0" aria-describedby="footer-game-help">
-          <canvas class="footer-game-canvas" data-game-canvas aria-label="A pixel-art boy rides his bicycle through a small city, jumping over buildings and avoiding low-flying airplanes."></canvas>
+          <canvas class="footer-game-canvas" data-game-canvas aria-label="A pixel-art adventurer explores a city, jumps across platforms, collects code tokens and avoids bug creatures."></canvas>
           <div class="footer-game-overlay" data-game-overlay>
             <span data-game-prompt>PRESS SPACE OR TAP TO START</span>
           </div>
         </div>
 
         <div class="footer-game-foot">
-          <p id="footer-game-help">SPACE / ↑ JUMP <span>·</span> ↓ DUCK</p>
+          <p id="footer-game-help">← / → MOVE <span>·</span> SPACE JUMP</p>
           <div class="footer-game-touch">
+            <button type="button" data-game-left>Left</button>
             <button type="button" data-game-jump>Jump</button>
-            <button type="button" data-game-duck>Duck</button>
+            <button type="button" data-game-right>Right</button>
           </div>
           <span class="footer-game-distance" data-game-distance>0 M</span>
         </div>
@@ -278,6 +279,6 @@
     </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/lenis/dist/lenis.min.js"></script>
-    <script src="script.js?v=open-sky-20261209"></script>
+    <script src="script.js?v=pixel-quest-20261209"></script>
   </body>
 </html>
