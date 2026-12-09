@@ -1564,3 +1564,392 @@ main > section[class] {
     --section-gutter: 20px;
   }
 }
+
+
+/* =========================================================
+   RESPONSIVE FINISHING PASS — tablet, mobile and narrow screens
+========================================================= */
+@media (max-width: 1024px) {
+  .featured-work {
+    column-gap: 24px;
+    row-gap: 42px;
+  }
+
+  .journey-entry {
+    grid-template-columns: 180px minmax(0, 1fr);
+    gap: 28px;
+  }
+
+  .approach-grid article {
+    padding: 30px;
+  }
+
+  .skills-grid {
+    gap: 40px;
+  }
+
+  .project-info h3 {
+    font-size: 22px;
+  }
+
+  .project-info p {
+    overflow-wrap: anywhere;
+  }
+}
+
+/* Use the compact navigation before tablet widths get cramped. */
+@media (max-width: 900px) {
+  .site-header {
+    top: 8px;
+  }
+
+  .site-header .nav-wrap {
+    width: min(calc(100% - 32px), var(--container));
+    min-height: 64px;
+    padding: 0 18px;
+    border-radius: 18px;
+    gap: 16px;
+  }
+
+  .brand {
+    font-size: 20px;
+  }
+
+  .menu-toggle {
+    display: flex;
+    flex: 0 0 42px;
+  }
+
+  .main-nav {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    left: auto;
+    width: min(340px, calc(100vw - 32px));
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 14px 18px 18px;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.94);
+    box-shadow: 0 12px 28px rgba(20, 22, 27, 0.08);
+    backdrop-filter: blur(22px) saturate(150%);
+    -webkit-backdrop-filter: blur(22px) saturate(150%);
+  }
+
+  .main-nav.is-open {
+    display: flex;
+  }
+
+  .main-nav > a:not(.nav-cta) {
+    padding: 14px 3px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .main-nav > a:not(.nav-cta)::after {
+    display: none;
+  }
+
+  .main-nav .nav-cta {
+    justify-content: center;
+    margin-top: 14px;
+  }
+
+  .hero-profile-image {
+    width: 144px;
+    height: 144px;
+    transform: translate(-10px, 12px);
+  }
+
+  .hero-profile-info {
+    transform: translateX(-16px);
+  }
+
+  .hero-main {
+    padding-top: 48px;
+    padding-bottom: 48px;
+  }
+
+  .hero-main h1 {
+    font-size: clamp(36px, 5.5vw, 52px);
+  }
+
+  .hero-description {
+    font-size: 16px;
+    line-height: 1.7;
+  }
+
+  .section-heading {
+    margin-bottom: 32px;
+  }
+
+  .work-section,
+  .journey-section,
+  .statement-section,
+  .skills-section,
+  .about-preview {
+    padding-top: 72px;
+  }
+
+  .exp-summary {
+    grid-template-columns: 130px minmax(0, 1fr);
+    gap: 16px;
+    margin-left: 24px;
+  }
+
+  .footer-shell {
+    grid-template-columns: minmax(0, 1fr) 190px;
+    gap: 28px;
+  }
+
+  .footer-heading {
+    font-size: clamp(46px, 6.4vw, 62px);
+  }
+}
+
+/* Phones and portrait tablets. */
+@media (max-width: 767px) {
+  .container {
+    width: calc(100% - 32px);
+  }
+
+  .site-header .nav-wrap {
+    width: calc(100% - 32px);
+    min-height: 60px;
+    padding-inline: 16px;
+  }
+
+  .brand {
+    font-size: 19px;
+  }
+
+  .hero {
+    padding-top: 24px;
+  }
+
+  .hero-profile-image {
+    width: 100px;
+    height: 100px;
+    margin-bottom: -6px;
+    transform: none;
+  }
+
+  .hero-profile-info {
+    padding: 0 0 10px 14px;
+    transform: none;
+  }
+
+  .hero-profile-info h2 {
+    font-size: clamp(19px, 5.2vw, 23px);
+  }
+
+  .hero-profile-info p {
+    font-size: 13px;
+  }
+
+  .hero-main {
+    padding-top: 34px;
+    padding-bottom: 32px;
+  }
+
+  .hero-main h1 {
+    margin-bottom: 22px;
+    font-size: clamp(30px, 7.8vw, 42px);
+    line-height: 1.12;
+    letter-spacing: -0.045em;
+  }
+
+  .hero-description {
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  .hero-actions {
+    width: 100%;
+    flex-wrap: wrap;
+    gap: 12px 18px;
+  }
+
+  .hero-actions .button {
+    min-height: 46px;
+    padding: 12px 19px;
+  }
+
+  .hero-footer {
+    flex-wrap: wrap;
+    gap: 9px 12px;
+    padding: 20px 0;
+    font-size: 10px;
+  }
+
+  .hero-scroll {
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .section-heading {
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+
+  .section-heading h2 {
+    font-size: clamp(26px, 6.5vw, 34px);
+  }
+
+  .work-section,
+  .journey-section,
+  .statement-section,
+  .skills-section,
+  .about-preview {
+    padding-top: 56px;
+  }
+
+  .featured-work {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 36px;
+  }
+
+  .project-visual {
+    border-radius: 16px;
+  }
+
+  .project-info h3 {
+    font-size: 21px;
+  }
+
+  .project-info p {
+    font-size: 13.5px;
+  }
+
+  .journey-entry {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+    padding: 22px 0 24px;
+  }
+
+  .journey-date {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .journey-detail,
+  .journey-description,
+  .journey-subtitle {
+    min-width: 0;
+  }
+
+  .exp-summary {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+    margin: 22px 0 0;
+  }
+
+  .approach-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .approach-grid article {
+    padding: 26px 22px;
+  }
+
+  .approach-grid article > span {
+    margin-bottom: 24px;
+  }
+
+  .tool-cloud {
+    gap: 8px;
+  }
+
+  .tool-chip {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+
+  .footer-shell {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+    padding-bottom: 18px;
+  }
+
+  .footer-heading {
+    font-size: clamp(40px, 10.5vw, 58px);
+    line-height: 1.02;
+    letter-spacing: -0.07em;
+  }
+
+  .footer-links {
+    width: 100%;
+  }
+
+  .footer-pixel-landscape {
+    height: 116px;
+  }
+}
+
+/* Small phones: protect the layout from long words and narrow viewports. */
+@media (max-width: 480px) {
+  .container {
+    width: calc(100% - 28px);
+  }
+
+  .site-header .nav-wrap {
+    width: calc(100% - 28px);
+    padding-inline: 14px;
+  }
+
+  .hero-profile-image {
+    width: 84px;
+    height: 84px;
+  }
+
+  .hero-profile-info {
+    padding-left: 10px;
+  }
+
+  .hero-profile-info h2 {
+    font-size: 18px;
+    margin-bottom: 4px;
+  }
+
+  .hero-profile-info p {
+    font-size: 12px;
+  }
+
+  .hero-main h1 {
+    font-size: clamp(28px, 8.2vw, 36px);
+  }
+
+  .hero-actions .button,
+  .hero-actions .text-link {
+    font-size: 12.5px;
+  }
+
+  .project-info {
+    padding-top: 15px;
+  }
+
+  .project-info h3 {
+    font-size: 19px;
+  }
+
+  .journey-detail h3 {
+    font-size: 18px;
+  }
+
+  .journey-description,
+  .journey-subtitle {
+    font-size: 12.5px;
+  }
+
+  .tool-chip {
+    padding: 9px 14px;
+    font-size: 11.5px;
+  }
+
+  .footer-heading {
+    font-size: clamp(38px, 10vw, 48px);
+  }
+}
