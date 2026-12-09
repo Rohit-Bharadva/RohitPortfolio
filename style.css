@@ -1071,171 +1071,14 @@ h3 {
    FOOTER
 ========================================================= */
 .site-footer {
-  display: block;
-  padding: 60px 0 24px;
-  border-top: 1px solid var(--line);
-  color: var(--ink-2);
-}
-.footer-main {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(320px, 430px);
-  align-items: center;
-  gap: clamp(40px, 8vw, 112px);
-  padding-bottom: 54px;
-}
-.footer-intro h2 {
-  max-width: 620px;
-  margin-bottom: 18px;
-  color: var(--ink);
-  font-family: var(--font-display);
-  font-size: clamp(36px, 5.2vw, 62px);
-  font-weight: 750;
-  line-height: 1.04;
-  letter-spacing: -0.055em;
-}
-.footer-intro h2 em {
-  color: var(--ink);
-  font-style: normal;
-}
-.footer-intro p {
-  max-width: 470px;
-  color: var(--ink-2);
-  font-size: 15px;
-  line-height: 1.75;
-}
-.footer-conversation {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 10px;
-  width: 100%;
-}
-.footer-bubble {
-  width: fit-content;
-  max-width: 88%;
-  margin: 0;
-  padding: 11px 15px;
-  border-radius: 17px;
-  font-size: 13px;
-  line-height: 1.5;
-}
-.footer-bubble--incoming {
-  color: var(--ink-2);
-  background: var(--surface-2);
-  border-bottom-left-radius: 5px;
-}
-.footer-bubble--reply {
-  align-self: flex-end;
-  color: var(--white);
-  background: var(--ink);
-  border-bottom-right-radius: 5px;
-}
-.footer-email-card {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  width: min(100%, 430px);
-  margin-top: 4px;
-  padding: 9px 10px 9px 15px;
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  background: var(--surface);
-}
-.footer-email-card > a {
-  min-width: 0;
-  color: var(--ink);
-  font-size: 13px;
-  font-weight: 600;
-  overflow-wrap: anywhere;
-}
-.footer-email-card > a:hover,
-.footer-contact-links a:hover,
-.footer-conversation-link:hover {
-  color: var(--ink);
-}
-.footer-copy {
-  flex: 0 0 auto;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 7px;
-  padding: 8px 11px;
-  color: var(--ink-2);
-  background: var(--surface-2);
-  border: 1px solid var(--line);
-  border-radius: 9px;
-  font: inherit;
-  font-size: 12px;
-  cursor: pointer;
-  transition: color 0.2s var(--ease), background 0.2s var(--ease), border-color 0.2s var(--ease);
-}
-.footer-copy:hover {
-  color: var(--ink);
-  background: var(--surface-2);
-  border-color: var(--line-2);
-}
-.footer-conversation-note {
-  margin-top: 7px;
-  color: var(--ink-3);
-  font-size: 12px;
-}
-.footer-conversation-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  color: var(--ink);
-  font-size: 13px;
-  font-weight: 700;
-  transition: color 0.2s var(--ease);
-}
-.footer-conversation-link span,
-.footer-contact-links a span {
-  color: var(--ink);
-}
-.footer-contact-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-  padding: 20px 0;
+  padding: 36px 0;
   border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
-}
-.footer-contact-label {
+  font-size: 13px;
   color: var(--ink-3);
   font-family: var(--font-mono);
-  font-size: 10px;
-  letter-spacing: 0.1em;
-}
-.footer-contact-links {
-  display: flex;
-  align-items: center;
-  gap: 28px;
-}
-.footer-contact-links a {
-  color: var(--ink);
-  font-size: 13px;
-  font-weight: 600;
-  transition: color 0.2s var(--ease);
-}
-.footer-bottom {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  padding-top: 22px;
-  color: var(--ink-3);
-  font-family: var(--font-mono);
-  font-size: 11px;
-  line-height: 1.5;
-}
-.footer-local-time {
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-}
-#footer-clock {
-  color: var(--ink-2);
 }
 
 /* =========================================================
@@ -1473,32 +1316,9 @@ h3 {
     gap: 12px;
   }
   .site-footer {
-    padding-top: 44px;
-  }
-  .footer-main {
-    grid-template-columns: 1fr;
-    gap: 30px;
-    padding-bottom: 36px;
-  }
-  .footer-intro h2 {
-    font-size: clamp(34px, 9vw, 46px);
-  }
-  .footer-intro p {
-    font-size: 14px;
-  }
-  .footer-contact-row {
-    align-items: flex-start;
     flex-direction: column;
-    gap: 13px;
-  }
-  .footer-contact-links {
-    gap: 22px;
-  }
-  .footer-bottom {
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 8px;
-    padding-top: 18px;
+    gap: 10px;
+    text-align: center;
   }
 }
 
