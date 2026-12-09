@@ -1068,25 +1068,27 @@ h3 {
 }
 
 /* =========================================================
-   FOOTER — contact + playable pixel city
+   FOOTER — minimal contact + pixel landscape
 ========================================================= */
 .site-footer {
   position: relative;
   isolation: isolate;
   width: 100%;
   margin-top: clamp(76px, 9vw, 124px);
-  padding: clamp(48px, 6vw, 76px) 0 28px;
+  padding-top: clamp(48px, 6vw, 76px);
   overflow: hidden;
   border-top: 1px solid var(--line);
   background: var(--bg);
 }
+
 .footer-shell {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 220px;
   align-items: center;
   gap: clamp(36px, 7vw, 100px);
-  padding-bottom: clamp(38px, 5vw, 58px);
+  padding-bottom: 20px;
 }
+
 .footer-heading {
   max-width: 850px;
   margin: 0;
@@ -1097,13 +1099,18 @@ h3 {
   line-height: 0.99;
   letter-spacing: -0.078em;
 }
-.footer-heading span { display: block; }
+
+.footer-heading span {
+  display: block;
+}
+
 .footer-links {
   display: flex;
   flex-direction: column;
   width: 100%;
   border-top: 1px solid var(--line-2);
 }
+
 .footer-link {
   display: flex;
   align-items: center;
@@ -1117,6 +1124,7 @@ h3 {
   font-weight: 650;
   transition: color 0.25s var(--ease);
 }
+
 .footer-link-arrow {
   display: grid;
   flex: 0 0 32px;
@@ -1126,9 +1134,13 @@ h3 {
   color: var(--ink);
   border: 1px solid var(--line-2);
   border-radius: 50%;
-  transition: color 0.28s var(--ease), background 0.28s var(--ease),
-    border-color 0.28s var(--ease), transform 0.28s var(--ease);
+  transition:
+    color 0.28s var(--ease),
+    background 0.28s var(--ease),
+    border-color 0.28s var(--ease),
+    transform 0.28s var(--ease);
 }
+
 .footer-link-arrow svg {
   width: 15px;
   height: 15px;
@@ -1137,178 +1149,45 @@ h3 {
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-.footer-link:hover { color: var(--ink-2); }
+
+.footer-link:hover {
+  color: var(--ink-2);
+}
+
 .footer-link:hover .footer-link-arrow {
   color: var(--white);
   background: var(--ink);
   border-color: var(--ink);
   transform: translate(2px, -2px);
 }
+
 .footer-link:focus-visible {
   outline: 2px solid var(--ink);
   outline-offset: 5px;
 }
 
-/* Mini game */
-.footer-game { position: relative; padding-top: 4px; }
-.footer-game-head {
-  display: flex;
-  align-items: center;
-  gap: 26px;
-  min-height: 34px;
-  margin-bottom: 12px;
+.footer-pixel-landscape {
+  width: min(100%, 1600px);
+  height: clamp(126px, 17vw, 205px);
+  margin: 0 auto;
+  opacity: 0.82;
+  transform: translateY(0);
+  transition:
+    opacity 0.45s var(--ease),
+    transform 0.45s var(--ease);
 }
-.footer-game-name,
-.footer-game-readout,
-.footer-game-foot p,
-.footer-game-distance {
-  color: var(--ink-3);
-  font-family: var(--font-mono);
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.085em;
-}
-.footer-game-name {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  color: var(--ink);
-}
-.footer-game-name > span {
-  width: 7px;
-  height: 7px;
-  background: var(--ink);
-  border-radius: 50%;
-}
-.footer-game-readout {
-  display: flex;
-  gap: 22px;
-  margin-left: auto;
-}
-.footer-game-readout b {
-  margin-left: 5px;
-  color: var(--ink);
-  font-weight: 800;
-  font-variant-numeric: tabular-nums;
-}
-.footer-game-start {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  min-height: 34px;
-  padding: 0 13px;
-  color: var(--white);
-  background: var(--ink);
-  border: 1px solid var(--ink);
-  border-radius: 999px;
-  font-family: var(--font-body);
-  font-size: 11px;
-  font-weight: 700;
-  cursor: pointer;
-  transition: color 0.22s var(--ease), background 0.22s var(--ease),
-    transform 0.22s var(--ease);
-}
-.footer-game-start:hover {
-  color: var(--ink);
-  background: transparent;
-  transform: translateY(-1px);
-}
-.footer-game-start:focus-visible,
-.footer-game-touch button:focus-visible {
-  outline: 2px solid var(--ink);
-  outline-offset: 4px;
-}
-.footer-game-stage {
-  position: relative;
-  height: 176px;
-  overflow: hidden;
-  background: var(--surface-2);
-  border: 1px solid var(--line);
-  border-radius: 13px;
-  cursor: pointer;
-  touch-action: manipulation;
-  outline: none;
-}
-.footer-game-stage:focus-visible {
-  border-color: var(--line-2);
-  box-shadow: 0 0 0 2px rgba(20, 22, 27, 0.08);
-}
-.footer-game-canvas {
+
+.footer-pixel-landscape svg {
   display: block;
   width: 100%;
   height: 100%;
-  image-rendering: pixelated;
 }
-.footer-game-overlay {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  background: rgba(245, 246, 248, 0.32);
-  pointer-events: none;
-  transition: opacity 0.2s ease;
-}
-.footer-game-overlay span {
-  padding: 9px 13px;
-  color: var(--ink);
-  background: rgba(255, 255, 255, 0.88);
-  border: 1px solid rgba(205, 208, 216, 0.9);
-  border-radius: 999px;
-  font-family: var(--font-mono);
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.07em;
-}
-.footer-game-overlay.is-hidden { opacity: 0; }
-.footer-game-foot {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  min-height: 43px;
-}
-.footer-game-foot p { margin: 0; }
-.footer-game-foot p span {
-  margin: 0 5px;
-  color: var(--ink-2);
-}
-.footer-game-distance {
-  margin-left: auto;
-  font-variant-numeric: tabular-nums;
-}
-.footer-game-touch { display: flex; gap: 7px; }
-.footer-game-touch button {
-  min-width: 52px;
-  padding: 6px 10px;
-  color: var(--ink-2);
-  background: transparent;
-  border: 1px solid var(--line-2);
-  border-radius: 999px;
-  font-family: var(--font-body);
-  font-size: 10px;
-  font-weight: 700;
-  cursor: pointer;
-  touch-action: none;
-  transition: color 0.18s var(--ease), background 0.18s var(--ease),
-    border-color 0.18s var(--ease);
-}
-.footer-game-touch button:active,
-.footer-game-touch button.is-pressed {
-  color: var(--white);
-  background: var(--ink);
-  border-color: var(--ink);
-}
-.footer-game-sr {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border: 0;
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .site-footer:hover .footer-pixel-landscape {
+    opacity: 1;
+    transform: translateY(-3px);
+  }
 }
 
 @media (max-width: 900px) {
@@ -1316,51 +1195,53 @@ h3 {
     grid-template-columns: minmax(0, 1fr) 190px;
     gap: 32px;
   }
-  .footer-heading { font-size: clamp(52px, 7.7vw, 76px); }
-  .footer-game-stage { height: 166px; }
+
+  .footer-heading {
+    font-size: clamp(52px, 7.7vw, 76px);
+  }
+
+  .footer-link {
+    min-height: 58px;
+  }
 }
+
 @media (max-width: 640px) {
   .site-footer {
     margin-top: 76px;
     padding-top: 48px;
-    padding-bottom: 24px;
   }
+
   .footer-shell {
     grid-template-columns: 1fr;
     gap: 28px;
-    padding-bottom: 34px;
+    padding-bottom: 18px;
   }
+
   .footer-heading {
     font-size: clamp(48px, 12.5vw, 68px);
     line-height: 1;
     letter-spacing: -0.075em;
   }
-  .footer-links { width: 100%; }
-  .footer-link { min-height: 54px; font-size: 14px; }
-  .footer-game-head { flex-wrap: wrap; gap: 10px 16px; }
-  .footer-game-readout { gap: 12px; }
-  .footer-game-start { margin-left: auto; }
-  .footer-game-stage { height: 154px; }
-  .footer-game-foot { gap: 9px; min-height: 42px; }
-  .footer-game-foot p { font-size: 8px; letter-spacing: 0.04em; }
-  .footer-game-touch { gap: 5px; }
-  .footer-game-touch button {
-    min-width: 44px;
-    padding: 6px 8px;
-    font-size: 9px;
+
+  .footer-links {
+    width: 100%;
   }
-  .footer-game-distance { display: none; }
+
+  .footer-link {
+    min-height: 54px;
+    font-size: 14px;
+  }
+
+  .footer-pixel-landscape {
+    height: 116px;
+  }
 }
-@media (max-width: 380px) {
-  .footer-game-foot p { display: none; }
-  .footer-game-touch { margin-left: auto; }
-}
+
 @media (prefers-reduced-motion: reduce) {
   .footer-link-arrow,
-  .footer-game-overlay,
-  .footer-game-start,
-  .footer-game-touch button { transition: none; }
-  .footer-game-start:hover { transform: none; }
+  .footer-pixel-landscape {
+    transition: none;
+  }
 }
 
 
