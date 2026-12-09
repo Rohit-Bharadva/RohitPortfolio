@@ -34,57 +34,6 @@ document.addEventListener("DOMContentLoaded", () => {
   const yearEl = document.getElementById("year");
   if (yearEl) yearEl.textContent = new Date().getFullYear();
 
-  /* ---------- Footer: copy email ---------- */
-  const copyEmailButton = document.querySelector("[data-copy-email]");
-  if (copyEmailButton) {
-    copyEmailButton.addEventListener("click", async () => {
-      const email = copyEmailButton.getAttribute("data-copy-email");
-      const label = copyEmailButton.querySelector("[data-copy-label]");
-      try {
-        if (navigator.clipboard && window.isSecureContext) {
-          await navigator.clipboard.writeText(email);
-        } else {
-          const field = document.createElement("textarea");
-          field.value = email;
-          field.setAttribute("readonly", "");
-          field.style.position = "fixed";
-          field.style.opacity = "0";
-          document.body.appendChild(field);
-          field.select();
-          const copied = document.execCommand("copy");
-          field.remove();
-          if (!copied) throw new Error("Copy unavailable");
-        }
-        if (label) label.textContent = "Copied";
-        window.setTimeout(() => {
-          if (label) label.textContent = "Copy";
-        }, 1800);
-      } catch (error) {
-        if (label) label.textContent = "Select email";
-        window.setTimeout(() => {
-          if (label) label.textContent = "Copy";
-        }, 1800);
-      }
-    });
-  }
-
-  /* ---------- Footer: India local clock ---------- */
-  const footerClock = document.getElementById("footer-clock");
-  if (footerClock) {
-    const clockFormatter = new Intl.DateTimeFormat("en-IN", {
-      timeZone: "Asia/Kolkata",
-      hour: "2-digit",
-      minute: "2-digit",
-      second: "2-digit",
-      hour12: true
-    });
-    const updateFooterClock = () => {
-      footerClock.textContent = clockFormatter.format(new Date());
-    };
-    updateFooterClock();
-    window.setInterval(updateFooterClock, 1000);
-  }
-
   /* ---------- 5. Lenis smooth scroll ---------- */
   if (typeof Lenis !== "undefined" && !reduceMotion) {
     const lenis = new Lenis({ lerp: 0.1, smoothWheel: true, wheelMultiplier: 1 });
