@@ -184,55 +184,115 @@ document.addEventListener("DOMContentLoaded", () => {
         rect(x + 39, y + 5, 2, 9, palette.ink);
       }
 
+      function drawBikeWheel(cx, cy) {
+        // Rotating spokes with a chunky pixel rim.
+        ctx.save();
+        ctx.translate(Math.round(cx), Math.round(cy));
+        ctx.rotate(phase * 0.72);
+        ctx.strokeStyle = palette.mid;
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        for (let spoke = 0; spoke < 8; spoke++) {
+          const angle = (Math.PI * 2 * spoke) / 8;
+          ctx.moveTo(0, 0);
+          ctx.lineTo(Math.cos(angle) * 7, Math.sin(angle) * 7);
+        }
+        ctx.stroke();
+        ctx.restore();
+
+        rect(cx - 2, cy - 10, 4, 2, palette.ink);
+        rect(cx + 5, cy - 7, 3, 3, palette.ink);
+        rect(cx + 8, cy - 2, 2, 4, palette.ink);
+        rect(cx + 5, cy + 5, 3, 3, palette.ink);
+        rect(cx - 2, cy + 8, 4, 2, palette.ink);
+        rect(cx - 8, cy + 5, 3, 3, palette.ink);
+        rect(cx - 10, cy - 2, 2, 4, palette.ink);
+        rect(cx - 8, cy - 7, 3, 3, palette.ink);
+        rect(cx - 2, cy - 2, 4, 4, palette.ink);
+      }
+
+      function drawBikeLine(x1, y1, x2, y2, color, width = 3) {
+        ctx.strokeStyle = color;
+        ctx.lineWidth = width;
+        ctx.lineCap = "square";
+        ctx.lineJoin = "miter";
+        ctx.beginPath();
+        ctx.moveTo(Math.round(x1), Math.round(y1));
+        ctx.lineTo(Math.round(x2), Math.round(y2));
+        ctx.stroke();
+      }
+
       function drawBoy() {
         const x = Math.round(player.x);
         const feet = Math.round(player.feet);
-        const running = gameState === "running";
-        const step = Math.sin(phase) > 0;
-        rect(x + 8, groundY + 2, 34, 3, "#c3c7d0");
+        const wheelY = feet - 10;
+        const rearX = x + 14;
+        const frontX = x + 52;
+        const crankX = x + 34;
+        const crankY = wheelY - 1;
+        const seatX = x + 26;
+        const seatY = wheelY - 20;
+        const handleX = x + 47;
+        const handleY = wheelY - 23;
+        const crouched = player.ducking && !player.jumping;
 
-        if (player.ducking && !player.jumping) {
-          const top = feet - 31;
-          rect(x + 20, top + 3, 17, 12, palette.skin);
-          rect(x + 19, top, 18, 7, palette.ink);
-          rect(x + 30, top + 9, 8, 3, palette.skinShade);
-          rect(x + 6, top + 15, 27, 11, palette.ink);
-          rect(x + 3, top + 19, 9, 7, palette.mid);
-          rect(x + 14, top + 25, 18, 5, palette.mid);
-          rect(x + 2, top + 26, 12, 4, palette.ink);
-          rect(x + 29, top + 25, 13, 4, palette.ink);
-          return;
-        }
+        // Small shadow under the whole bicycle.
+        rect(x + 3, groundY + 2, 64, 3, "#c3c7d0");
 
-        const top = feet - 55;
-        // Head and hair.
-        rect(x + 15, top + 1, 20, 7, palette.ink);
-        rect(x + 11, top + 6, 26, 7, palette.ink);
-        rect(x + 15, top + 10, 21, 15, palette.skin);
-        rect(x + 12, top + 8, 7, 12, palette.ink);
-        rect(x + 32, top + 17, 5, 3, palette.skinShade);
-        rect(x + 30, top + 15, 2, 2, palette.ink);
+        // Wheels and frame are drawn behind the rider.
+        drawBikeWheel(rearX, wheelY);
+        drawBikeWheel(frontX, wheelY);
 
-        // Shirt and backpack.
-        rect(x + 10, top + 25, 25, 20, palette.ink);
-        rect(x + 7, top + 28, 5, 13, palette.mid);
-        rect(x + 34, top + 28, 5, 12, palette.skin);
-        rect(x + 12, top + 27, 4, 16, palette.mid);
+        drawBikeLine(rearX, wheelY, seatX, seatY, palette.mid, 3);
+        drawBikeLine(seatX, seatY, crankX, crankY, palette.mid, 3);
+        drawBikeLine(crankX, crankY, rearX, wheelY, palette.mid, 3);
+        drawBikeLine(seatX, seatY, handleX, handleY, palette.mid, 3);
+        drawBikeLine(handleX, handleY, frontX, wheelY, palette.mid, 3);
+        drawBikeLine(crankX, crankY, frontX, wheelY, palette.mid, 3);
 
-        // Alternating legs give the little runner a simple pixel run cycle.
-        if (running && step) {
-          rect(x + 5, top + 32, 5, 11, palette.skin);
-          rect(x + 13, top + 43, 7, 10, palette.mid);
-          rect(x + 27, top + 44, 7, 7, palette.mid);
-          rect(x + 9, top + 51, 10, 4, palette.ink);
-          rect(x + 28, top + 49, 10, 4, palette.ink);
-        } else {
-          rect(x + 5, top + 29, 5, 12, palette.skin);
-          rect(x + 14, top + 44, 7, 7, palette.mid);
-          rect(x + 26, top + 43, 7, 10, palette.mid);
-          rect(x + 12, top + 49, 10, 4, palette.ink);
-          rect(x + 26, top + 51, 10, 4, palette.ink);
-        }
+        // Seat, handlebar and pedals.
+        drawBikeLine(seatX - 5, seatY - 1, seatX + 5, seatY - 1, palette.ink, 3);
+        drawBikeLine(handleX - 1, handleY - 5, handleX + 6, handleY - 5, palette.ink, 3);
+        drawBikeLine(handleX + 1, handleY - 5, handleX, handleY + 1, palette.ink, 2);
+
+        const pedalAngle = phase * 1.35;
+        const pedal1X = crankX + Math.cos(pedalAngle) * 6;
+        const pedal1Y = crankY + Math.sin(pedalAngle) * 5;
+        const pedal2X = crankX - Math.cos(pedalAngle) * 6;
+        const pedal2Y = crankY - Math.sin(pedalAngle) * 5;
+        rect(pedal1X - 3, pedal1Y - 1, 7, 3, palette.ink);
+        rect(pedal2X - 3, pedal2Y - 1, 7, 3, palette.mid);
+
+        // Rider leans toward the handlebar when ducking beneath an airplane.
+        const headTop = crouched ? feet - 45 : feet - 62;
+        const bodyTop = crouched ? feet - 31 : feet - 43;
+        const bodyX = crouched ? x + 26 : x + 24;
+
+        // Far arm and far leg.
+        drawBikeLine(bodyX + 10, bodyTop + 7, handleX + 1, handleY - 1, palette.skinShade, 4);
+        drawBikeLine(bodyX + 7, bodyTop + 18, pedal2X, pedal2Y, palette.mid, 5);
+
+        // Shirt and small backpack.
+        rect(bodyX, bodyTop, 18, crouched ? 12 : 17, palette.ink);
+        rect(bodyX - 4, bodyTop + 3, 6, 11, palette.mid);
+        rect(bodyX + 4, bodyTop + 2, 4, 13, palette.mid);
+
+        // Near arm reaching for the handlebar.
+        drawBikeLine(bodyX + 13, bodyTop + 5, handleX + 1, handleY + 1, palette.skin, 4);
+        rect(handleX - 1, handleY - 1, 4, 4, palette.skinShade);
+
+        // Pedalling leg follows the crank's circular motion.
+        drawBikeLine(bodyX + 7, bodyTop + (crouched ? 10 : 15), pedal1X, pedal1Y, palette.mid, 5);
+        drawBikeLine(pedal1X, pedal1Y, pedal1X + 5, pedal1Y, palette.ink, 4);
+
+        // Head, hair and tiny face detail.
+        rect(x + 23, headTop, 18, 7, palette.ink);
+        rect(x + 20, headTop + 5, 22, 7, palette.ink);
+        rect(x + 24, headTop + 8, 17, 13, palette.skin);
+        rect(x + 21, headTop + 7, 5, 10, palette.ink);
+        rect(x + 37, headTop + 14, 4, 3, palette.skinShade);
+        rect(x + 35, headTop + 12, 2, 2, palette.ink);
+        rect(x + 25, headTop + 4, 13, 3, palette.mid);
       }
 
       function drawScene() {
@@ -372,11 +432,12 @@ document.addEventListener("DOMContentLoaded", () => {
         });
         obstacles = obstacles.filter((obstacle) => obstacle.x + obstacle.width > -30);
 
-        const playerHeight = player.ducking ? 25 : 48;
+        // Collision bounds cover the bicycle and rider together.
+        const playerHeight = player.ducking ? 35 : 58;
         const playerBox = {
-          x: player.x + 10,
+          x: player.x + 3,
           y: player.feet - playerHeight,
-          width: 25,
+          width: 59,
           height: playerHeight - 2
         };
 
