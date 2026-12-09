@@ -292,6 +292,7 @@ document.addEventListener("DOMContentLoaded", () => {
         gameState = "over";
         duckHeld = false;
         player.ducking = false;
+        if (duckButton) duckButton.classList.remove("is-pressed");
         best = Math.max(best, score);
         updateReadout();
         startButton.textContent = "Run again";
