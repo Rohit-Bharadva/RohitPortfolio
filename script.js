@@ -34,7 +34,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const yearEl = document.getElementById("year");
   if (yearEl) yearEl.textContent = new Date().getFullYear();
 
-  /* ---------- Footer mini-game: Rohit Run ---------- */
+  /* ---------- Footer mini-game: Pixel Quest ---------- */
   const footerGame = document.querySelector("[data-footer-game]");
   if (footerGame) {
     const canvas = footerGame.querySelector("[data-game-canvas]");
@@ -43,8 +43,9 @@ document.addEventListener("DOMContentLoaded", () => {
     const overlay = footerGame.querySelector("[data-game-overlay]");
     const prompt = footerGame.querySelector("[data-game-prompt]");
     const startButton = footerGame.querySelector("[data-game-start]");
+    const leftButton = footerGame.querySelector("[data-game-left]");
+    const rightButton = footerGame.querySelector("[data-game-right]");
     const jumpButton = footerGame.querySelector("[data-game-jump]");
-    const duckButton = footerGame.querySelector("[data-game-duck]");
     const scoreOutput = footerGame.querySelector("[data-game-score]");
     const bestOutput = footerGame.querySelector("[data-game-best]");
     const distanceOutput = footerGame.querySelector("[data-game-distance]");
@@ -52,256 +53,216 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (canvas && ctx && stage && overlay && startButton) {
       const GAME_HEIGHT = 176;
-      const GROUND_OFFSET = 27;
+      const GROUND_Y = 146;
+      const LEVEL_WIDTH = 3380;
+      const GOAL_X = 3260;
       const palette = {
         sky: "#f5f6f8",
-        ground: "#f5f6f8",
-        line: "#e3e5ea",
         ink: "#14161b",
         mid: "#565a66",
-        light: "#cdd0d8",
-        white: "#f5f6f8",
+        soft: "#93969f",
+        line: "#e3e5ea",
+        pale: "#eceef2",
+        white: "#ffffff",
         skin: "#c99574",
-        skinShade: "#a8755b"
+        skinShade: "#a8755b",
+        token: "#b28b4e",
+        tokenLight: "#e0c58f"
       };
+
+      const platformSeed = [
+        { x: 0, y: GROUND_Y, w: 500, h: 30, ground: true },
+        { x: 550, y: GROUND_Y, w: 430, h: 30, ground: true },
+        { x: 1030, y: GROUND_Y, w: 420, h: 30, ground: true },
+        { x: 1500, y: GROUND_Y, w: 380, h: 30, ground: true },
+        { x: 1940, y: GROUND_Y, w: 430, h: 30, ground: true },
+        { x: 2430, y: GROUND_Y, w: 390, h: 30, ground: true },
+        { x: 2880, y: GROUND_Y, w: 500, h: 30, ground: true },
+        { x: 360, y: 116, w: 88, h: 9 },
+        { x: 815, y: 105, w: 86, h: 9 },
+        { x: 1250, y: 113, w: 92, h: 9 },
+        { x: 1710, y: 96, w: 94, h: 9 },
+        { x: 2160, y: 108, w: 94, h: 9 },
+        { x: 2640, y: 100, w: 100, h: 9 },
+        { x: 3045, y: 112, w: 90, h: 9 }
+      ];
+      const tokenSeed = [
+        { x: 220, y: 119 }, { x: 400, y: 88 }, { x: 680, y: 119 },
+        { x: 855, y: 76 }, { x: 1135, y: 119 }, { x: 1295, y: 84 },
+        { x: 1605, y: 119 }, { x: 1755, y: 67 }, { x: 2050, y: 119 },
+        { x: 2205, y: 79 }, { x: 2535, y: 119 }, { x: 2690, y: 71 },
+        { x: 2995, y: 119 }, { x: 3090, y: 83 }
+      ];
+      const enemySeed = [
+        { x: 710, min: 660, max: 760 }, { x: 1160, min: 1100, max: 1215 },
+        { x: 1635, min: 1570, max: 1710 }, { x: 2260, min: 2195, max: 2320 },
+        { x: 2775, min: 2700, max: 2800 }
+      ];
 
       let worldWidth = 900;
       let pixelRatio = 1;
-      let groundY = GAME_HEIGHT - GROUND_OFFSET;
+      let cameraX = 0;
       let gameState = "idle";
       let score = 0;
       let best = 0;
-      let distance = 0;
-      let speed = 4.6;
-      let spawnCooldown = 72;
       let lastFrame = 0;
-      let duckHeld = false;
-      let phase = 0;
-      let obstacles = [];
+      let clock = 0;
+      let platforms = [];
+      let tokens = [];
+      let enemies = [];
+      let particles = [];
+      const input = { left: false, right: false };
 
       const player = {
-        x: 100,
-        feet: groundY,
-        velocityY: 0,
-        jumping: false,
-        ducking: false
+        x: 54, y: GROUND_Y - 27, w: 18, h: 27,
+        vx: 0, vy: 0, onGround: true, face: 1, runPhase: 0
       };
 
-      const setPrompt = (message) => {
-        if (prompt) prompt.textContent = message;
-      };
+      const setPrompt = (message) => { if (prompt) prompt.textContent = message; };
+      const setStatus = (message) => { if (statusOutput) statusOutput.textContent = message; };
 
-      const setStatus = (message) => {
-        if (statusOutput) statusOutput.textContent = message;
-      };
-
-      const updateReadout = () => {
+      function updateReadout() {
         if (scoreOutput) scoreOutput.textContent = String(score).padStart(3, "0");
         if (bestOutput) bestOutput.textContent = String(best).padStart(3, "0");
-        if (distanceOutput) distanceOutput.textContent = Math.floor(distance / 12) + " M";
-      };
+        if (distanceOutput) {
+          const progress = Math.max(0, Math.min(100, Math.floor((player.x / GOAL_X) * 100)));
+          distanceOutput.textContent = progress + "%";
+        }
+      }
 
-      const rect = (x, y, width, height, color) => {
+      function rect(x, y, w, h, color) {
         ctx.fillStyle = color;
-        ctx.fillRect(
-          Math.round(x),
-          Math.round(y),
-          Math.max(1, Math.round(width)),
-          Math.max(1, Math.round(height))
-        );
-      };
+        ctx.fillRect(Math.round(x), Math.round(y), Math.max(1, Math.round(w)), Math.max(1, Math.round(h)));
+      }
 
       function drawBackground() {
-        const w = worldWidth;
-        const ground = groundY;
-        rect(0, 0, w, GAME_HEIGHT, palette.sky);
-
-        // A quiet dotted sun sits behind the city.
-        const sunX = Math.round(w * 0.79);
-        const sunY = 42;
-        for (let row = -4; row <= 4; row++) {
-          for (let col = -4; col <= 4; col++) {
-            if (row * row + col * col <= 14 && (row + col) % 2 === 0) {
-              rect(sunX + col * 5, sunY + row * 5, 2, 2, palette.light);
-            }
+        rect(0, 0, worldWidth, GAME_HEIGHT, palette.sky);
+        const sunX = Math.round(worldWidth * 0.78);
+        for (let yy = -3; yy <= 3; yy++) {
+          for (let xx = -3; xx <= 3; xx++) {
+            if (xx * xx + yy * yy <= 8) rect(sunX + xx * 5, 35 + yy * 5, 2, 2, palette.line);
           }
         }
-
-        // Distant buildings move slowly to give the scene depth.
-        const farOffset = (distance * 0.16) % 126;
-        const heights = [28, 43, 34, 50, 26, 39, 47, 31];
-        for (let i = -2; i < Math.ceil(w / 126) + 2; i++) {
-          const x = i * 126 - farOffset;
-          const index = (i + 16) % heights.length;
-          const buildingHeight = heights[index < 0 ? index + heights.length : index];
-          const buildingWidth = 42 + ((i + 8) % 3) * 8;
-          const y = ground - buildingHeight;
-          rect(x, y, buildingWidth, buildingHeight, "#eceef2");
-          rect(x + 6, y + 8, 5, 5, "#eef0f4");
-          rect(x + 19, y + 8, 5, 5, "#eef0f4");
-          rect(x + 6, y + 20, 5, 5, "#eef0f4");
-          if (buildingHeight > 38) rect(x + 19, y + 20, 5, 5, "#eef0f4");
-          rect(x + buildingWidth - 5, y - 5, 3, 5, "#e3e5ea");
+        const cloudOffset = (cameraX * 0.12) % 230;
+        for (let i = -1; i < Math.ceil(worldWidth / 230) + 2; i++) {
+          const x = i * 230 - cloudOffset;
+          rect(x + 22, 34, 35, 3, "#eef0f4");
+          rect(x + 30, 29, 20, 5, "#eef0f4");
+          rect(x + 15, 37, 48, 2, "#eef0f4");
         }
-
-        rect(0, ground, w, GAME_HEIGHT - ground, palette.ground);
-        rect(0, ground, w, 2, palette.line);
-        const dashOffset = (distance * 1.25) % 42;
-        for (let x = -dashOffset; x < w + 30; x += 42) {
-          rect(x, ground + 12, 19, 2, "#e3e5ea");
+        const skylineOffset = (cameraX * 0.24) % 142;
+        const heights = [31, 47, 36, 56, 28, 42, 51, 34];
+        for (let i = -2; i < Math.ceil(worldWidth / 142) + 2; i++) {
+          const x = i * 142 - skylineOffset;
+          const idx = (i + 16) % heights.length;
+          const h = heights[idx < 0 ? idx + heights.length : idx];
+          rect(x, GROUND_Y - h, 48, h, "#eceef2");
+          rect(x + 8, GROUND_Y - h + 9, 5, 5, "#f5f6f8");
+          rect(x + 22, GROUND_Y - h + 9, 5, 5, "#f5f6f8");
+          if (h > 40) rect(x + 8, GROUND_Y - h + 22, 5, 5, "#f5f6f8");
+          rect(x + 5, GROUND_Y - h - 3, 38, 3, "#e3e5ea");
         }
       }
 
-      function drawBuilding(obstacle) {
-        const x = obstacle.x;
-        const y = groundY - obstacle.height;
-        const w = obstacle.width;
-        rect(x + 3, y + 5, w - 6, obstacle.height - 5, palette.mid);
-        rect(x, y + 10, 5, obstacle.height - 10, palette.ink);
-        rect(x + w - 5, y + 2, 5, obstacle.height - 2, palette.ink);
-        rect(x + 5, y, w - 10, 7, palette.ink);
-        rect(x + 9, y - 5, 3, 5, palette.ink);
-        rect(x + 9, y + 13, 5, 6, palette.white);
-        if (w > 28) rect(x + 19, y + 13, 5, 6, palette.white);
-        if (obstacle.height > 39) {
-          rect(x + 9, y + 25, 5, 6, palette.white);
-          if (w > 28) rect(x + 19, y + 25, 5, 6, palette.white);
+      function drawPlatform(p) {
+        const sx = p.x - cameraX;
+        if (sx > worldWidth + 5 || sx + p.w < -5) return;
+        if (p.ground) {
+          rect(sx, p.y, p.w, p.h, "#eef0f4");
+          rect(sx, p.y, p.w, 3, palette.mid);
+          rect(sx, p.y + 7, p.w, 1, palette.line);
+          for (let x = sx + 12; x < sx + p.w; x += 34) {
+            rect(x, p.y + 13, 12, 2, "#e3e5ea");
+          }
+        } else {
+          rect(sx, p.y, p.w, p.h, palette.ink);
+          rect(sx + 3, p.y + 3, p.w - 6, 3, "#cdd0d8");
+          for (let x = sx + 9; x < sx + p.w - 5; x += 22) {
+            rect(x, p.y + 5, 4, 2, palette.mid);
+          }
         }
       }
 
-      function drawAirplane(obstacle) {
-        const x = obstacle.x;
-        const y = obstacle.y;
-        rect(x - 15, y + 8, 12, 2, palette.light);
-        rect(x - 7, y + 8, 3, 2, palette.line);
-        rect(x + 4, y + 7, 37, 5, palette.ink);
-        rect(x, y + 6, 8, 7, palette.ink);
-        rect(x + 11, y + 1, 15, 6, palette.mid);
-        rect(x + 16, y - 4, 7, 6, palette.ink);
-        rect(x + 29, y + 2, 8, 5, palette.mid);
-        rect(x + 35, y + 4, 7, 8, palette.ink);
-        rect(x + 8, y + 12, 25, 3, palette.ink);
-        rect(x + 39, y + 5, 2, 9, palette.ink);
+      function drawToken(token) {
+        const x = token.x - cameraX;
+        if (x < -16 || x > worldWidth + 16 || token.taken) return;
+        const bob = Math.sin(clock * 0.08 + token.x) * 2;
+        rect(x - 5, token.y - 6 + bob, 10, 12, palette.token);
+        rect(x - 3, token.y - 8 + bob, 6, 2, palette.tokenLight);
+        rect(x - 2, token.y - 3 + bob, 4, 6, palette.white);
+        rect(x - 5, token.y + 6 + bob, 10, 2, palette.token);
       }
 
-      function drawBikeWheel(cx, cy) {
-        // Rotating spokes with a chunky pixel rim.
+      function drawBug(enemy) {
+        const x = enemy.x - cameraX;
+        if (x < -20 || x > worldWidth + 20) return;
+        const bob = Math.sin(clock * 0.12 + enemy.x) * 1;
+        rect(x - 8, enemy.y + 8 + bob, 5, 3, palette.ink);
+        rect(x + 4, enemy.y + 8 + bob, 5, 3, palette.ink);
+        rect(x - 8, enemy.y + 2 + bob, 16, 8, palette.mid);
+        rect(x - 5, enemy.y - 2 + bob, 10, 7, palette.ink);
+        rect(x - 3, enemy.y, 2, 2, palette.white);
+        rect(x + 2, enemy.y, 2, 2, palette.white);
+        rect(x - 2, enemy.y + 4 + bob, 1, 1, palette.ink);
+        rect(x + 2, enemy.y + 4 + bob, 1, 1, palette.ink);
+        rect(x - 11, enemy.y - 3 + bob, 3, 5, palette.ink);
+        rect(x + 8, enemy.y - 3 + bob, 3, 5, palette.ink);
+      }
+
+      function drawPlayer() {
+        const sx = Math.round(player.x - cameraX);
+        const sy = Math.round(player.y);
+        const moving = Math.abs(player.vx) > 0.2 && player.onGround;
+        const swing = moving ? Math.sin(player.runPhase) * 3 : 0;
         ctx.save();
-        ctx.translate(Math.round(cx), Math.round(cy));
-        ctx.rotate(phase * 0.72);
-        ctx.strokeStyle = palette.mid;
-        ctx.lineWidth = 1.4;
-        ctx.beginPath();
-        for (let spoke = 0; spoke < 8; spoke++) {
-          const angle = (Math.PI * 2 * spoke) / 8;
-          ctx.moveTo(0, 0);
-          ctx.lineTo(Math.cos(angle) * 7, Math.sin(angle) * 7);
-        }
-        ctx.stroke();
+        ctx.translate(sx + (player.face < 0 ? player.w : 0), sy);
+        if (player.face < 0) ctx.scale(-1, 1);
+        // Backpack and hoodie.
+        rect(1, 11, 5, 10, palette.mid);
+        rect(5, 10, 10, 11, palette.ink);
+        rect(7, 12, 5, 6, "#777d89");
+        // Neck, face and hair.
+        rect(7, 5, 8, 8, palette.skin);
+        rect(6, 2, 10, 5, palette.ink);
+        rect(5, 4, 3, 6, palette.ink);
+        rect(13, 7, 2, 2, palette.ink);
+        rect(9, 9, 2, 2, palette.skinShade);
+        // Arms.
+        rect(3, 12 + swing, 3, 7, palette.skin);
+        rect(13, 12 - swing, 3, 7, palette.skin);
+        // Legs and shoes.
+        rect(6, 20, 4, 5 + Math.max(0, swing), palette.ink);
+        rect(11, 20, 4, 5 + Math.max(0, -swing), palette.mid);
+        rect(4, 24 + Math.max(0, swing), 6, 3, palette.ink);
+        rect(11, 24 + Math.max(0, -swing), 6, 3, palette.ink);
+        // Tiny highlight on the backpack strap.
+        rect(6, 11, 1, 7, "#cdd0d8");
         ctx.restore();
-
-        rect(cx - 2, cy - 10, 4, 2, palette.ink);
-        rect(cx + 5, cy - 7, 3, 3, palette.ink);
-        rect(cx + 8, cy - 2, 2, 4, palette.ink);
-        rect(cx + 5, cy + 5, 3, 3, palette.ink);
-        rect(cx - 2, cy + 8, 4, 2, palette.ink);
-        rect(cx - 8, cy + 5, 3, 3, palette.ink);
-        rect(cx - 10, cy - 2, 2, 4, palette.ink);
-        rect(cx - 8, cy - 7, 3, 3, palette.ink);
-        rect(cx - 2, cy - 2, 4, 4, palette.ink);
+        if (player.onGround) rect(sx - 1, GROUND_Y + 3, 20, 2, "#dfe2e8");
       }
 
-      function drawBikeLine(x1, y1, x2, y2, color, width = 3) {
-        ctx.strokeStyle = color;
-        ctx.lineWidth = width;
-        ctx.lineCap = "square";
-        ctx.lineJoin = "miter";
-        ctx.beginPath();
-        ctx.moveTo(Math.round(x1), Math.round(y1));
-        ctx.lineTo(Math.round(x2), Math.round(y2));
-        ctx.stroke();
-      }
-
-      function drawBoy() {
-        const x = Math.round(player.x);
-        const feet = Math.round(player.feet);
-        const wheelY = feet - 10;
-        const rearX = x + 14;
-        const frontX = x + 52;
-        const crankX = x + 34;
-        const crankY = wheelY - 1;
-        const seatX = x + 26;
-        const seatY = wheelY - 20;
-        const handleX = x + 47;
-        const handleY = wheelY - 23;
-        const crouched = player.ducking && !player.jumping;
-
-        // Small shadow under the whole bicycle.
-        rect(x + 3, groundY + 2, 64, 3, "#c3c7d0");
-
-        // Wheels and frame are drawn behind the rider.
-        drawBikeWheel(rearX, wheelY);
-        drawBikeWheel(frontX, wheelY);
-
-        drawBikeLine(rearX, wheelY, seatX, seatY, palette.mid, 3);
-        drawBikeLine(seatX, seatY, crankX, crankY, palette.mid, 3);
-        drawBikeLine(crankX, crankY, rearX, wheelY, palette.mid, 3);
-        drawBikeLine(seatX, seatY, handleX, handleY, palette.mid, 3);
-        drawBikeLine(handleX, handleY, frontX, wheelY, palette.mid, 3);
-        drawBikeLine(crankX, crankY, frontX, wheelY, palette.mid, 3);
-
-        // Seat, handlebar and pedals.
-        drawBikeLine(seatX - 5, seatY - 1, seatX + 5, seatY - 1, palette.ink, 3);
-        drawBikeLine(handleX - 1, handleY - 5, handleX + 6, handleY - 5, palette.ink, 3);
-        drawBikeLine(handleX + 1, handleY - 5, handleX, handleY + 1, palette.ink, 2);
-
-        const pedalAngle = phase * 1.35;
-        const pedal1X = crankX + Math.cos(pedalAngle) * 6;
-        const pedal1Y = crankY + Math.sin(pedalAngle) * 5;
-        const pedal2X = crankX - Math.cos(pedalAngle) * 6;
-        const pedal2Y = crankY - Math.sin(pedalAngle) * 5;
-        rect(pedal1X - 3, pedal1Y - 1, 7, 3, palette.ink);
-        rect(pedal2X - 3, pedal2Y - 1, 7, 3, palette.mid);
-
-        // Rider leans toward the handlebar when ducking beneath an airplane.
-        const headTop = crouched ? feet - 33 : feet - 62;
-        const bodyTop = crouched ? feet - 23 : feet - 43;
-        const bodyX = crouched ? x + 26 : x + 24;
-
-        // Far arm and far leg.
-        drawBikeLine(bodyX + 10, bodyTop + 7, handleX + 1, handleY - 1, palette.skinShade, 4);
-        drawBikeLine(bodyX + 7, bodyTop + 18, pedal2X, pedal2Y, palette.mid, 5);
-
-        // Shirt and small backpack.
-        rect(bodyX, bodyTop, 18, crouched ? 12 : 17, palette.ink);
-        rect(bodyX - 4, bodyTop + 3, 6, 11, palette.mid);
-        rect(bodyX + 4, bodyTop + 2, 4, 13, palette.mid);
-
-        // Near arm reaching for the handlebar.
-        drawBikeLine(bodyX + 13, bodyTop + 5, handleX + 1, handleY + 1, palette.skin, 4);
-        rect(handleX - 1, handleY - 1, 4, 4, palette.skinShade);
-
-        // Pedalling leg follows the crank's circular motion.
-        drawBikeLine(bodyX + 7, bodyTop + (crouched ? 10 : 15), pedal1X, pedal1Y, palette.mid, 5);
-        drawBikeLine(pedal1X, pedal1Y, pedal1X + 5, pedal1Y, palette.ink, 4);
-
-        // Head, hair and tiny face detail.
-        rect(x + 23, headTop, 18, 7, palette.ink);
-        rect(x + 20, headTop + 5, 22, 7, palette.ink);
-        rect(x + 24, headTop + 8, 17, 13, palette.skin);
-        rect(x + 21, headTop + 7, 5, 10, palette.ink);
-        rect(x + 37, headTop + 14, 4, 3, palette.skinShade);
-        rect(x + 35, headTop + 12, 2, 2, palette.ink);
-        rect(x + 25, headTop + 4, 13, 3, palette.mid);
+      function drawPortal() {
+        const x = GOAL_X - cameraX;
+        if (x < -40 || x > worldWidth + 40) return;
+        rect(x - 13, GROUND_Y - 52, 26, 52, palette.ink);
+        rect(x - 9, GROUND_Y - 47, 18, 47, "#cdd0d8");
+        rect(x - 5, GROUND_Y - 42, 10, 42, palette.white);
+        rect(x - 2, GROUND_Y - 37, 4, 32, palette.tokenLight);
+        rect(x - 17, GROUND_Y - 4, 34, 4, palette.mid);
+        rect(x - 4, GROUND_Y - 59, 8, 7, palette.ink);
+        rect(x - 2, GROUND_Y - 57, 4, 3, palette.tokenLight);
       }
 
       function drawScene() {
         drawBackground();
-        obstacles.forEach((obstacle) => {
-          if (obstacle.type === "building") drawBuilding(obstacle);
-          else drawAirplane(obstacle);
-        });
-        drawBoy();
+        platforms.forEach(drawPlatform);
+        tokens.forEach(drawToken);
+        enemies.forEach(drawBug);
+        drawPortal();
+        drawPlayer();
+        // Small, quiet level marker.
+        rect(12, 12, 38, 2, palette.line);
+        rect(12, 12, Math.max(2, 38 * Math.min(1, player.x / GOAL_X)), 2, palette.mid);
       }
 
       function resizeCanvas() {
@@ -313,174 +274,203 @@ document.addEventListener("DOMContentLoaded", () => {
         canvas.height = Math.round(GAME_HEIGHT * pixelRatio);
         ctx.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
         ctx.imageSmoothingEnabled = false;
-        groundY = GAME_HEIGHT - GROUND_OFFSET;
-        player.x = Math.max(42, Math.min(108, worldWidth * 0.13));
-        if (gameState !== "running") player.feet = groundY;
+        cameraX = Math.max(0, Math.min(LEVEL_WIDTH - worldWidth, player.x - worldWidth * 0.28));
         drawScene();
+      }
+
+      function makeLevel() {
+        platforms = platformSeed.map((p) => ({ ...p }));
+        tokens = tokenSeed.map((t) => ({ ...t, taken: false }));
+        enemies = enemySeed.map((e) => ({
+          x: e.x, startX: e.x, min: e.min, max: e.max,
+          y: GROUND_Y - 17, direction: 1, alive: true
+        }));
+        particles = [];
       }
 
       function resetGame() {
         score = 0;
-        distance = 0;
-        speed = 4.6;
-        spawnCooldown = 72;
-        phase = 0;
-        duckHeld = false;
-        player.feet = groundY;
-        player.velocityY = 0;
-        player.jumping = false;
-        player.ducking = false;
-        obstacles = [];
-        if (duckButton) duckButton.classList.remove("is-pressed");
+        clock = 0;
+        cameraX = 0;
+        input.left = false;
+        input.right = false;
+        player.x = 54;
+        player.y = GROUND_Y - player.h;
+        player.vx = 0;
+        player.vy = 0;
+        player.onGround = true;
+        player.face = 1;
+        player.runPhase = 0;
+        makeLevel();
         updateReadout();
       }
 
       function startGame() {
-        const alreadyRunning = gameState === "running";
         resetGame();
         gameState = "running";
         lastFrame = 0;
         startButton.textContent = "Restart";
         overlay.classList.add("is-hidden");
-        setStatus("Game started. Jump over buildings and duck under airplanes.");
-        if (!alreadyRunning) {
-          window.requestAnimationFrame(gameLoop);
-        }
+        setStatus("Level started. Move with the arrow keys or buttons, jump over gaps and collect the code tokens.");
+        window.requestAnimationFrame(gameLoop);
+        stage.focus({ preventScroll: true });
       }
 
-      function finishGame() {
-        gameState = "over";
-        duckHeld = false;
-        player.ducking = false;
-        if (duckButton) duckButton.classList.remove("is-pressed");
+      function finishGame(won) {
+        gameState = won ? "won" : "over";
         best = Math.max(best, score);
         updateReadout();
-        startButton.textContent = "Run again";
-        setPrompt("RUN OVER · " + score + " M");
+        startButton.textContent = won ? "Play again" : "Try again";
+        setPrompt((won ? "LEVEL CLEAR" : "TRY AGAIN") + " · " + score + " PTS");
         overlay.classList.remove("is-hidden");
-        setStatus("Run over. Score " + score + ". Press Run again to play.");
+        setStatus(won ? "Level complete. You collected " + score + " points." : "Level ended. Press Try again to restart.");
       }
 
       function jump() {
         if (gameState !== "running") return;
-        if (!player.jumping && player.feet >= groundY - 1) {
-          player.velocityY = -10.4;
-          player.jumping = true;
-          player.ducking = false;
+        if (player.onGround) {
+          player.vy = -8.6;
+          player.onGround = false;
         }
       }
 
-      function setDucking(active) {
-        duckHeld = active;
-        player.ducking = active && !player.jumping && gameState === "running";
-        if (duckButton) duckButton.classList.toggle("is-pressed", active);
+      function rectsOverlap(a, b) {
+        return a.x < b.x + b.w && a.x + a.w > b.x &&
+          a.y < b.y + b.h && a.y + a.h > b.y;
       }
 
-      function rectanglesOverlap(a, b) {
-        return a.x < b.x + b.width && a.x + a.width > b.x &&
-          a.y < b.y + b.height && a.y + a.height > b.y;
-      }
-
-      function spawnObstacle() {
-        if (Math.random() < 0.29) {
-          obstacles.push({
-            type: "plane",
-            x: worldWidth + 30,
-            y: groundY - 51,
-            width: 44,
-            height: 17
+      function addBurst(x, y) {
+        for (let i = 0; i < 6; i++) {
+          particles.push({
+            x, y, vx: (Math.random() - 0.5) * 2.8,
+            vy: -1 - Math.random() * 2.1, life: 22
           });
+        }
+      }
+
+      function updateGame(delta) {
+        clock += delta;
+        const direction = (input.right ? 1 : 0) - (input.left ? 1 : 0);
+        if (direction) {
+          player.vx = direction * 3.05;
+          player.face = direction;
         } else {
-          const width = 24 + Math.floor(Math.random() * 14);
-          const height = 29 + Math.floor(Math.random() * 28);
-          obstacles.push({
-            type: "building",
-            x: worldWidth + 24,
-            width,
-            height
-          });
+          player.vx *= Math.pow(0.72, delta);
+          if (Math.abs(player.vx) < 0.08) player.vx = 0;
         }
-        spawnCooldown = Math.max(57, 83 + Math.random() * 48 - (speed - 4.6) * 4);
+
+        const previousY = player.y;
+        const previousBottom = player.y + player.h;
+        player.x = Math.max(0, Math.min(LEVEL_WIDTH - player.w, player.x + player.vx * delta));
+        player.vy += 0.48 * delta;
+        player.y += player.vy * delta;
+        player.onGround = false;
+
+        // Land only when falling onto the top of a platform.
+        if (player.vy >= 0) {
+          for (const p of platforms) {
+            const overlapsX = player.x + player.w - 2 > p.x && player.x + 2 < p.x + p.w;
+            const nextBottom = player.y + player.h;
+            if (overlapsX && previousBottom <= p.y + 3 && nextBottom >= p.y && previousY < p.y + 4) {
+              player.y = p.y - player.h;
+              player.vy = 0;
+              player.onGround = true;
+              break;
+            }
+          }
+        }
+
+        if (player.onGround && Math.abs(player.vx) > 0.2) player.runPhase += 0.3 * delta;
+
+        // Pick up code tokens.
+        tokens.forEach((token) => {
+          if (token.taken) return;
+          const dx = (player.x + player.w / 2) - token.x;
+          const dy = (player.y + player.h / 2) - token.y;
+          if (Math.hypot(dx, dy) < 19) {
+            token.taken = true;
+            score += 10;
+            addBurst(token.x, token.y);
+          }
+        });
+
+        // Bugs can be jumped on; a side collision ends the run.
+        for (const enemy of enemies) {
+          if (!enemy.alive) continue;
+          enemy.x += enemy.direction * 0.7 * delta;
+          if (enemy.x < enemy.min || enemy.x > enemy.max) enemy.direction *= -1;
+          const box = { x: enemy.x - 8, y: enemy.y - 2, w: 16, h: 13 };
+          const hero = { x: player.x + 2, y: player.y + 2, w: player.w - 4, h: player.h - 3 };
+          if (rectsOverlap(hero, box)) {
+            if (player.vy > 0 && previousBottom <= enemy.y + 5) {
+              enemy.alive = false;
+              player.y = enemy.y - player.h + 2;
+              player.vy = -5.2;
+              player.onGround = false;
+              score += 25;
+              addBurst(enemy.x, enemy.y);
+            } else {
+              finishGame(false);
+              return;
+            }
+          }
+        }
+
+        particles = particles.filter((p) => p.life > 0);
+        particles.forEach((p) => {
+          p.x += p.vx * delta;
+          p.y += p.vy * delta;
+          p.vy += 0.08 * delta;
+          p.life -= delta;
+        });
+
+        if (player.y > GAME_HEIGHT + 35) {
+          finishGame(false);
+          return;
+        }
+        if (player.x >= GOAL_X) {
+          finishGame(true);
+          return;
+        }
+        cameraX = Math.max(0, Math.min(LEVEL_WIDTH - worldWidth, player.x - worldWidth * 0.28));
       }
 
       function gameLoop(timestamp) {
         if (gameState !== "running") return;
         const delta = lastFrame ? Math.min((timestamp - lastFrame) / 16.67, 2) : 1;
         lastFrame = timestamp;
-
-        distance += speed * delta;
-        score = Math.floor(distance / 38);
-        speed = Math.min(9.1, 4.6 + score * 0.018);
-        phase += 0.19 * delta;
-
-        if (player.jumping) {
-          player.velocityY += 0.57 * delta;
-          player.feet += player.velocityY * delta;
-          if (player.feet >= groundY) {
-            player.feet = groundY;
-            player.velocityY = 0;
-            player.jumping = false;
-          }
-        }
-        player.ducking = duckHeld && !player.jumping;
-
-        spawnCooldown -= delta;
-        if (spawnCooldown <= 0) spawnObstacle();
-
-        obstacles.forEach((obstacle) => {
-          obstacle.x -= speed * delta * (obstacle.type === "plane" ? 1.08 : 1);
-        });
-        obstacles = obstacles.filter((obstacle) => obstacle.x + obstacle.width > -30);
-
-        // Collision bounds cover the bicycle and rider together.
-        const playerHeight = player.ducking ? 35 : 58;
-        const playerBox = {
-          x: player.x + 3,
-          y: player.feet - playerHeight,
-          width: 59,
-          height: playerHeight - 2
-        };
-
-        for (const obstacle of obstacles) {
-          const obstacleBox = obstacle.type === "building"
-            ? {
-                x: obstacle.x + 2,
-                y: groundY - obstacle.height + 3,
-                width: obstacle.width - 4,
-                height: obstacle.height - 3
-              }
-            : {
-                x: obstacle.x + 4,
-                y: obstacle.y + 2,
-                width: 36,
-                height: 13
-              };
-
-          if (rectanglesOverlap(playerBox, obstacleBox)) {
-            finishGame();
-            break;
-          }
-        }
-
+        updateGame(delta);
         updateReadout();
         drawScene();
-
-        if (gameState === "running") {
-          window.requestAnimationFrame(gameLoop);
-        }
+        if (gameState === "running") window.requestAnimationFrame(gameLoop);
       }
 
-      startButton.addEventListener("click", () => {
-        startGame();
-        stage.focus({ preventScroll: true });
-      });
+      function setButtonState(button, active) {
+        if (button) button.classList.toggle("is-pressed", active);
+      }
 
-      stage.addEventListener("click", () => {
-        if (gameState !== "running") startGame();
-        else jump();
-        stage.focus({ preventScroll: true });
-      });
+      function bindDirectionButton(button, direction) {
+        if (!button) return;
+        const down = (event) => {
+          event.preventDefault();
+          input[direction] = true;
+          setButtonState(button, true);
+          try { button.setPointerCapture(event.pointerId); } catch (error) {}
+        };
+        const up = () => {
+          input[direction] = false;
+          setButtonState(button, false);
+        };
+        button.addEventListener("pointerdown", down);
+        ["pointerup", "pointercancel", "lostpointercapture", "pointerleave"].forEach((name) => {
+          button.addEventListener(name, up);
+        });
+      }
 
+      bindDirectionButton(leftButton, "left");
+      bindDirectionButton(rightButton, "right");
+
+      startButton.addEventListener("click", startGame);
       if (jumpButton) {
         jumpButton.addEventListener("click", () => {
           if (gameState !== "running") startGame();
@@ -489,39 +479,43 @@ document.addEventListener("DOMContentLoaded", () => {
         });
       }
 
-      if (duckButton) {
-        duckButton.addEventListener("pointerdown", (event) => {
-          event.preventDefault();
-          if (gameState !== "running") startGame();
-          setDucking(true);
-          try { duckButton.setPointerCapture(event.pointerId); } catch (error) {}
-        });
-        ["pointerup", "pointercancel", "lostpointercapture"].forEach((eventName) => {
-          duckButton.addEventListener(eventName, () => setDucking(false));
-        });
-      }
+      stage.addEventListener("click", () => {
+        if (gameState !== "running") startGame();
+        else jump();
+        stage.focus({ preventScroll: true });
+      });
 
       footerGame.addEventListener("keydown", (event) => {
-        const buttonTarget = event.target && event.target.closest && event.target.closest("button");
-        if (buttonTarget && event.code === "Space") return;
-
-        if (event.code === "Space" || event.code === "ArrowUp") {
+        const onButton = event.target && event.target.closest && event.target.closest("button");
+        if (onButton) return;
+        if (["ArrowLeft", "ArrowRight", "ArrowUp", "Space", "KeyA", "KeyD"].includes(event.code)) {
           event.preventDefault();
-          if (gameState !== "running") startGame();
-          else jump();
         }
-        if (event.code === "ArrowDown") {
-          event.preventDefault();
+        if (event.code === "ArrowLeft" || event.code === "KeyA") {
+          input.left = true;
           if (gameState !== "running") startGame();
-          setDucking(true);
+        }
+        if (event.code === "ArrowRight" || event.code === "KeyD") {
+          input.right = true;
+          if (gameState !== "running") startGame();
+        }
+        if (event.code === "Space" || event.code === "ArrowUp") {
+          if (gameState !== "running") startGame();
+          jump();
         }
       });
 
       footerGame.addEventListener("keyup", (event) => {
-        if (event.code === "ArrowDown") setDucking(false);
+        if (event.code === "ArrowLeft" || event.code === "KeyA") input.left = false;
+        if (event.code === "ArrowRight" || event.code === "KeyD") input.right = false;
       });
 
-      window.addEventListener("blur", () => setDucking(false));
+      window.addEventListener("blur", () => {
+        input.left = false;
+        input.right = false;
+        setButtonState(leftButton, false);
+        setButtonState(rightButton, false);
+      });
 
       if ("ResizeObserver" in window) {
         const resizeObserver = new ResizeObserver(resizeCanvas);
@@ -532,8 +526,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
       if (bestOutput) bestOutput.textContent = "000";
       resizeCanvas();
+      resetGame();
+      drawScene();
       updateReadout();
-      setStatus("Game ready. Press Start run or tap the game.");
+      setStatus("Game ready. Press Play level or tap the game to start.");
     }
   }
 
