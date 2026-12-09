@@ -10,7 +10,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
-    <link rel="stylesheet" href="style.css?v=minimal-footer-20261209" />
+    <link rel="stylesheet" href="style.css?v=pixel-landscape-footer-20261209" />
     <link rel="stylesheet" href="pages.css" />
     <link rel="icon" type="image/x-icon" href="images/R Logo.png" />
   </head>
@@ -99,30 +99,58 @@
       
     </main>
 
-        <footer class="site-footer container" aria-labelledby="footer-heading">
-      <h2 class="footer-heading" id="footer-heading">
-        Let’s build
-        <span>something real.</span>
-      </h2>
+        <footer class="site-footer" aria-labelledby="footer-heading">
+      <div class="footer-shell container">
+        <h2 class="footer-heading" id="footer-heading">
+          Let’s build
+          <span>something real.</span>
+        </h2>
 
-      <nav class="footer-actions" aria-label="Get in touch">
-        <a class="footer-action footer-action--primary" href="mailto:rohitbharadava15@gmail.com">
-          <span>Email</span>
-          <span class="footer-action-icon" aria-hidden="true">
-            <svg viewBox="0 0 20 20" fill="none">
-              <path d="M5 15 15 5M6 5h9v9" />
-            </svg>
-          </span>
-        </a>
-        <a class="footer-action footer-action--secondary" href="https://www.linkedin.com/in/rohit-bharadva-0b0139296" target="_blank" rel="noopener noreferrer">
-          <span>LinkedIn</span>
-          <span class="footer-action-icon" aria-hidden="true">
-            <svg viewBox="0 0 20 20" fill="none">
-              <path d="M5 15 15 5M6 5h9v9" />
-            </svg>
-          </span>
-        </a>
-      </nav>
+        <nav class="footer-links" aria-label="Get in touch">
+          <a class="footer-link" href="mailto:rohitbharadava15@gmail.com">
+            <span>Email</span>
+            <span class="footer-link-arrow" aria-hidden="true">
+              <svg viewBox="0 0 20 20" fill="none">
+                <path d="M5 15 15 5M6 5h9v9" />
+              </svg>
+            </span>
+          </a>
+          <a class="footer-link" href="https://www.linkedin.com/in/rohit-bharadva-0b0139296" target="_blank" rel="noopener noreferrer">
+            <span>LinkedIn</span>
+            <span class="footer-link-arrow" aria-hidden="true">
+              <svg viewBox="0 0 20 20" fill="none">
+                <path d="M5 15 15 5M6 5h9v9" />
+              </svg>
+            </span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="footer-pixel-landscape" aria-hidden="true">
+        <svg viewBox="0 0 1440 220" role="presentation" preserveAspectRatio="xMidYMax slice">
+          <defs>
+            <pattern id="footer-dot-pattern" width="12" height="12" patternUnits="userSpaceOnUse">
+              <circle cx="2.4" cy="2.4" r="1.75" fill="#565a66" />
+            </pattern>
+            <pattern id="footer-dot-pattern-front" width="10" height="10" patternUnits="userSpaceOnUse">
+              <circle cx="2.2" cy="2.2" r="1.65" fill="#14161b" />
+            </pattern>
+            <clipPath id="footer-far-hills">
+              <path d="M0 154 H60 V145 H120 V128 H180 V137 H240 V120 H300 V108 H360 V119 H420 V139 H480 V148 H540 V137 H600 V116 H660 V94 H720 V82 H780 V98 H840 V121 H900 V141 H960 V133 H1020 V113 H1080 V100 H1140 V112 H1200 V133 H1260 V145 H1320 V136 H1380 V149 H1440 V220 H0 Z" />
+            </clipPath>
+            <clipPath id="footer-near-hills">
+              <path d="M0 184 H90 V175 H180 V183 H270 V169 H360 V160 H450 V174 H540 V188 H630 V177 H720 V162 H810 V171 H900 V187 H990 V179 H1080 V164 H1170 V171 H1260 V187 H1350 V177 H1440 V184 H1440 V220 H0 Z" />
+            </clipPath>
+            <clipPath id="footer-pixel-sun">
+              <circle cx="1090" cy="62" r="25" />
+            </clipPath>
+          </defs>
+
+          <circle cx="1090" cy="62" r="25" fill="url(#footer-dot-pattern)" clip-path="url(#footer-pixel-sun)" opacity=".58" />
+          <rect width="1440" height="220" fill="url(#footer-dot-pattern)" clip-path="url(#footer-far-hills)" opacity=".62" />
+          <rect width="1440" height="220" fill="url(#footer-dot-pattern-front)" clip-path="url(#footer-near-hills)" opacity=".52" />
+        </svg>
+      </div>
     </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/lenis/dist/lenis.min.js"></script>
