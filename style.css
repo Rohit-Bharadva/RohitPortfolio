@@ -1149,27 +1149,15 @@ h3 {
   outline-offset: 5px;
 }
 
-/* Open, full-bleed mini game */
-.footer-game {
-  position: relative;
-  width: 100%;
-  padding-top: 4px;
-}
-
-.footer-game-head,
-.footer-game-foot {
-  width: min(calc(100% - 48px), var(--container));
-  margin-inline: auto;
-}
-
+/* Mini game */
+.footer-game { position: relative; padding-top: 4px; }
 .footer-game-head {
   display: flex;
   align-items: center;
   gap: 26px;
   min-height: 34px;
-  margin-bottom: 8px;
+  margin-bottom: 12px;
 }
-
 .footer-game-name,
 .footer-game-readout,
 .footer-game-foot p,
@@ -1180,34 +1168,29 @@ h3 {
   font-weight: 700;
   letter-spacing: 0.085em;
 }
-
 .footer-game-name {
   display: inline-flex;
   align-items: center;
   gap: 8px;
   color: var(--ink);
 }
-
 .footer-game-name > span {
   width: 7px;
   height: 7px;
-  background: #20a879;
+  background: var(--ink);
   border-radius: 50%;
 }
-
 .footer-game-readout {
   display: flex;
   gap: 22px;
   margin-left: auto;
 }
-
 .footer-game-readout b {
   margin-left: 5px;
   color: var(--ink);
   font-weight: 800;
   font-variant-numeric: tabular-nums;
 }
-
 .footer-game-start {
   display: inline-flex;
   align-items: center;
@@ -1226,72 +1209,58 @@ h3 {
   transition: color 0.22s var(--ease), background 0.22s var(--ease),
     transform 0.22s var(--ease);
 }
-
 .footer-game-start:hover {
   color: var(--ink);
   background: transparent;
   transform: translateY(-1px);
 }
-
 .footer-game-start:focus-visible,
 .footer-game-touch button:focus-visible {
   outline: 2px solid var(--ink);
   outline-offset: 4px;
 }
-
-/* No card, no border and no side gutter: the world blends into the page. */
 .footer-game-stage {
   position: relative;
-  width: 100%;
-  height: 190px;
+  height: 176px;
   overflow: hidden;
-  background: #bfe8f5;
-  border: 0;
-  border-radius: 0;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: 13px;
   cursor: pointer;
   touch-action: manipulation;
   outline: none;
 }
-
 .footer-game-stage:focus-visible {
-  outline: 1px solid var(--line-2);
-  outline-offset: -1px;
+  border-color: var(--line-2);
+  box-shadow: 0 0 0 2px rgba(20, 22, 27, 0.08);
 }
-
 .footer-game-canvas {
   display: block;
   width: 100%;
   height: 100%;
-  background: #bfe8f5;
   image-rendering: pixelated;
 }
-
 .footer-game-overlay {
   position: absolute;
   inset: 0;
   display: grid;
   place-items: center;
-  background: transparent;
+  background: rgba(245, 246, 248, 0.32);
   pointer-events: none;
   transition: opacity 0.2s ease;
 }
-
 .footer-game-overlay span {
-  padding: 0;
-  color: var(--ink-2);
-  background: transparent;
-  border: 0;
-  border-radius: 0;
+  padding: 9px 13px;
+  color: var(--ink);
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid rgba(205, 208, 216, 0.9);
+  border-radius: 999px;
   font-family: var(--font-mono);
   font-size: 10px;
   font-weight: 700;
-  letter-spacing: 0.09em;
+  letter-spacing: 0.07em;
 }
-
-.footer-game-overlay.is-hidden {
-  opacity: 0;
-}
-
+.footer-game-overlay.is-hidden { opacity: 0; }
 .footer-game-foot {
   display: flex;
   align-items: center;
@@ -1299,26 +1268,16 @@ h3 {
   gap: 16px;
   min-height: 43px;
 }
-
-.footer-game-foot p {
-  margin: 0;
-}
-
+.footer-game-foot p { margin: 0; }
 .footer-game-foot p span {
   margin: 0 5px;
   color: var(--ink-2);
 }
-
 .footer-game-distance {
   margin-left: auto;
   font-variant-numeric: tabular-nums;
 }
-
-.footer-game-touch {
-  display: flex;
-  gap: 7px;
-}
-
+.footer-game-touch { display: flex; gap: 7px; }
 .footer-game-touch button {
   min-width: 52px;
   padding: 6px 10px;
@@ -1334,14 +1293,12 @@ h3 {
   transition: color 0.18s var(--ease), background 0.18s var(--ease),
     border-color 0.18s var(--ease);
 }
-
 .footer-game-touch button:active,
 .footer-game-touch button.is-pressed {
   color: var(--white);
   background: var(--ink);
   border-color: var(--ink);
 }
-
 .footer-game-sr {
   position: absolute;
   width: 1px;
@@ -1359,14 +1316,9 @@ h3 {
     grid-template-columns: minmax(0, 1fr) 190px;
     gap: 32px;
   }
-  .footer-heading {
-    font-size: clamp(52px, 7.7vw, 76px);
-  }
-  .footer-game-stage {
-    height: 176px;
-  }
+  .footer-heading { font-size: clamp(52px, 7.7vw, 76px); }
+  .footer-game-stage { height: 166px; }
 }
-
 @media (max-width: 640px) {
   .site-footer {
     margin-top: 76px;
@@ -1383,60 +1335,26 @@ h3 {
     line-height: 1;
     letter-spacing: -0.075em;
   }
-  .footer-links {
-    width: 100%;
-  }
-  .footer-link {
-    min-height: 54px;
-    font-size: 14px;
-  }
-  .footer-game-head,
-  .footer-game-foot {
-    width: calc(100% - 32px);
-  }
-  .footer-game-head {
-    flex-wrap: wrap;
-    gap: 10px 16px;
-  }
-  .footer-game-readout {
-    gap: 12px;
-  }
-  .footer-game-start {
-    margin-left: auto;
-  }
-  .footer-game-stage {
-    height: 158px;
-  }
-  .footer-game-foot {
-    gap: 9px;
-    min-height: 42px;
-  }
-  .footer-game-foot p {
-    font-size: 8px;
-    letter-spacing: 0.04em;
-  }
-  .footer-game-touch {
-    gap: 5px;
-  }
+  .footer-links { width: 100%; }
+  .footer-link { min-height: 54px; font-size: 14px; }
+  .footer-game-head { flex-wrap: wrap; gap: 10px 16px; }
+  .footer-game-readout { gap: 12px; }
+  .footer-game-start { margin-left: auto; }
+  .footer-game-stage { height: 154px; }
+  .footer-game-foot { gap: 9px; min-height: 42px; }
+  .footer-game-foot p { font-size: 8px; letter-spacing: 0.04em; }
+  .footer-game-touch { gap: 5px; }
   .footer-game-touch button {
     min-width: 44px;
     padding: 6px 8px;
     font-size: 9px;
   }
-  .footer-game-distance {
-    display: none;
-  }
+  .footer-game-distance { display: none; }
 }
-
 @media (max-width: 380px) {
-  .footer-game-foot p {
-    display: none;
-  }
-  .footer-game-touch {
-    margin-left: auto;
-  }
+  .footer-game-foot p { display: none; }
+  .footer-game-touch { margin-left: auto; }
 }
-
 @media (prefers-reduced-motion: reduce) {
   .footer-link-arrow,
   .footer-game-overlay,
