@@ -1094,7 +1094,7 @@ h3 {
   letter-spacing: -0.055em;
 }
 .footer-intro h2 em {
-  color: var(--accent);
+  color: var(--ink);
   font-style: normal;
 }
 .footer-intro p {
@@ -1127,7 +1127,7 @@ h3 {
 .footer-bubble--reply {
   align-self: flex-end;
   color: var(--white);
-  background: var(--accent);
+  background: var(--ink);
   border-bottom-right-radius: 5px;
 }
 .footer-email-card {
@@ -1152,7 +1152,7 @@ h3 {
 .footer-email-card > a:hover,
 .footer-contact-links a:hover,
 .footer-conversation-link:hover {
-  color: var(--accent);
+  color: var(--ink);
 }
 .footer-copy {
   flex: 0 0 auto;
@@ -1171,9 +1171,9 @@ h3 {
   transition: color 0.2s var(--ease), background 0.2s var(--ease), border-color 0.2s var(--ease);
 }
 .footer-copy:hover {
-  color: var(--accent);
-  background: var(--accent-tint);
-  border-color: #d7ddff;
+  color: var(--ink);
+  background: var(--surface-2);
+  border-color: var(--line-2);
 }
 .footer-conversation-note {
   margin-top: 7px;
@@ -1191,7 +1191,7 @@ h3 {
 }
 .footer-conversation-link span,
 .footer-contact-links a span {
-  color: var(--accent);
+  color: var(--ink);
 }
 .footer-contact-row {
   display: flex;
