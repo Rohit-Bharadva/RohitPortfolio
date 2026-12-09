@@ -318,38 +318,6 @@ document.addEventListener("DOMContentLoaded", () => {
           strokePath([[x + 40, top + 33], [x + 48, top + 37], [x + 44, top + 40]], colors.skin, 6);
         }
 
-        // Ears and face: rounded cheeks, large bright eyes and a small smile.
-        const faceTop = top + 9;
-        ellipse(x + 12, faceTop + 20, 5.5, 7, colors.skin, colors.outline, 1.5);
-        ellipse(x + 47, faceTop + 20, 5.5, 7, colors.skin, colors.outline, 1.5);
-        ellipse(x + 29, faceTop + 19, 19, 22, colors.skin, colors.outline, 1.7);
-        ellipse(x + 30, faceTop + 25, 15, 13, colors.skinLight);
-        ellipse(x + 19, faceTop + 27, 4.5, 2.6, colors.cheek);
-        ellipse(x + 40, faceTop + 27, 4.5, 2.6, colors.cheek);
-
-        // Big anime-style eyes, each with a dark iris and tiny catchlights.
-        ellipse(x + 22, faceTop + 18, 6.8, 8.2, "#ffffff", colors.outline, 1.5);
-        ellipse(x + 37, faceTop + 18, 6.8, 8.2, "#ffffff", colors.outline, 1.5);
-        ellipse(x + 23, faceTop + 19, 4.5, 6.1, colors.eye);
-        ellipse(x + 38, faceTop + 19, 4.5, 6.1, colors.eye);
-        ellipse(x + 23, faceTop + 21, 2.1, 3, "#160f12");
-        ellipse(x + 38, faceTop + 21, 2.1, 3, "#160f12");
-        ellipse(x + 21, faceTop + 16, 1.8, 2.1, "#ffffff");
-        ellipse(x + 36, faceTop + 16, 1.8, 2.1, "#ffffff");
-
-        // Expressive eyebrows and tiny nose.
-        strokePath([[x + 16, faceTop + 9], [x + 21, faceTop + 7], [x + 26, faceTop + 9]], colors.hairDeep, 2);
-        strokePath([[x + 33, faceTop + 9], [x + 38, faceTop + 7], [x + 43, faceTop + 9]], colors.hairDeep, 2);
-        ellipse(x + 30, faceTop + 25, 1.7, 1.2, colors.skinShade);
-
-        ctx.beginPath();
-        ctx.moveTo(x + 24, faceTop + 31);
-        ctx.quadraticCurveTo(x + 30, faceTop + 37, x + 37, faceTop + 31);
-        ctx.strokeStyle = colors.outline;
-        ctx.lineWidth = 1.8;
-        ctx.lineCap = "round";
-        ctx.stroke();
-
         // Big, tousled chestnut hair with separate swept spikes.
         polygon(
           [[x + 9, faceTop + 18], [x + 5, faceTop + 10], [x + 9, faceTop + 5],
@@ -382,6 +350,39 @@ document.addEventListener("DOMContentLoaded", () => {
            [x + 37, faceTop + 10]],
           colors.hairMid
         );
+
+        // Ears and face: rounded cheeks, large bright eyes and a small smile.
+        const faceTop = top + 9;
+        ellipse(x + 12, faceTop + 20, 5.5, 7, colors.skin, colors.outline, 1.5);
+        ellipse(x + 47, faceTop + 20, 5.5, 7, colors.skin, colors.outline, 1.5);
+        ellipse(x + 29, faceTop + 19, 19, 22, colors.skin, colors.outline, 1.7);
+        ellipse(x + 30, faceTop + 25, 15, 13, colors.skinLight);
+        ellipse(x + 19, faceTop + 27, 4.5, 2.6, colors.cheek);
+        ellipse(x + 40, faceTop + 27, 4.5, 2.6, colors.cheek);
+
+        // Big anime-style eyes, each with a dark iris and tiny catchlights.
+        ellipse(x + 22, faceTop + 18, 6.8, 8.2, "#ffffff", colors.outline, 1.5);
+        ellipse(x + 37, faceTop + 18, 6.8, 8.2, "#ffffff", colors.outline, 1.5);
+        ellipse(x + 23, faceTop + 19, 4.5, 6.1, colors.eye);
+        ellipse(x + 38, faceTop + 19, 4.5, 6.1, colors.eye);
+        ellipse(x + 23, faceTop + 21, 2.1, 3, "#160f12");
+        ellipse(x + 38, faceTop + 21, 2.1, 3, "#160f12");
+        ellipse(x + 21, faceTop + 16, 1.8, 2.1, "#ffffff");
+        ellipse(x + 36, faceTop + 16, 1.8, 2.1, "#ffffff");
+
+        // Expressive eyebrows and tiny nose.
+        strokePath([[x + 16, faceTop + 9], [x + 21, faceTop + 7], [x + 26, faceTop + 9]], colors.hairDeep, 2);
+        strokePath([[x + 33, faceTop + 9], [x + 38, faceTop + 7], [x + 43, faceTop + 9]], colors.hairDeep, 2);
+        ellipse(x + 30, faceTop + 25, 1.7, 1.2, colors.skinShade);
+
+        ctx.beginPath();
+        ctx.moveTo(x + 24, faceTop + 31);
+        ctx.quadraticCurveTo(x + 30, faceTop + 37, x + 37, faceTop + 31);
+        ctx.strokeStyle = colors.outline;
+        ctx.lineWidth = 1.8;
+        ctx.lineCap = "round";
+        ctx.stroke();
+
         // Swept fringe leaves the eyes visible.
         polygon(
           [[x + 13, faceTop + 11], [x + 23, faceTop + 7], [x + 29, faceTop + 11],
