@@ -453,6 +453,7 @@ document.addEventListener("DOMContentLoaded", () => {
         if (!button) return;
         const down = (event) => {
           event.preventDefault();
+          if (gameState !== "running") startGame();
           input[direction] = true;
           setButtonState(button, true);
           try { button.setPointerCapture(event.pointerId); } catch (error) {}
@@ -492,12 +493,12 @@ document.addEventListener("DOMContentLoaded", () => {
           event.preventDefault();
         }
         if (event.code === "ArrowLeft" || event.code === "KeyA") {
-          input.left = true;
           if (gameState !== "running") startGame();
+          input.left = true;
         }
         if (event.code === "ArrowRight" || event.code === "KeyD") {
-          input.right = true;
           if (gameState !== "running") startGame();
+          input.right = true;
         }
         if (event.code === "Space" || event.code === "ArrowUp") {
           if (gameState !== "running") startGame();
