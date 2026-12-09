@@ -10,7 +10,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
-    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="style.css?v=minimal-footer-20261209" />
     <link rel="stylesheet" href="pages.css" />
     <link rel="icon" type="image/x-icon" href="images/R Logo.png" />
   </head>
@@ -193,9 +193,30 @@
       </article>
     </main>
 
-        <footer class="site-footer container">
-      <span>© <span id="year"></span> Rohit Bharadva</span>
-      <span>Designed &amp; built with intention.</span>
+        <footer class="site-footer container" aria-labelledby="footer-heading">
+      <h2 class="footer-heading" id="footer-heading">
+        Let’s build
+        <span>something real.</span>
+      </h2>
+
+      <nav class="footer-actions" aria-label="Get in touch">
+        <a class="footer-action footer-action--primary" href="mailto:rohitbharadava15@gmail.com">
+          <span>Email</span>
+          <span class="footer-action-icon" aria-hidden="true">
+            <svg viewBox="0 0 20 20" fill="none">
+              <path d="M5 15 15 5M6 5h9v9" />
+            </svg>
+          </span>
+        </a>
+        <a class="footer-action footer-action--secondary" href="https://www.linkedin.com/in/rohit-bharadva-0b0139296" target="_blank" rel="noopener noreferrer">
+          <span>LinkedIn</span>
+          <span class="footer-action-icon" aria-hidden="true">
+            <svg viewBox="0 0 20 20" fill="none">
+              <path d="M5 15 15 5M6 5h9v9" />
+            </svg>
+          </span>
+        </a>
+      </nav>
     </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/lenis/dist/lenis.min.js"></script>
