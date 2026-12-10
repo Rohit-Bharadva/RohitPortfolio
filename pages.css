@@ -833,3 +833,63 @@
   .mealora-study .mealora-facts span { font-size: 10px; }
   .mealora-study .mealora-facts strong { font-size: 12px; }
 }
+
+
+/* Mealora metadata and supporting text readability */
+.mealora-study .mealora-facts {
+  gap: 24px;
+  padding: 22px 0;
+}
+.mealora-study .mealora-facts span {
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+.mealora-study .mealora-facts strong {
+  font-size: 15px;
+  line-height: 1.5;
+  font-weight: 650;
+  color: var(--ink);
+}
+.mealora-study .mealora-section-kicker {
+  font-size: 10px;
+}
+.mealora-study .mealora-tags span {
+  font-size: 11px;
+}
+.mealora-study .mealora-feature-index {
+  font-size: 12px;
+}
+.mealora-study .mealora-feature-text h3 {
+  font-size: 17px;
+}
+.mealora-study .mealora-slot-number,
+.mealora-study .mealora-image-slot > span,
+.mealora-study .mealora-wide-slot > span {
+  font-size: 10px;
+}
+.mealora-study .mealora-slot-title,
+.mealora-study .mealora-image-slot strong,
+.mealora-study .mealora-wide-slot strong {
+  font-size: 14px;
+}
+.mealora-study .mealora-slot-hint,
+.mealora-study .mealora-image-slot small,
+.mealora-study .mealora-wide-slot small {
+  font-size: 11px;
+}
+@media (max-width: 767px) {
+  .mealora-study .mealora-facts {
+    gap: 18px 14px;
+    padding: 18px 0;
+  }
+  .mealora-study .mealora-facts span { font-size: 11px; }
+  .mealora-study .mealora-facts strong { font-size: 14px; }
+  .mealora-study .mealora-section-kicker { font-size: 9px; }
+  .mealora-study .mealora-tags span { font-size: 10px; }
+  .mealora-study .mealora-feature-index { font-size: 11px; }
+  .mealora-study .mealora-feature-text h3 { font-size: 16px; }
+  .mealora-study .mealora-slot-title,
+  .mealora-study .mealora-image-slot strong,
+  .mealora-study .mealora-wide-slot strong { font-size: 13px; }
+}
