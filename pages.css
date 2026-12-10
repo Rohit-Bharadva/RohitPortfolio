@@ -1,878 +1,381 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Project case study — Rohit Bharadva, UI/UX Designer." />
+    <title>Case Study — Rohit Bharadva</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+    <link rel="stylesheet" href="style.css?v=hero-profile-mobile-20261210" />
+    <link rel="stylesheet" href="pages.css?v=responsive-20261210" />
+    <link rel="icon" type="image/x-icon" href="images/R Logo.png" />
+  </head>
+
+  <body class="cs-body">
+    <div class="grain"></div>
+    <div class="scroll-progress"></div>
+    <div class="bg-glow"></div>
+
+    <header class="site-header">
+      <div class="container nav-wrap">
+        <a href="index.html" class="brand" aria-label="Rohit Bharadva home">Rohit<span>.</span></a>
+        <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false"><span></span><span></span></button>
+        <nav class="main-nav" aria-label="Primary navigation">
+          <a href="index.html#work">Projects</a>
+          <a href="index.html#experience">Experience</a>
+          <a href="index.html#about">About</a>
+          <a href="Resume.html">Resume</a>
+          <a href="Contact.html" class="nav-cta magnetic">Contact</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container">
+      <!-- ============================ MEALORA ============================ -->
+      <article id="mealora-content" class="project-content">
+        <section class="cs-hero reveal">
+          <h1>Mealora</h1>
+          <p>Smart grocery shopping and meal planning experience.</p>
+          <div class="cs-tags"><span>Grocery management</span><span>Shopping</span></div>
+        </section>
+
+        <section class="cs-meta reveal">
+          <div class="meta-col"><h4>Role</h4><p>UI/UX Designer</p></div>
+          <div class="meta-col"><h4>Timeline</h4><p>2 Weeks</p></div>
+          <div class="meta-col"><h4>Platform</h4><p>Mobile App</p></div>
+          <div class="meta-col"><h4>Tools</h4><p>Figma, Prototyping</p></div>
+        </section>
+
+        <div class="cs-main-visual inspector reveal" data-cursor-label="Full view">
+          <img src="images/Mealora.png" onerror="this.src='https://placehold.co/1200x600/EEF0F4/565A66?text=Mealora'" alt="Mealora app interface" />
+          <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+          
+        </div>
+
+        <section class="cs-split-section reveal">
+          <div class="cs-text-left">
+            <h2>Seamless planning</h2>
+            <p>Users needed a way to bridge the gap between finding a recipe and actually buying the ingredients. The traditional process was broken — it meant switching between a recipe app, a notes app, and a grocery app just to get dinner on the table.</p>
+            <p>I designed a unified flow where meal planning feeds directly into the grocery cart, so choosing a recipe automatically builds the shopping list behind it. That cut the number of decisions a user has to make in half, and kept the whole journey inside one app.</p>
+          </div>
+          <div class="cs-visual-right inspector" data-cursor-label="Zoom in">
+            <img src="images/Mealora 2.png" onerror="this.src='https://placehold.co/400x800/EEF0F4/565A66?text=Mealora'" alt="Mealora feature screens" />
+            <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+            
+          </div>
+        </section>
+
+        <div class="cs-next reveal">
+          <span>Next case study</span>
+          <h2 onclick="location.href='CaseStudy.html?project=car-rental'">Car Rental App &rarr;</h2>
+        </div>
+      </article>
+
+      <!-- ============================ CAR RENTAL ============================ -->
+      <article id="car-rental-content" class="project-content">
+        <section class="cs-hero reveal">
+          <h1>Car Rental App</h1>
+          <p>A seamless car rental experience with real-time availability.</p>
+          <div class="cs-tags"><span>Car Rental</span><span>Mobile</span></div>
+        </section>
+
+        <section class="cs-meta reveal">
+          <div class="meta-col"><h4>Role</h4><p>UI/UX Designer</p></div>
+          <div class="meta-col"><h4>Timeline</h4><p>2 Weeks</p></div>
+          <div class="meta-col"><h4>Platform</h4><p>Mobile App</p></div>
+          <div class="meta-col"><h4>Tools</h4><p>Figma, Prototyping</p></div>
+        </section>
+
+        <div class="cs-main-visual inspector reveal" data-cursor-label="Full view">
+          <img src="images/Car app.png" onerror="this.src='https://placehold.co/1200x600/EEF0F4/565A66?text=Car+Rental'" alt="Car Rental app interface" />
+          <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+          
+        </div>
+
+        <section class="cs-split-section reveal">
+          <div class="cs-text-left">
+            <h2>Connecting renters &amp; owners</h2>
+            <p>A peer-to-peer car rental platform that lets owners monetize their vehicles while giving renters access to affordable, varied options. The design had to serve two very different user groups without feeling like two different apps.</p>
+            <p>By building distinct, intuitive flows for renters booking a car and owners listing one — while sharing the same visual language — I created a trusted marketplace that simplifies rental decisions and keeps vehicles in use rather than parked.</p>
+          </div>
+          <div class="cs-visual-right inspector" data-cursor-label="Zoom in">
+            <img src="images/Car app 2.png" onerror="this.src='https://placehold.co/400x800/EEF0F4/565A66?text=Car+Rental'" alt="Car Rental feature screens" />
+            <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+            
+          </div>
+        </section>
+
+        <div class="cs-next reveal">
+          <span>Next case study</span>
+          <h2 onclick="location.href='CaseStudy.html?project=fitness-buddy'">Fitness Buddy &rarr;</h2>
+        </div>
+      </article>
+
+      <!-- ============================ FITNESS BUDDY ============================ -->
+      <article id="fitness-buddy-content" class="project-content">
+        <section class="cs-hero reveal">
+          <h1>Fitness Buddy</h1>
+          <p>A fitness companion app for personalized workouts and meal planning.</p>
+          <div class="cs-tags"><span>Fitness</span><span>Health</span></div>
+        </section>
+
+        <section class="cs-meta reveal">
+          <div class="meta-col"><h4>Role</h4><p>UI/UX Designer</p></div>
+          <div class="meta-col"><h4>Timeline</h4><p>2 Weeks</p></div>
+          <div class="meta-col"><h4>Platform</h4><p>Mobile App</p></div>
+          <div class="meta-col"><h4>Tools</h4><p>Figma, Prototyping</p></div>
+        </section>
+
+        <div class="cs-main-visual inspector reveal" data-cursor-label="Full view">
+          <img src="images/Fitness buddy.png" onerror="this.src='https://placehold.co/1200x600/EEF0F4/565A66?text=Fitness+Buddy'" alt="Fitness Buddy app interface" />
+          <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+         
+        </div>
+
+        <section class="cs-split-section reveal">
+          <div class="cs-text-left">
+            <h2>Actionable health data</h2>
+            <p>Health tracking can be overwhelming fast. Users didn't need another spreadsheet of numbers — they needed to glance at their phone mid-workout and instantly understand where they stood.</p>
+            <p>I stripped the dashboard down to the handful of metrics that actually change behaviour, and used high-contrast accents so key numbers stay legible even outdoors, mid-set, out of breath.</p>
+          </div>
+          <div class="cs-visual-right inspector" data-cursor-label="Zoom in">
+            <img src="images/Fitness buddy 2.png" onerror="this.src='https://placehold.co/400x800/EEF0F4/565A66?text=Fitness+Buddy'" alt="Fitness Buddy feature screens" />
+            <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+            
+          </div>
+        </section>
+
+        <div class="cs-next reveal">
+          <span>Next case study</span>
+          <h2 onclick="location.href='CaseStudy.html?project=canadian-citizenship'">Canadian Citizenship Test-Prep App &rarr;</h2>
+        </div>
+      </article>
+
+      <!-- ============================ CANADIAN CITIZENSHIP TEST-PREP ============================ -->
+      <article id="canadian-citizenship-content" class="project-content">
+        <section class="cs-hero reveal">
+          <h1>Canadian Citizenship Test-Prep App</h1>
+          <p>An education-focused mobile app designed to support Canadian citizenship exam preparation.</p>
+          <div class="cs-tags"><span>Education</span><span>Exam Preparation</span><span>Mobile App</span></div>
+        </section>
+
+        <section class="cs-meta reveal">
+          <div class="meta-col"><h4>Role</h4><p>Product Designer / UI/UX Designer</p></div>
+          <div class="meta-col"><h4>Client</h4><p>Freelance Client</p></div>
+          <div class="meta-col"><h4>Platform</h4><p>Mobile App</p></div>
+          <div class="meta-col"><h4>Tools</h4><p>Figma, Adobe Illustrator</p></div>
+        </section>
+
+        <div class="cs-main-visual inspector reveal" data-cursor-label="Full view">
+          <img src="images/Citizenship App - Mockup.png" alt="Canadian Citizenship test-preparation app phone mockup" />
+          <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+        </div>
+
+        <section class="cs-split-section reveal">
+          <div class="cs-text-left">
+            <h2>Exam preparation in one place</h2>
+            <p>The mobile app concept brings the essential parts of citizenship test preparation into one structured experience.</p>
+            <p>The experience covers onboarding, an exam-date countdown, chapter-based audio lessons, timed mock tests, progress tracking and a premium upgrade flow.</p>
+          </div>
+          <div class="cs-visual-right inspector" data-cursor-label="Zoom in">
+            <img src="images/Citizenship App - Mockup.png" alt="Canadian Citizenship app mock tests and study progress screen" />
+            <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+          </div>
+        </section>
+
+        <div class="cs-next reveal">
+          <span>Back to portfolio</span>
+          <h2 onclick="location.href='index.html#work'">View all projects &rarr;</h2>
+        </div>
+      </article>
+    </main>
+
+        <footer class="site-footer" aria-labelledby="footer-heading">
+      <div class="footer-shell container">
+        <h2 class="footer-heading" id="footer-heading">
+          Let’s build
+          <span>something real.</span>
+        </h2>
+
+        <nav class="footer-links" aria-label="Get in touch">
+          <a class="footer-link" href="mailto:rohitbharadava15@gmail.com">
+            <span>Email</span>
+            <span class="footer-link-arrow" aria-hidden="true">
+              <svg viewBox="0 0 20 20" fill="none">
+                <path d="M5 15 15 5M6 5h9v9" />
+              </svg>
+            </span>
+          </a>
+          <a class="footer-link" href="https://www.linkedin.com/in/rohit-bharadva-0b0139296" target="_blank" rel="noopener noreferrer">
+            <span>LinkedIn</span>
+            <span class="footer-link-arrow" aria-hidden="true">
+              <svg viewBox="0 0 20 20" fill="none">
+                <path d="M5 15 15 5M6 5h9v9" />
+              </svg>
+            </span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="footer-pixel-landscape" aria-hidden="true">
+        <svg viewBox="0 0 1440 220" role="presentation" preserveAspectRatio="xMidYMax slice">
+          <defs>
+            <pattern id="footer-dot-pattern" width="12" height="12" patternUnits="userSpaceOnUse">
+              <circle cx="2.4" cy="2.4" r="1.75" fill="#565a66" />
+            </pattern>
+            <pattern id="footer-dot-pattern-front" width="10" height="10" patternUnits="userSpaceOnUse">
+              <circle cx="2.2" cy="2.2" r="1.65" fill="#14161b" />
+            </pattern>
+            <clipPath id="footer-far-hills">
+              <path d="M0 154 H60 V145 H120 V128 H180 V137 H240 V120 H300 V108 H360 V119 H420 V139 H480 V148 H540 V137 H600 V116 H660 V94 H720 V82 H780 V98 H840 V121 H900 V141 H960 V133 H1020 V113 H1080 V100 H1140 V112 H1200 V133 H1260 V145 H1320 V136 H1380 V149 H1440 V220 H0 Z" />
+            </clipPath>
+            <clipPath id="footer-near-hills">
+              <path d="M0 184 H90 V175 H180 V183 H270 V169 H360 V160 H450 V174 H540 V188 H630 V177 H720 V162 H810 V171 H900 V187 H990 V179 H1080 V164 H1170 V171 H1260 V187 H1350 V177 H1440 V184 H1440 V220 H0 Z" />
+            </clipPath>
+            <clipPath id="footer-pixel-sun">
+              <circle cx="1090" cy="62" r="25" />
+            </clipPath>
+          </defs>
+
+          <circle cx="1090" cy="62" r="25" fill="url(#footer-dot-pattern)" clip-path="url(#footer-pixel-sun)" opacity=".58" />
+          <rect width="1440" height="220" fill="url(#footer-dot-pattern)" clip-path="url(#footer-far-hills)" opacity=".62" />
+          <rect width="1440" height="220" fill="url(#footer-dot-pattern-front)" clip-path="url(#footer-near-hills)" opacity=".52" />
+        </svg>
+      </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/lenis/dist/lenis.min.js"></script>
+    <script src="script.js?v=pixel-footer-20261209"></script>
+    <script>
+      /* Dynamic project loader — runs immediately so the correct
+         article is visible before script.js sets up scroll reveal. */
+      (function () {
+        const params = new URLSearchParams(window.location.search);
+        const projectId = params.get("project");
+        const valid = ["mealora", "car-rental", "fitness-buddy", "canadian-citizenship"];
+        const titles = {
+          mealora: "Mealora",
+          "car-rental": "Car Rental App",
+          "fitness-buddy": "Fitness Buddy",
+          "canadian-citizenship": "Canadian Citizenship Test-Prep App",
+        };
+
+        document.querySelectorAll(".project-content").forEach((el) => (el.style.display = "none"));
+
+        const chosen = valid.includes(projectId) ? projectId : "mealora";
+        document.getElementById(chosen + "-content").style.display = "block";
+        document.title = titles[chosen] + " — Case Study · Rohit Bharadva";
+      })();
+    </script>
+  </body>
+</html>
+
 /* =========================================================
-   PAGE-SPECIFIC STYLES
-   (loaded after style.css on About / Projects / Case Study / Contact)
+   MEALORA CASE STUDY — minimal editorial layout
 ========================================================= */
-
-/* ---------- shared page header ---------- */
-.page-header {
-  padding-top: 60px;
-  padding-bottom: 8px;
-}
-.page-header h1 {
-  font-family: var(--font-display);
-  font-size: clamp(34px, 4.8vw, 56px);
-  font-weight: 700;
-  letter-spacing: -0.03em;
-  line-height: 1.05;
-}
-.page-header p.subtitle {
-  color: var(--ink-2);
-  margin-top: 18px;
-  max-width: 600px;
-  font-size: 15.5px;
-  line-height: 1.65;
-}
-
-/* =========================================================
-   ABOUT PAGE
-========================================================= */
-.about-hero-section {
-  padding-top: 56px;
-  padding-bottom: 80px;
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 52px;
-  align-items: center;
-}
-@media (min-width: 1024px) {
-  .about-hero-section {
-    grid-template-columns: 1.05fr 0.95fr;
-    gap: 80px;
-  }
-}
-
-.about-text-left h1 {
-  font-family: var(--font-display);
-  font-size: clamp(34px, 4.6vw, 52px);
-  font-weight: 700;
-  line-height: 1.1;
-  letter-spacing: -0.03em;
-  margin-bottom: 24px;
-}
-.about-text-left p {
-  font-size: 15.5px;
-  color: var(--ink-2);
-  margin-bottom: 20px;
-  line-height: 1.75;
-}
-.about-text-left .signature {
-  margin-top: 32px;
-  font-family: var(--font-display);
-  font-size: 22px;
-  color: var(--ink);
-}
-.about-text-left .signature span {
-  display: block;
+.mealora-study { --mealora-line: var(--line); }
+.mealora-hero { padding: clamp(62px, 8vw, 104px) 0 0; }
+.mealora-eyebrow, .mealora-section-kicker, .mealora-slot-number,
+.mealora-image-slot > span, .mealora-wide-slot > span {
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: 10px;
+  letter-spacing: .13em;
   color: var(--ink-3);
-  margin-top: 6px;
-}
-
-.about-visual-right {
-  position: relative;
-  border-radius: var(--radius-xl);
-  overflow: hidden;
-  aspect-ratio: 4/5;
-  background: var(--surface);
-  border: 1px solid var(--line);
-}
-.about-visual-right img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.section-label {
-  font-family: var(--font-mono);
-  font-size: 12px;
   text-transform: uppercase;
-  letter-spacing: 0.1em;
-  color: var(--ink-3);
-  margin-bottom: 36px;
-  display: block;
 }
-.expertise-section {
-  padding-top: 56px;
-  padding-bottom: 56px;
-}
-.expertise-list {
-  list-style: none;
-  border-top: 1px solid var(--line);
-}
-.expertise-item {
-  display: flex;
-  flex-direction: column;
-  padding: 34px 4px;
-  border-bottom: 1px solid var(--line);
-  transition:
-    padding 0.4s var(--ease),
-    background 0.4s var(--ease);
-}
-@media (min-width: 768px) {
-  .expertise-item {
-    flex-direction: row;
-    justify-content: space-between;
-    align-items: center;
-  }
-}
-.expertise-item:hover {
-  padding-left: 16px;
-  padding-right: 16px;
-  background: var(--surface);
-}
-.exp-left {
-  display: flex;
-  align-items: baseline;
-  gap: 20px;
-}
-.exp-number {
-  font-size: 13px;
-  color: var(--accent);
-  font-family: var(--font-mono);
-}
-.exp-title {
+.mealora-eyebrow { margin-bottom: 24px; }
+.mealora-eyebrow span { color: var(--accent); padding: 0 5px; }
+.mealora-hero h1 {
   font-family: var(--font-display);
-  font-size: clamp(24px, 3vw, 30px);
-  font-weight: 700;
-  letter-spacing: -0.02em;
+  font-size: clamp(64px, 12vw, 148px);
+  line-height: .92;
+  letter-spacing: -.085em;
+  font-weight: 800;
 }
-.exp-detail {
-  max-width: 380px;
-  color: var(--ink-2);
-  font-size: 14.5px;
-  line-height: 1.65;
-  margin-top: 14px;
-}
-@media (min-width: 768px) {
-  .exp-detail {
-    text-align: right;
-    margin-top: 0;
-  }
-}
-
-.about-cta {
-  text-align: center;
-  padding: 70px 0;
-  border-top: 1px solid var(--line);
-}
-
-/* =========================================================
-   PROJECTS PAGE
-========================================================= */
-.projects-header-spacing {
-  padding-top: 56px;
-  padding-bottom: 16px;
-}
-.projects-header-spacing h1 {
-  font-family: var(--font-display);
-  font-size: clamp(34px, 4.6vw, 54px);
-  font-weight: 700;
-  letter-spacing: -0.03em;
-}
-.projects-header-spacing p.subtitle {
-  color: var(--ink-2);
-  margin-top: 16px;
-  max-width: 560px;
-  font-size: 15px;
-  line-height: 1.65;
-}
-.projects-count {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  margin-top: 20px;
-  font-family: var(--font-mono);
-  font-size: 12.5px;
-  color: var(--ink-3);
-}
-
-/* =========================================================
-   CASE STUDY PAGE
-========================================================= */
-body.cs-body {
-  position: relative;
-}
-.bg-glow {
-  position: fixed;
-  top: -15%;
-  left: -10%;
-  width: 60vw;
-  height: 60vw;
-  background: radial-gradient(
-    circle,
-    rgba(61, 90, 251, 0.06) 0%,
-    transparent 65%
-  );
-  z-index: -1;
-  pointer-events: none;
-}
-
-.project-content {
-  display: none;
-  padding-bottom: 100px;
-}
-.cs-hero {
-  padding: 76px 0 48px;
-  text-align: center;
-  max-width: 900px;
-  margin: 0 auto;
-}
-.cs-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  justify-content: center;
+.mealora-hero h1 span { color: var(--accent); }
+.mealora-deck {
+  max-width: 720px;
   margin-top: 24px;
-}
-.cs-tags span {
-  padding: 8px 16px;
-  border: 1px solid var(--line-2);
-  border-radius: var(--radius-pill);
-  font-size: 11.5px;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
   color: var(--ink-2);
-  font-family: var(--font-mono);
-}
-.cs-hero h1 {
-  font-family: var(--font-display);
-  font-size: clamp(38px, 5.6vw, 68px);
-  font-weight: 700;
-  letter-spacing: -0.03em;
-  line-height: 1.05;
-  margin-bottom: 20px;
-}
-.cs-hero p {
-  font-size: clamp(16px, 2.2vw, 20px);
-  color: var(--ink-2);
+  font-size: clamp(18px, 2.4vw, 25px);
   line-height: 1.55;
-  max-width: 680px;
-  margin: 0 auto;
+  letter-spacing: -.025em;
 }
-@media (max-width: 767px) {
-  .cs-hero {
-    padding: 56px 0 36px;
-  }
-  .cs-hero h1 {
-    margin-bottom: 14px;
-  }
-  .cs-tags {
-    margin-top: 20px;
-    gap: 8px;
-  }
-  .cs-tags span {
-    padding: 7px 12px;
-    font-size: 10.5px;
-  }
+.mealora-tags { display:flex; flex-wrap:wrap; gap:9px; margin-top:26px; }
+.mealora-tags span { padding:8px 13px; border:1px solid var(--line-2); border-radius:99px; color:var(--ink-2); font-size:11px; }
+.mealora-cover-slot, .mealora-image-slot, .mealora-wide-slot {
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  text-align:center; gap:10px; color:var(--ink-2);
+  border:1px dashed var(--line-2); border-radius:var(--radius-lg);
+  background:linear-gradient(135deg, var(--surface), transparent);
 }
-
-.cs-meta {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 28px;
-  padding: 36px 0;
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
-  margin: 0 auto 72px;
-  max-width: 980px;
+.mealora-cover-slot { min-height:clamp(260px, 42vw, 520px); margin-top:54px; position:relative; }
+.mealora-slot-number { position:absolute; top:22px; left:24px; }
+.mealora-slot-title, .mealora-image-slot strong, .mealora-wide-slot strong { color:var(--ink); font-size:16px; font-weight:700; }
+.mealora-slot-hint, .mealora-image-slot small, .mealora-wide-slot small { font-size:12px; color:var(--ink-3); }
+.mealora-overview, .mealora-section { padding:clamp(66px, 8vw, 104px) 0 0; }
+.mealora-section-kicker { display:flex; gap:16px; align-items:center; margin-bottom:32px; }
+.mealora-section-kicker span { color:var(--ink-2); }
+.mealora-overview-grid, .mealora-goal-content, .mealora-reflection-grid {
+  display:grid; grid-template-columns:1fr 1fr; gap:clamp(30px, 7vw, 100px); align-items:start;
 }
-@media (min-width: 768px) {
-  .cs-meta {
-    grid-template-columns: repeat(4, 1fr);
-  }
+.mealora-overview-grid h2, .mealora-section-heading h2, .mealora-feature-copy h2,
+.mealora-goal-content h2, .mealora-reflection-grid h2 {
+  font-family:var(--font-display); font-size:clamp(28px, 4vw, 46px);
+  line-height:1.12; letter-spacing:-.055em; font-weight:750;
 }
-.meta-col h4 {
-  font-size: 11px;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  color: var(--ink-3);
-  margin-bottom: 10px;
-  font-family: var(--font-mono);
+.mealora-overview-grid p, .mealora-section-heading p, .mealora-feature-copy p,
+.mealora-goal-content p, .mealora-reflection-grid p {
+  color:var(--ink-2); font-size:15px; line-height:1.8; margin:0 0 15px;
 }
-.meta-col p {
-  font-size: 15.5px;
-  font-weight: 700;
-  color: var(--ink);
-}
-
-.cs-main-visual {
-  width: 100%;
-  border-radius: var(--radius-xl);
-  overflow: hidden;
-  border: 1px solid var(--line);
-  margin-bottom: 100px;
-  background: var(--surface);
-  box-shadow: var(--shadow-md);
-}
-.cs-main-visual img {
-  width: 100%;
-  height: auto;
-  display: block;
-}
-
-.cs-split-section {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 52px;
-  margin-bottom: 100px;
-  align-items: center;
-}
-@media (min-width: 1024px) {
-  .cs-split-section {
-    grid-template-columns: 0.8fr 1.2fr;
-    gap: 90px;
-  }
-  .cs-text-left {
-    position: sticky;
-    top: 110px;
-    align-self: flex-start;
-  }
-}
-.cs-text-left h2 {
-  font-family: var(--font-display);
-  font-size: clamp(26px, 3.2vw, 38px);
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  margin-bottom: 22px;
-}
-.cs-text-left p {
-  font-size: 15.5px;
-  color: var(--ink-2);
-  line-height: 1.75;
-  margin-bottom: 18px;
-}
-.cs-visual-right {
-  border-radius: var(--radius-lg);
-  overflow: hidden;
-  border: 1px solid var(--line);
-  background: var(--surface);
-  padding: 36px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-@media (max-width: 767px) {
-  .cs-visual-right {
-    padding: 12px;
-  }
-}
-.cs-visual-right img {
-  max-width: 100%;
-  border-radius: var(--radius-md);
-  box-shadow: var(--shadow-lg);
-}
-
-.cs-next {
-  text-align: center;
-  padding-top: 70px;
-  border-top: 1px solid var(--line);
-}
-.cs-next span {
-  font-size: 12px;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  color: var(--ink-3);
-  display: block;
-  margin-bottom: 14px;
-  font-family: var(--font-mono);
-}
-.cs-next h2 {
-  font-family: var(--font-display);
-  font-size: clamp(32px, 4.8vw, 50px);
-  font-weight: 700;
-  letter-spacing: -0.03em;
-  cursor: pointer;
-  transition: color 0.3s var(--ease);
-}
-.cs-next h2:hover {
-  color: var(--accent);
-}
-
-/* =========================================================
-   CONTACT PAGE — bento grid
-========================================================= */
-.contact-page-header {
-  padding-top: 64px;
-  padding-bottom: 36px;
-  text-align: center;
-}
-.contact-page-header h1 {
-  font-family: var(--font-display);
-  font-size: clamp(40px, 6vw, 68px);
-  font-weight: 700;
-  letter-spacing: -0.03em;
-  margin-bottom: 18px;
-  line-height: 1.05;
-}
-.contact-page-header h1 span {
-  color: var(--accent);
-}
-.contact-page-header p {
-  color: var(--ink-2);
-  font-size: clamp(15px, 2vw, 17px);
-  max-width: 480px;
-  margin: 0 auto;
-  line-height: 1.6;
-}
-
-.bento-container {
-  padding-bottom: 110px;
-  max-width: 1000px;
-  margin: 0 auto;
-}
-.bento-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 20px;
-}
-.bento-card {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-xl);
-  padding: 38px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  position: relative;
-  overflow: hidden;
-  transition: all 0.5s var(--ease);
-  text-decoration: none;
-  color: inherit;
-}
-.bento-card:hover {
-  border-color: var(--accent);
-  transform: translateY(-5px);
-  box-shadow: var(--shadow-lg);
-}
-.card-email {
-  grid-column: 1/-1;
-  min-height: 260px;
-}
-.card-linkedin {
-  grid-column: 1/2;
-  min-height: 220px;
-}
-.card-location {
-  grid-column: 2/3;
-  min-height: 220px;
-  cursor: default;
-}
-.card-location:hover {
-  transform: none;
-  box-shadow: none;
-  border-color: var(--line);
-}
-
-.bento-icon {
-  width: 52px;
-  height: 52px;
-  background: var(--accent-tint);
-  border: 1px solid var(--line);
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-bottom: auto;
-  color: var(--accent);
-  transition: all 0.4s var(--ease);
-}
-.bento-card:hover .bento-icon {
-  background: var(--ink);
-  color: var(--white);
-  border-color: var(--ink);
-}
-.bento-label {
-  font-size: 12.5px;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  color: var(--ink-3);
-  font-weight: 700;
-  margin-top: 36px;
-  margin-bottom: 8px;
-  font-family: var(--font-mono);
-}
-.bento-value {
-  font-family: var(--font-display);
-  font-size: clamp(20px, 3.2vw, 28px);
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  color: var(--ink);
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  word-break: break-word;
-}
-.card-email .bento-value {
-  font-size: clamp(22px, 3.8vw, 36px);
-}
-.hover-arrow {
-  opacity: 0;
-  transform: translate(-8px, 8px);
-  transition: all 0.4s var(--ease);
-  color: var(--ink-2);
-}
-.bento-card:hover .hover-arrow {
-  opacity: 1;
-  transform: translate(0, 0);
-  color: var(--accent);
-}
-
-@media (max-width: 767px) {
-  .contact-page-header {
-    padding-top: 36px;
-    padding-bottom: 28px;
-    text-align: left;
-  }
-  .contact-page-header p {
-    margin: 0;
-  }
-  .bento-grid {
-    grid-template-columns: 1fr;
-  }
-  .card-linkedin,
-  .card-location {
-    grid-column: 1/-1;
-  }
-  .bento-card {
-    padding: 28px;
-    border-radius: var(--radius-lg);
-  }
-  .hover-arrow {
-    opacity: 1;
-    transform: translate(0, 0);
-    width: 22px;
-    height: 22px;
-  }
-  .card-email {
-    min-height: 220px;
-  }
-}
-
-
-
-/* =========================================================
-   GLOBAL SECTION GUTTERS
-   200px horizontal padding on desktop; responsive on smaller screens.
-========================================================= */
-:root {
-  --section-gutter: 200px;
-}
-main > section[class] {
-  width: 100%;
-  max-width: none;
-  margin-left: 0;
-  margin-right: 0;
-  padding-left: var(--section-gutter);
-  padding-right: var(--section-gutter);
-}
-@media (max-width: 1200px) {
-  :root {
-    --section-gutter: 64px;
-  }
-}
-@media (max-width: 767px) {
-  :root {
-    --section-gutter: 20px;
-  }
-}
-
-
-/* =========================================================
-   RESPONSIVE FINISHING PASS — secondary pages
-========================================================= */
-@media (max-width: 1024px) {
-  .about-hero-section {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 36px;
-    padding-top: 44px;
-    padding-bottom: 60px;
-  }
-
-  .about-visual-right {
-    width: min(100%, 620px);
-    margin-inline: auto;
-  }
-
-  .cs-split-section {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 36px;
-    margin-bottom: 72px;
-  }
-
-  .cs-text-left {
-    position: static;
-  }
-
-  .cs-meta {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 22px 18px;
-    margin-bottom: 56px;
-  }
-
-  .cs-main-visual {
-    margin-bottom: 72px;
-  }
-
-  .cs-visual-right {
-    padding: 20px;
-  }
-
-  .bento-card {
-    min-width: 0;
-    padding: 30px;
-  }
-
-  .bento-value {
-    min-width: 0;
-    overflow-wrap: anywhere;
-    word-break: break-word;
-  }
-
-  .card-email .bento-value {
-    font-size: clamp(20px, 3vw, 30px);
-  }
-}
-
-@media (max-width: 767px) {
-  .page-header,
-  .projects-header-spacing {
-    padding-top: 40px;
-  }
-
-  .page-header h1,
-  .projects-header-spacing h1 {
-    font-size: clamp(32px, 8vw, 44px);
-    line-height: 1.08;
-  }
-
-  .about-hero-section {
-    gap: 28px;
-    padding-top: 32px;
-    padding-bottom: 48px;
-  }
-
-  .about-text-left h1 {
-    font-size: clamp(30px, 8vw, 40px);
-    margin-bottom: 18px;
-  }
-
-  .about-text-left p {
-    font-size: 14px;
-  }
-
-  .about-visual-right {
-    border-radius: var(--radius-lg);
-  }
-
-  .section-label {
-    margin-bottom: 22px;
-    font-size: 10.5px;
-  }
-
-  .expertise-section {
-    padding-top: 36px;
-    padding-bottom: 36px;
-  }
-
-  .expertise-item {
-    gap: 12px;
-    padding: 24px 2px;
-  }
-
-  .exp-left {
-    min-width: 0;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 8px 14px;
-  }
-
-  .exp-title {
-    min-width: 0;
-    font-size: clamp(21px, 5.8vw, 26px);
-    overflow-wrap: anywhere;
-  }
-
-  .exp-detail {
-    max-width: none;
-    margin-top: 0;
-    text-align: left;
-    font-size: 13.5px;
-  }
-
-  .about-cta {
-    padding: 48px 0;
-  }
-
-  .projects-header-spacing {
-    padding-bottom: 8px;
-  }
-
-  .projects-header-spacing p.subtitle {
-    font-size: 14px;
-  }
-
-  .projects-count {
-    font-size: 11px;
-  }
-
-  .cs-hero {
-    padding: 42px 0 30px;
-  }
-
-  .cs-hero h1 {
-    font-size: clamp(32px, 8.5vw, 48px);
-    overflow-wrap: anywhere;
-  }
-
-  .cs-meta {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 18px 14px;
-    padding: 24px 0;
-    margin-bottom: 40px;
-  }
-
-  .meta-col {
-    min-width: 0;
-  }
-
-  .meta-col p {
-    font-size: 13.5px;
-    overflow-wrap: anywhere;
-  }
-
-  .cs-main-visual {
-    margin-bottom: 48px;
-    border-radius: var(--radius-lg);
-  }
-
-  .cs-split-section {
-    gap: 24px;
-    margin-bottom: 56px;
-  }
-
-  .cs-text-left h2 {
-    font-size: clamp(24px, 6.5vw, 32px);
-    margin-bottom: 14px;
-  }
-
-  .cs-text-left p {
-    font-size: 14px;
-  }
-
-  .cs-visual-right {
-    padding: 10px;
-    border-radius: var(--radius-md);
-  }
-
-  .cs-next {
-    padding-top: 44px;
-  }
-
-  .cs-next h2 {
-    font-size: clamp(28px, 7vw, 38px);
-    overflow-wrap: anywhere;
-  }
-
-  .contact-page-header {
-    padding-top: 36px;
-    padding-bottom: 28px;
-  }
-
-  .contact-page-header h1 {
-    font-size: clamp(34px, 9vw, 48px);
-  }
-
-  .bento-container {
-    padding-bottom: 72px;
-  }
-
-  .bento-grid {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 14px;
-  }
-
-  .card-email,
-  .card-linkedin,
-  .card-location {
-    grid-column: 1 / -1;
-    min-height: 0;
-  }
-
-  .card-email {
-    min-height: 190px;
-  }
-
-  .card-linkedin,
-  .card-location {
-    min-height: 168px;
-  }
-
-  .bento-card {
-    padding: 24px;
-    border-radius: var(--radius-lg);
-  }
-
-  .bento-label {
-    margin-top: 26px;
-  }
-
-  .bento-value,
-  .card-email .bento-value {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    font-size: clamp(18px, 5.4vw, 25px);
-    overflow-wrap: anywhere;
-    word-break: break-word;
-  }
-
-  .hover-arrow {
-    flex: 0 0 auto;
-    opacity: 1;
-    transform: none;
-    width: 22px;
-    height: 22px;
-  }
-}
-
-@media (max-width: 480px) {
-  .page-header h1,
-  .projects-header-spacing h1 {
-    font-size: clamp(29px, 8vw, 36px);
-  }
-
-  .about-text-left h1 {
-    font-size: clamp(28px, 8vw, 34px);
-  }
-
-  .expertise-item:hover {
-    padding-left: 2px;
-    padding-right: 2px;
-  }
-
-  .cs-meta {
-    gap: 16px 10px;
-  }
-
-  .meta-col h4 {
-    font-size: 10px;
-    margin-bottom: 6px;
-  }
-
-  .meta-col p {
-    font-size: 12.5px;
-  }
-
-  .cs-visual-right {
-    padding: 8px;
-  }
-
-  .bento-card {
-    padding: 21px;
-  }
-
-  .card-email .bento-value {
-    font-size: clamp(17px, 5.2vw, 21px);
-  }
+.mealora-facts { display:grid; grid-template-columns:repeat(4,1fr); gap:20px; border-top:1px solid var(--line); border-bottom:1px solid var(--line); margin-top:46px; padding:24px 0; }
+.mealora-facts div { display:flex; flex-direction:column; gap:8px; }
+.mealora-facts span { color:var(--ink-3); font-size:11px; }
+.mealora-facts strong { color:var(--ink); font-size:13px; font-weight:700; }
+.mealora-section-heading { max-width:700px; margin-bottom:34px; }
+.mealora-section-heading p { max-width:600px; margin-top:14px; }
+.mealora-problem-grid { display:grid; grid-template-columns:repeat(2,1fr); border-top:1px solid var(--line); }
+.mealora-problem-item { display:flex; gap:20px; padding:24px 18px 24px 0; border-bottom:1px solid var(--line); }
+.mealora-problem-item:nth-child(odd) { border-right:1px solid var(--line); }
+.mealora-problem-item:nth-child(even) { padding-left:24px; }
+.mealora-problem-item span, .mealora-feature-index { color:var(--accent); font:12px var(--font-mono); }
+.mealora-problem-item p { max-width:400px; color:var(--ink-2); font-size:14px; line-height:1.65; }
+.mealora-note { color:var(--ink-3); font-size:11px; margin-top:18px; }
+.mealora-goal { border-top:1px solid var(--line); margin-top:74px; }
+.mealora-goal-content { align-items:center; }
+.mealora-feature-layout { display:grid; grid-template-columns:.9fr 1.1fr; gap:clamp(28px,6vw,80px); align-items:center; }
+.mealora-clean-list { list-style:none; margin:24px 0 0; padding:0; border-top:1px solid var(--line); }
+.mealora-clean-list li { padding:13px 0; border-bottom:1px solid var(--line); color:var(--ink-2); font-size:13px; line-height:1.55; }
+.mealora-image-slot { min-height:340px; padding:28px; }
+.mealora-image-slot-tall { min-height:480px; }
+.mealora-feature-row { display:grid; grid-template-columns:40px minmax(0,.85fr) minmax(260px,1.15fr); gap:24px; align-items:center; padding:32px 0; border-top:1px solid var(--line); }
+.mealora-feature-row:last-child { border-bottom:1px solid var(--line); }
+.mealora-feature-text h3, .mealora-reflection-grid h3 { font-size:20px; letter-spacing:-.035em; margin-bottom:10px; }
+.mealora-feature-text p { color:var(--ink-2); font-size:13.5px; line-height:1.75; }
+.mealora-feature-row .mealora-image-slot { min-height:220px; }
+.mealora-design { border-top:1px solid var(--line); margin-top:72px; }
+.mealora-wide-slot { min-height:340px; margin-top:36px; }
+.mealora-reflection-grid { grid-template-columns:1.1fr .9fr; }
+.mealora-disclaimer { border-top:1px solid var(--line); margin-top:38px; padding-top:18px; color:var(--ink-3); font-size:11px; line-height:1.7; }
+.mealora-study .cs-next { margin-top:80px; }
+@media(max-width:767px) {
+  .mealora-hero { padding-top:44px; }
+  .mealora-eyebrow { font-size:9px; }
+  .mealora-cover-slot { min-height:260px; margin-top:36px; padding:24px; }
+  .mealora-slot-number { top:16px; left:16px; }
+  .mealora-overview-grid, .mealora-goal-content, .mealora-reflection-grid,
+  .mealora-feature-layout { grid-template-columns:1fr; gap:20px; }
+  .mealora-facts { grid-template-columns:repeat(2,1fr); gap:22px 16px; }
+  .mealora-problem-grid { grid-template-columns:1fr; }
+  .mealora-problem-item:nth-child(odd) { border-right:0; }
+  .mealora-problem-item:nth-child(even) { padding-left:0; }
+  .mealora-feature-row { grid-template-columns:28px 1fr; gap:12px 16px; padding:25px 0; }
+  .mealora-feature-row .mealora-image-slot { grid-column:2; min-height:190px; }
+  .mealora-image-slot-tall { min-height:260px; }
+  .mealora-wide-slot { min-height:240px; padding:20px; }
+  .mealora-goal { margin-top:54px; }
 }
