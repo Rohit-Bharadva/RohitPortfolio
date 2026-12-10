@@ -1625,8 +1625,8 @@ main > section[class] {
     top: calc(100% + 8px);
     right: 0;
     left: auto;
-    width: 100vw;
-    max-width: 100vw;
+    width: calc(100vw - 32px);
+    max-width: none;
     left: 50%;
     right: auto;
     transform: translateX(-50%);
