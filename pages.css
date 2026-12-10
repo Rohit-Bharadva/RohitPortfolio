@@ -893,3 +893,62 @@
   .mealora-study .mealora-image-slot strong,
   .mealora-study .mealora-wide-slot strong { font-size: 13px; }
 }
+
+
+/* Numbered content indexes — circle treatment (section kickers excluded) */
+.mealora-study .mealora-problem-item > span,
+.mealora-study .mealora-feature-index {
+  width: 34px;
+  height: 34px;
+  min-width: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--line-2);
+  border-radius: 50%;
+  color: var(--ink);
+  background: transparent;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1;
+  padding: 0;
+}
+.mealora-study .mealora-problem-item {
+  align-items: flex-start;
+  gap: 16px;
+}
+.mealora-study .mealora-problem-item p {
+  font-size: 15px;
+  line-height: 1.8;
+}
+.mealora-study .mealora-feature-row {
+  grid-template-columns: 34px minmax(0, 1fr);
+  gap: 14px 20px;
+}
+.mealora-study .mealora-feature-index {
+  margin-top: 1px;
+}
+.mealora-study .mealora-feature-text h3 {
+  font-size: 18px;
+  line-height: 1.35;
+}
+.mealora-study .mealora-feature-text p {
+  font-size: 15px;
+  line-height: 1.8;
+}
+@media (max-width: 767px) {
+  .mealora-study .mealora-problem-item > span,
+  .mealora-study .mealora-feature-index {
+    width: 31px;
+    height: 31px;
+    min-width: 31px;
+    font-size: 10px;
+  }
+  .mealora-study .mealora-problem-item p,
+  .mealora-study .mealora-feature-text p {
+    font-size: 14px;
+  }
+  .mealora-study .mealora-feature-text h3 {
+    font-size: 17px;
+  }
+}
