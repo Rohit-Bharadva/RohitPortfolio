@@ -14,7 +14,30 @@
     .resume-toolbar { display:flex; align-items:center; justify-content:space-between; gap:20px; margin:0 0 22px; }
     .resume-toolbar h1 { font-size:clamp(25px,3vw,32px); font-weight:650; letter-spacing:-.04em; }
     .resume-actions { display:flex; align-items:center; gap:10px; }
-    .resume-format { height:42px; min-width:100px; padding:0 14px; border:1px solid var(--line); border-radius:999px; background:#f0f1f3; color:var(--ink); font:600 13px var(--font-body); cursor:pointer; }
+    .resume-format {
+      appearance:none;
+      -webkit-appearance:none;
+      height:42px;
+      min-width:112px;
+      padding:0 38px 0 16px;
+      border:1px solid transparent;
+      border-radius:999px;
+      background-color:#f0f1f3;
+      background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23383d42' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+      background-repeat:no-repeat;
+      background-position:right 13px center;
+      color:var(--ink);
+      font:650 13px var(--font-body);
+      cursor:pointer;
+      transition:background-color .2s ease,border-color .2s ease,box-shadow .2s ease;
+    }
+    .resume-format:hover { background-color:#e8eaed; }
+    .resume-format:focus-visible {
+      outline:none;
+      border-color:var(--accent);
+      box-shadow:0 0 0 3px rgba(61,90,251,.14);
+    }
+    .resume-format option { color:#202329; background:#fff; font-weight:500; }
     .resume-download { display:inline-flex; align-items:center; justify-content:center; gap:9px; height:42px; padding:0 18px; border:1px solid var(--ink); border-radius:999px; background:var(--ink); color:white; font:650 13px var(--font-body); cursor:pointer; transition:background .25s ease, transform .25s ease; }
     .resume-download:hover { background:var(--accent); border-color:var(--accent); transform:translateY(-1px); }
     .resume-download svg { width:15px; height:15px; }
@@ -96,8 +119,8 @@
         <h1>Resume</h1>
         <div class="resume-actions">
           <select class="resume-format" id="resumeFormat" aria-label="Download format">
+            <option value="pdf" selected>PDF</option>
             <option value="word">Word</option>
-            <option value="pdf">PDF</option>
           </select>
           <button class="resume-download" id="resumeDownload" type="button">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>
