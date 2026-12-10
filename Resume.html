@@ -203,39 +203,96 @@
       const resume = document.getElementById("resumeDocument");
       if (format === "pdf") {
         const downloadPdf = () => {
-          const options = {
-            margin: [10, 10, 10, 10],
-            filename: "Rohit-Bharadva-Resume.pdf",
-            image: { type: "jpeg", quality: 0.98 },
-            html2canvas: {
-              scale: 2,
-              useCORS: true,
-              backgroundColor: "#ffffff",
-              scrollY: 0
-            },
-            jsPDF: {
-              unit: "mm",
-              format: "a4",
-              orientation: "portrait"
-            },
-            pagebreak: { mode: ["css", "legacy"] }
-          };
-
           const button = document.getElementById("resumeDownload");
           const originalLabel = button.innerHTML;
           button.disabled = true;
           button.textContent = "Preparing PDF…";
 
-          window.html2pdf()
-            .set(options)
-            .from(resume)
-            .save()
+          // Render a clean, compact copy so the downloaded file is a single
+          // A4 page without the rounded card/border used in the webpage.
+          const exportSheet = resume.cloneNode(true);
+          exportSheet.style.cssText = [
+            "width:794px",
+            "max-width:none",
+            "box-sizing:border-box",
+            "padding:0",
+            "margin:0",
+            "border:0",
+            "border-radius:0",
+            "box-shadow:none",
+            "background:#fff",
+            "color:#292d32"
+          ].join(";");
+
+          const compactRules = {
+            ".resume-name": "font-size:27px;line-height:1.05;margin:0 0 3px",
+            ".resume-role": "font-size:14px;margin:0 0 6px",
+            ".resume-contact": "font-size:10px;gap:3px 7px;margin-bottom:10px",
+            ".resume-summary": "font-size:10.5px;line-height:1.3;margin:0 0 9px",
+            ".resume-section": "margin-top:9px",
+            ".resume-section h2": "font-size:11px;padding-bottom:3px;margin:0 0 5px",
+            ".resume-skills p": "font-size:10px;line-height:1.28;margin:3px 0",
+            ".resume-job": "margin:0 0 7px",
+            ".resume-job-heading": "font-size:10.5px;gap:3px 12px;margin-bottom:2px",
+            ".resume-job-note": "font-size:9.5px;margin:0 0 3px",
+            ".resume-sheet ul": "margin:2px 0 0 16px",
+            ".resume-sheet li": "font-size:9.7px;line-height:1.27;margin:1px 0",
+            ".resume-project": "margin:0 0 5px",
+            ".resume-project-title": "font-size:10.5px",
+            ".resume-education-line": "font-size:10px;gap:3px 10px",
+            ".resume-languages": "font-size:10px"
+          };
+
+          Object.entries(compactRules).forEach(([selector, rule]) => {
+            exportSheet.querySelectorAll(selector).forEach((element) => {
+              element.style.cssText += ";" + rule;
+            });
+          });
+
+          const exportHost = document.createElement("div");
+          exportHost.style.cssText = "position:fixed;left:-10000px;top:0;width:794px;background:#fff;z-index:-1";
+          exportHost.appendChild(exportSheet);
+          document.body.appendChild(exportHost);
+
+          const renderOptions = {
+            scale: 2,
+            useCORS: true,
+            backgroundColor: "#ffffff",
+            scrollY: 0,
+            windowWidth: 820
+          };
+
+          window.html2pdf().set({ html2canvas: renderOptions })
+            .from(exportSheet)
+            .toCanvas()
+            .get("canvas")
+            .then((canvas) => {
+              const JsPDF = window.jspdf && window.jspdf.jsPDF;
+              if (!JsPDF) throw new Error("PDF generator is unavailable.");
+
+              const pdf = new JsPDF({ unit: "mm", format: "a4", orientation: "portrait" });
+              const pageWidth = 210;
+              const pageHeight = 297;
+              const margin = 8;
+              const availableWidth = pageWidth - margin * 2;
+              const availableHeight = pageHeight - margin * 2;
+              const scale = Math.min(availableWidth / canvas.width, availableHeight / canvas.height);
+              const imageWidth = canvas.width * scale;
+              const imageHeight = canvas.height * scale;
+              const x = (pageWidth - imageWidth) / 2;
+              const y = margin;
+
+              pdf.addImage(canvas.toDataURL("image/jpeg", 0.98), "JPEG", x, y, imageWidth, imageHeight);
+              pdf.save("Rohit-Bharadva-Resume.pdf");
+            })
             .then(() => {
+              exportHost.remove();
               button.innerHTML = originalLabel;
               button.disabled = false;
             })
             .catch((error) => {
               console.error("Resume PDF download failed:", error);
+              exportHost.remove();
               button.innerHTML = originalLabel;
               button.disabled = false;
               alert("The PDF could not be generated. Please try again.");
