@@ -782,3 +782,54 @@
   .mealora-study .mealora-image-slot-tall { min-height: 240px; }
   .mealora-study .mealora-wide-slot { min-height: 220px; }
 }
+
+
+/* Mealora readability pass — comfortable body copy at every breakpoint */
+.mealora-study .mealora-deck { font-size: 17px; }
+.mealora-study .mealora-overview-grid p,
+.mealora-study .mealora-section-heading p,
+.mealora-study .mealora-feature-copy p,
+.mealora-study .mealora-goal-content p,
+.mealora-study .mealora-reflection-grid p {
+  font-size: 15px;
+  line-height: 1.85;
+}
+.mealora-study .mealora-problem-item p {
+  font-size: 14px;
+  line-height: 1.75;
+}
+.mealora-study .mealora-clean-list li {
+  font-size: 14px;
+  line-height: 1.7;
+}
+.mealora-study .mealora-feature-text p {
+  font-size: 14px;
+  line-height: 1.8;
+}
+.mealora-study .mealora-note,
+.mealora-study .mealora-disclaimer {
+  font-size: 11px;
+  line-height: 1.75;
+}
+.mealora-study .mealora-facts span { font-size: 11px; }
+.mealora-study .mealora-facts strong { font-size: 13px; }
+@media (max-width: 767px) {
+  .mealora-study .mealora-deck { font-size: 15px; }
+  .mealora-study .mealora-overview-grid p,
+  .mealora-study .mealora-section-heading p,
+  .mealora-study .mealora-feature-copy p,
+  .mealora-study .mealora-goal-content p,
+  .mealora-study .mealora-reflection-grid p {
+    font-size: 14px;
+    line-height: 1.8;
+  }
+  .mealora-study .mealora-problem-item p,
+  .mealora-study .mealora-clean-list li,
+  .mealora-study .mealora-feature-text p {
+    font-size: 13.5px;
+  }
+  .mealora-study .mealora-note,
+  .mealora-study .mealora-disclaimer { font-size: 10.5px; }
+  .mealora-study .mealora-facts span { font-size: 10px; }
+  .mealora-study .mealora-facts strong { font-size: 12px; }
+}
