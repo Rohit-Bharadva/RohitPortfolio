@@ -179,7 +179,55 @@
       const format = document.getElementById("resumeFormat").value;
       const resume = document.getElementById("resumeDocument");
       if (format === "pdf") {
-        window.print();
+        const downloadPdf = () => {
+          const options = {
+            margin: [10, 10, 10, 10],
+            filename: "Rohit-Bharadva-Resume.pdf",
+            image: { type: "jpeg", quality: 0.98 },
+            html2canvas: {
+              scale: 2,
+              useCORS: true,
+              backgroundColor: "#ffffff",
+              scrollY: 0
+            },
+            jsPDF: {
+              unit: "mm",
+              format: "a4",
+              orientation: "portrait"
+            },
+            pagebreak: { mode: ["css", "legacy"] }
+          };
+
+          const button = document.getElementById("resumeDownload");
+          const originalLabel = button.innerHTML;
+          button.disabled = true;
+          button.textContent = "Preparing PDF…";
+
+          window.html2pdf()
+            .set(options)
+            .from(resume)
+            .save()
+            .then(() => {
+              button.innerHTML = originalLabel;
+              button.disabled = false;
+            })
+            .catch((error) => {
+              console.error("Resume PDF download failed:", error);
+              button.innerHTML = originalLabel;
+              button.disabled = false;
+              alert("The PDF could not be generated. Please try again.");
+            });
+        };
+
+        if (typeof window.html2pdf === "function") {
+          downloadPdf();
+        } else {
+          const library = document.createElement("script");
+          library.src = "https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js";
+          library.onload = downloadPdf;
+          library.onerror = () => alert("PDF download library could not be loaded. Please check your internet connection and try again.");
+          document.head.appendChild(library);
+        }
         return;
       }
       const wordStyles = `<style>
