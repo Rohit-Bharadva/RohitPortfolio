@@ -1993,46 +1993,46 @@ main > section[class] {
   }
 
   .hero-profile-image {
-    width: 108px;
-    height: 108px;
+    width: 116px;
+    height: 116px;
     margin-bottom: -8px;
-    transform: translate(-9px, 15px);
+    transform: translate(-10px, 15px);
   }
 
   .hero-profile-info {
     padding: 0 0 10px 0;
-    transform: translateX(-19px);
+    transform: translateX(-21px);
   }
 
   .hero-profile-info h2 {
-    font-size: clamp(19px, 4.4vw, 22px);
+    font-size: clamp(21px, 5vw, 24px);
     white-space: nowrap;
   }
 
   .hero-profile-info p {
-    font-size: 13px;
+    font-size: 14.5px;
   }
 }
 
 @media (max-width: 400px) {
   .hero-profile-image {
-    width: 90px;
-    height: 90px;
+    width: 96px;
+    height: 96px;
     margin-bottom: -7px;
-    transform: translate(-7px, 12px);
+    transform: translate(-8px, 12px);
   }
 
   .hero-profile-info {
     padding-bottom: 8px;
-    transform: translateX(-14px);
+    transform: translateX(-16px);
   }
 
   .hero-profile-info h2 {
-    font-size: 17px;
+    font-size: 19px;
     letter-spacing: -0.045em;
   }
 
   .hero-profile-info p {
-    font-size: 12px;
+    font-size: 13.5px;
   }
 }
