@@ -207,77 +207,109 @@
         button.disabled = true;
         button.textContent = "Preparing PDF…";
 
-        const loadScript = (src, test) => new Promise((resolve, reject) => {
-          if (test()) return resolve();
-          const existing = document.querySelector('script[data-resume-lib="' + src + '"]');
+        const loadJsPDF = () => new Promise((resolve, reject) => {
+          if (window.jspdf && window.jspdf.jsPDF) return resolve();
+          const existing = document.querySelector('script[data-resume-lib="jspdf"]');
           if (existing) {
             existing.addEventListener("load", resolve, { once: true });
             existing.addEventListener("error", reject, { once: true });
             return;
           }
           const script = document.createElement("script");
-          script.src = src;
+          script.src = "https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js";
           script.async = true;
-          script.dataset.resumeLib = src;
+          script.dataset.resumeLib = "jspdf";
           script.onload = resolve;
-          script.onerror = () => reject(new Error("Could not load PDF download library."));
+          script.onerror = () => reject(new Error("Could not load the PDF text library."));
           document.head.appendChild(script);
         });
 
-        // Export the same resume layout users see on screen. Only remove
-        // the webpage card treatment; preserve typography, spacing and hierarchy.
-        const exportSheet = resume.cloneNode(true);
-        exportSheet.style.cssText = [
-          "width:1000px",
-          "max-width:none",
-          "box-sizing:border-box",
-          "padding:44px 46px 48px",
-          "margin:0",
-          "border:0",
-          "border-radius:0",
-          "box-shadow:none",
-          "background:#fff",
-          "color:#292d32"
-        ].join(";");
-
-        // Keep the original screen typography and spacing. The PDF renderer
-        // scales this complete layout proportionally onto one A4 page.
-        const exportHost = document.createElement("div");
-        exportHost.style.cssText = "position:fixed;left:-10000px;top:0;width:1000px;background:#fff;z-index:-1";
-        exportHost.appendChild(exportSheet);
-        document.body.appendChild(exportHost);
-
-        Promise.all([
-          loadScript("https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js", () => typeof window.html2canvas === "function"),
-          loadScript("https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js", () => !!(window.jspdf && window.jspdf.jsPDF))
-        ]).then(() => window.html2canvas(exportSheet, {
-          scale: 2,
-          useCORS: true,
-          backgroundColor: "#ffffff",
-          scrollX: 0,
-          scrollY: 0,
-          windowWidth: 1024
-        })).then(canvas => {
+        // Build a real, selectable text PDF from the resume's HTML content.
+        // No screenshot, canvas, or image is inserted into the PDF.
+        loadJsPDF().then(() => {
           const JsPDF = window.jspdf.jsPDF;
           const pdf = new JsPDF({ unit: "mm", format: "a4", orientation: "portrait" });
           const pageWidth = 210;
-          const pageHeight = 297;
-          const margin = 8;
-          const maxWidth = pageWidth - margin * 2;
-          const maxHeight = pageHeight - margin * 2;
-          const fit = Math.min(maxWidth / canvas.width, maxHeight / canvas.height);
-          const imageWidth = canvas.width * fit;
-          const imageHeight = canvas.height * fit;
-          const x = (pageWidth - imageWidth) / 2;
-          const y = margin;
+          const left = 14;
+          const right = 14;
+          const contentWidth = pageWidth - left - right;
+          const bottom = 284;
+          let y = 14;
 
-          pdf.addImage(canvas.toDataURL("image/jpeg", 0.98), "JPEG", x, y, imageWidth, imageHeight);
+          const write = (value, options = {}) => {
+            const {
+              size = 8.1, bold = false, color = [41, 45, 50],
+              gapBefore = 0, gapAfter = 1.1, indent = 0,
+              lineHeight = size * 0.43
+            } = options;
+            const text = String(value || "").replace(/\\s+/g, " ").trim();
+            if (!text) return;
+            pdf.setFont("helvetica", bold ? "bold" : "normal");
+            pdf.setFontSize(size);
+            pdf.setTextColor(...color);
+            const lines = pdf.splitTextToSize(text, contentWidth - indent);
+            const height = lines.length * lineHeight;
+            if (y + gapBefore + height > bottom) {
+              throw new Error("Resume content exceeds one A4 page.");
+            }
+            y += gapBefore;
+            pdf.text(lines, left + indent, y);
+            y += height + gapAfter;
+          };
+
+          const name = resume.querySelector(".resume-name")?.innerText || "Rohit Bharadva";
+          const role = resume.querySelector(".resume-role")?.innerText || "";
+          const contact = Array.from(resume.querySelectorAll(".resume-contact > *"))
+            .map(node => node.innerText.trim()).filter(Boolean).join("  |  ");
+          write(name, { size: 22, bold: true, color: [32, 42, 51], gapAfter: 1.2, lineHeight: 9.3 });
+          write(role, { size: 10.5, bold: true, color: [41, 75, 99], gapAfter: 2.2, lineHeight: 4.8 });
+          write(contact, { size: 7.1, color: [91, 101, 110], gapAfter: 4, lineHeight: 3.2 });
+
+          const summary = resume.querySelector(".resume-summary");
+          if (summary) write(summary.innerText, { size: 7.8, gapAfter: 2.5, lineHeight: 3.55 });
+
+          resume.querySelectorAll(".resume-section").forEach(section => {
+            const heading = section.querySelector("h2");
+            if (heading) {
+              y += 1.3;
+              pdf.setDrawColor(190, 199, 206);
+              pdf.setLineWidth(0.25);
+              pdf.line(left, y + 1.2, pageWidth - right, y + 1.2);
+              write(heading.innerText, { size: 9, bold: true, color: [41, 75, 99], gapBefore: 1.5, gapAfter: 1.3, lineHeight: 4 });
+            }
+
+            if (section.classList.contains("resume-skills")) {
+              section.querySelectorAll("p").forEach(p => write(p.innerText, { size: 7.4, gapAfter: 0.8, lineHeight: 3.35 }));
+              return;
+            }
+
+            section.querySelectorAll(".resume-job").forEach(job => {
+              const title = job.querySelector(".resume-job-heading strong")?.innerText || "";
+              const date = job.querySelector(".resume-job-date")?.innerText || "";
+              write(title + (date ? "  |  " + date : ""), { size: 8, bold: true, gapAfter: 0.5, lineHeight: 3.7 });
+              const note = job.querySelector(".resume-job-note");
+              if (note) write(note.innerText, { size: 7.1, color: [96, 105, 113], gapAfter: 0.7, lineHeight: 3.2 });
+              job.querySelectorAll("li").forEach(li => write("• " + li.innerText, { size: 7.35, indent: 2, gapAfter: 0.5, lineHeight: 3.35 }));
+            });
+
+            section.querySelectorAll(".resume-project").forEach(project => {
+              const title = project.querySelector(".resume-project-title");
+              if (title) write(title.innerText, { size: 7.8, bold: true, gapAfter: 0.4, lineHeight: 3.55 });
+              project.querySelectorAll("li").forEach(li => write("• " + li.innerText, { size: 7.3, indent: 2, gapAfter: 0.8, lineHeight: 3.3 }));
+            });
+
+            section.querySelectorAll(".resume-education-line, .resume-languages").forEach(node => {
+              write(node.innerText, { size: 7.6, gapAfter: 0.8, lineHeight: 3.45 });
+            });
+          });
+
           pdf.save("Rohit-Bharadva-Resume.pdf");
         }).catch(error => {
           console.error("Resume PDF download failed:", error);
-          alert("PDF download failed. Please check your internet connection and try again.");
+          alert(error.message === "Resume content exceeds one A4 page."
+            ? "The resume content does not fit on one A4 page yet. Please contact me to adjust the layout."
+            : "PDF download failed. Please check your internet connection and try again.");
         }).finally(() => {
-          exportHost.remove();
           button.innerHTML = originalLabel;
           button.disabled = false;
         });
