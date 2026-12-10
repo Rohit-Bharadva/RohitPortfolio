@@ -14,81 +14,96 @@
     <link rel="stylesheet" href="pages.css?v=responsive-20261210" />
     <link rel="icon" type="image/x-icon" href="images/R Logo.png" />
     <style>
-      .contact-editorial {
-        padding-top: clamp(76px, 10vw, 132px);
-        padding-bottom: clamp(76px, 9vw, 112px);
+      .contact-chat-page {
+        width:min(calc(100% - 40px), 760px);
+        margin:0 auto;
+        padding:clamp(54px,8vw,100px) 0 clamp(68px,9vw,110px);
       }
-      .contact-intro { max-width: 850px; margin: 0 auto; }
-      .contact-eyebrow {
-        display:flex; align-items:center; gap:10px; margin:0 0 28px;
-        color:var(--ink-3); font:600 10px var(--font-mono); letter-spacing:.14em;
+      .contact-chat-heading { margin-bottom:30px; }
+      .contact-chat-kicker {
+        display:flex; align-items:center; gap:9px; margin-bottom:16px;
+        color:var(--ink-3); font-size:10px; font-weight:700; letter-spacing:.13em;
+        text-transform:uppercase;
       }
-      .contact-eyebrow span { width:7px; height:7px; border-radius:50%; background:var(--accent); }
-      .contact-intro h1 {
-        margin:0; color:var(--ink); font-size:clamp(58px, 9vw, 112px);
-        font-weight:700; line-height:.98; letter-spacing:-.075em;
+      .contact-chat-kicker::before {
+        content:""; width:7px; height:7px; border-radius:50%; background:var(--accent);
       }
-      .contact-intro h1 span { color:var(--ink-3); }
-      .contact-lede {
-        max-width:510px; margin:26px 0 0; color:var(--ink-2);
-        font-size:clamp(15px, 1.5vw, 18px); line-height:1.8;
+      .contact-chat-heading h1 {
+        color:var(--ink); font-size:clamp(38px,6vw,62px); line-height:1.04;
+        letter-spacing:-.065em; font-weight:700;
       }
-      .contact-details {
-        display:grid; grid-template-columns:minmax(0,1.15fr) minmax(280px,.85fr);
-        gap:16px; max-width:1050px; margin:clamp(48px,7vw,82px) auto 0;
+      .contact-chat-heading h1 span { color:var(--ink-3); }
+      .contact-chat-window {
+        overflow:hidden; border:1px solid var(--line); border-radius:20px;
+        background:var(--surface); box-shadow:0 16px 50px rgba(20,22,27,.045);
       }
-      .contact-primary, .contact-secondary-card {
-        position:relative; display:flex; flex-direction:column; text-decoration:none;
-        border:1px solid var(--line); background:var(--surface, rgba(255,255,255,.025));
-        transition:border-color .25s ease, transform .25s ease, background .25s ease;
+      .contact-chat-topbar {
+        display:flex; align-items:center; justify-content:space-between; gap:14px;
+        padding:17px 21px; border-bottom:1px solid var(--line);
       }
-      .contact-primary {
-        min-height:270px; justify-content:space-between; padding:28px 30px;
-        border-radius:20px; background:var(--surface-2, rgba(255,255,255,.045));
+      .contact-chat-person { display:flex; align-items:center; gap:12px; min-width:0; }
+      .contact-chat-avatar {
+        display:grid; place-items:center; flex:0 0 40px; width:40px; height:40px;
+        border-radius:50%; background:var(--ink); color:#fff; font-size:13px; font-weight:700;
+        letter-spacing:-.04em;
       }
-      .contact-primary:hover, .contact-secondary-card[href]:hover {
-        border-color:var(--accent); transform:translateY(-3px);
+      .contact-chat-name { color:var(--ink); font-size:13px; font-weight:750; }
+      .contact-chat-status {
+        display:flex; align-items:center; gap:6px; margin-top:2px;
+        color:var(--ink-3); font-size:10px;
       }
-      .contact-card-top { display:flex; align-items:center; justify-content:space-between; }
-      .contact-index { color:var(--ink-3); font:600 9px var(--font-mono); letter-spacing:.12em; }
-      .contact-arrow { color:var(--accent); font-size:26px; line-height:1; }
-      .contact-card-label { margin-top:auto; color:var(--ink-3); font-size:12px; }
-      .contact-email {
-        display:block; margin-top:8px; color:var(--ink); font-size:clamp(18px,2.3vw,27px);
-        font-weight:650; letter-spacing:-.045em; overflow-wrap:anywhere;
+      .contact-chat-status::before {
+        content:""; width:6px; height:6px; border-radius:50%; background:#48a879;
       }
-      .contact-secondary { display:grid; grid-template-rows:1fr 1fr; gap:16px; }
-      .contact-secondary-card { min-height:127px; padding:22px 24px; border-radius:18px; }
-      .contact-secondary-title {
-        display:flex; align-items:center; justify-content:space-between; gap:10px;
-        margin-top:auto; color:var(--ink); font-size:17px; font-weight:650; letter-spacing:-.035em;
+      .contact-chat-topnote { color:var(--ink-3); font-size:10px; white-space:nowrap; }
+      .contact-chat-body {
+        display:flex; flex-direction:column; gap:18px; padding:30px clamp(18px,5vw,42px) 32px;
+        background:linear-gradient(180deg,#fff 0%,#fbfbfc 100%);
       }
-      .contact-secondary-title span { color:var(--accent); font-size:20px; }
-      .contact-secondary-note { margin-top:6px; color:var(--ink-3); font-size:11px; line-height:1.5; }
-      .contact-bottomline {
-        display:flex; align-items:center; justify-content:space-between; gap:18px;
-        max-width:1050px; margin:30px auto 0; padding-top:18px; border-top:1px solid var(--line);
-        color:var(--ink-3); font-size:12px;
+      .contact-chat-date {
+        align-self:center; color:var(--ink-3); font-size:9px; letter-spacing:.08em;
+        text-transform:uppercase;
       }
-      .contact-bottomline a { color:var(--ink); font-weight:700; text-decoration:none; }
-      .contact-bottomline a span { margin-left:5px; color:var(--accent); }
-      @media(max-width:767px) {
-        .contact-editorial { padding-top:54px; padding-bottom:62px; }
-        .contact-eyebrow { margin-bottom:22px; }
-        .contact-intro h1 { font-size:clamp(52px,13vw,76px); }
-        .contact-lede { margin-top:20px; font-size:14px; }
-        .contact-details { grid-template-columns:1fr; gap:12px; margin-top:38px; }
-        .contact-primary { min-height:210px; padding:22px; border-radius:16px; }
-        .contact-email { font-size:clamp(18px,5vw,24px); }
-        .contact-secondary { grid-template-rows:auto; grid-template-columns:1fr 1fr; gap:12px; }
-        .contact-secondary-card { min-height:142px; padding:17px; border-radius:15px; }
-        .contact-secondary-title { align-items:flex-start; font-size:14px; }
-        .contact-secondary-note { font-size:10px; }
-        .contact-bottomline { margin-top:22px; font-size:11px; }
+      .contact-chat-bubble {
+        max-width:86%; padding:15px 18px; border-radius:4px 16px 16px 16px;
+        background:var(--surface-2); color:var(--ink-2); font-size:13px; line-height:1.8;
       }
-      @media(max-width:390px) {
-        .contact-secondary { grid-template-columns:1fr; }
-        .contact-secondary-card { min-height:120px; }
+      .contact-chat-bubble strong { color:var(--ink); font-weight:700; }
+      .contact-chat-bubble.outgoing {
+        align-self:flex-end; border-radius:16px 4px 16px 16px;
+        background:var(--accent-tint); color:#3547bd;
+      }
+      .contact-chat-time { display:block; margin-top:7px; color:var(--ink-3); font-size:9px; text-align:right; }
+      .contact-chat-compose {
+        display:flex; align-items:center; justify-content:space-between; gap:14px;
+        padding:15px 18px; border-top:1px solid var(--line); background:#fff;
+      }
+      .contact-chat-placeholder { color:#a0a3ab; font-size:12px; }
+      .contact-chat-send {
+        display:inline-flex; align-items:center; justify-content:center; gap:9px;
+        min-height:42px; padding:0 17px; border-radius:999px;
+        background:var(--ink); color:#fff; font-size:11px; font-weight:700;
+        transition:background .2s ease, transform .2s ease;
+      }
+      .contact-chat-send:hover { background:var(--accent); transform:translateY(-1px); }
+      .contact-chat-send span { font-size:15px; }
+      .contact-chat-links {
+        display:flex; align-items:center; justify-content:space-between; gap:12px;
+        padding:18px 2px 0; color:var(--ink-3); font-size:11px;
+      }
+      .contact-chat-links a { color:var(--ink-2); font-weight:700; text-decoration:underline; text-underline-offset:3px; }
+      @media(max-width:600px) {
+        .contact-chat-page { width:calc(100% - 32px); padding-top:48px; }
+        .contact-chat-heading { margin-bottom:24px; }
+        .contact-chat-window { border-radius:16px; }
+        .contact-chat-topbar { padding:14px 15px; }
+        .contact-chat-topnote { font-size:9px; }
+        .contact-chat-body { gap:15px; padding:24px 15px; }
+        .contact-chat-bubble { max-width:94%; padding:13px 14px; font-size:12px; }
+        .contact-chat-compose { padding:12px; }
+        .contact-chat-placeholder { font-size:10px; }
+        .contact-chat-send { min-height:40px; padding:0 13px; font-size:10px; }
+        .contact-chat-links { align-items:flex-start; flex-direction:column; }
       }
     </style>
 
@@ -117,40 +132,51 @@
     </header>
 
     <main>
-      <section class="contact-editorial container">
-        <div class="contact-intro">
-          <p class="contact-eyebrow"><span></span> CONTACT / 01</p>
-          <h1>Have an idea?<br /><span>Let's talk.</span></h1>
-          <p class="contact-lede">Good work starts with a conversation. If you have a project, an opportunity, or just want to connect, my inbox is open.</p>
+      <section class="contact-chat-page">
+        <div class="contact-chat-heading">
+          <p class="contact-chat-kicker">A LITTLE HELLO GOES A LONG WAY</p>
+          <h1>Let's start a<br /><span>conversation.</span></h1>
         </div>
 
-        <div class="contact-details">
-          <a href="mailto:rohitbharadava15@gmail.com" class="contact-primary">
-            <div class="contact-card-top">
-              <span class="contact-index">01 / EMAIL</span>
-              <span class="contact-arrow" aria-hidden="true">↗</span>
+        <div class="contact-chat-window">
+          <div class="contact-chat-topbar">
+            <div class="contact-chat-person">
+              <div class="contact-chat-avatar">R.</div>
+              <div>
+                <p class="contact-chat-name">Rohit Bharadva</p>
+                <p class="contact-chat-status">Open to conversations</p>
+              </div>
             </div>
-            <span class="contact-card-label">The best way to reach me</span>
-            <span class="contact-email">rohitbharadava15@gmail.com</span>
-          </a>
+            <span class="contact-chat-topnote">Usually replies by email</span>
+          </div>
 
-          <div class="contact-secondary">
-            <a href="https://www.linkedin.com/in/rohit-bharadva-0b0139296" target="_blank" rel="noopener noreferrer" class="contact-secondary-card">
-              <span class="contact-index">02 / CONNECT</span>
-              <span class="contact-secondary-title">Find me on LinkedIn <span aria-hidden="true">↗</span></span>
-              <span class="contact-secondary-note">Professional updates and conversations</span>
-            </a>
-            <div class="contact-secondary-card contact-location">
-              <span class="contact-index">03 / BASED IN</span>
-              <span class="contact-secondary-title">Surat, India</span>
-              <span class="contact-secondary-note">Open to meaningful opportunities</span>
+          <div class="contact-chat-body">
+            <span class="contact-chat-date">A new conversation</span>
+            <div class="contact-chat-bubble">
+              Hey! I'm Rohit — a UI/UX designer who enjoys turning ideas into thoughtful digital experiences.
+              <span class="contact-chat-time">A little about me</span>
             </div>
+            <div class="contact-chat-bubble outgoing">
+              Nice to meet you. What would you like to talk about?
+              <span class="contact-chat-time">Your turn ↗</span>
+            </div>
+            <div class="contact-chat-bubble">
+              Have a project in mind, an opportunity to share, or just want to say hello? I'd love to hear from you.
+              <span class="contact-chat-time">No formalities needed</span>
+            </div>
+          </div>
+
+          <div class="contact-chat-compose">
+            <span class="contact-chat-placeholder">Your message starts here…</span>
+            <a class="contact-chat-send" href="mailto:rohitbharadava15@gmail.com?subject=Hello%20Rohit">
+              Say hello <span aria-hidden="true">↗</span>
+            </a>
           </div>
         </div>
 
-        <div class="contact-bottomline">
-          <span>Have something in mind?</span>
-          <a href="mailto:rohitbharadava15@gmail.com">Send me a note <span aria-hidden="true">↗</span></a>
+        <div class="contact-chat-links">
+          <span>Prefer another way?</span>
+          <span><a href="mailto:rohitbharadava15@gmail.com">Email</a> &nbsp;·&nbsp; <a href="https://www.linkedin.com/in/rohit-bharadva-0b0139296" target="_blank" rel="noopener noreferrer">LinkedIn</a> &nbsp;·&nbsp; Surat, India</span>
         </div>
       </section>
     </main>
