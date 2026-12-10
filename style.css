@@ -1609,6 +1609,26 @@ main > section[class] {
     padding: 0 18px;
     border-radius: 18px;
     gap: 16px;
+    position: relative;
+    isolation: isolate;
+    background: transparent;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  /* Keep the header's frosted glass on its own layer so the dropdown
+     can blur the page behind it independently. */
+  .site-header .nav-wrap::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border: 1px solid var(--line);
+    border-radius: inherit;
+    background: rgba(255, 255, 255, 0.72);
+    -webkit-backdrop-filter: blur(22px) saturate(150%);
+    backdrop-filter: blur(22px) saturate(150%);
+    pointer-events: none;
   }
 
   .brand {
