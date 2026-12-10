@@ -954,19 +954,7 @@
 }
 
 
-/* Add breathing room between the two columns in the problem grid */
+/* Mealora problem grid — no column gap */
 .mealora-study .mealora-problem-grid {
-  column-gap: 28px;
-}
-.mealora-study .mealora-problem-item:nth-child(even) {
-  padding-left: 28px;
-}
-@media (max-width: 767px) {
-  .mealora-study .mealora-problem-grid {
-    column-gap: 0;
-    row-gap: 0;
-  }
-  .mealora-study .mealora-problem-item:nth-child(even) {
-    padding-left: 0;
-  }
+  column-gap: 0;
 }
