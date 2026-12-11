@@ -975,7 +975,8 @@
   overflow: hidden;
 }
 .mealora-study .mealora-cover-image {
-  min-height: clamp(260px, 40vw, 470px);
+  min-height: clamp(300px, 44vw, 510px);
+  overflow: visible;
 }
 .mealora-study .mealora-cover-image > img {
   position: absolute;
@@ -986,5 +987,5 @@
   box-sizing: border-box;
   object-fit: contain;
   object-position: center;
-  transform: scale(1.45);
+  transform: scale(1.2);
 }
