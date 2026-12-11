@@ -989,3 +989,15 @@
   object-position: center;
   transform: none;
 }
+
+
+@media (max-width: 767px) {
+  .mealora-study .mealora-cover-image {
+    min-height: 360px;
+  }
+  .mealora-study .mealora-cover-image > img {
+    inset: 12px;
+    width: calc(100% - 24px);
+    height: calc(100% - 24px);
+  }
+}
