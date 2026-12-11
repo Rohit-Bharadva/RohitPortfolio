@@ -975,16 +975,16 @@
   overflow: hidden;
 }
 .mealora-study .mealora-cover-image {
-  min-height: clamp(320px, 48vw, 560px);
+  min-height: clamp(260px, 40vw, 470px);
 }
 .mealora-study .mealora-cover-image > img {
   position: absolute;
-  inset: 0;
+  inset: 20px;
   display: block;
-  width: 100%;
-  height: 100%;
-  padding: 6px;
+  width: calc(100% - 40px);
+  height: calc(100% - 40px);
   box-sizing: border-box;
   object-fit: contain;
   object-position: center;
+  transform: scale(1.45);
 }
