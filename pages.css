@@ -1184,3 +1184,69 @@
   .mealora-reference-section > h2 { margin-bottom: 16px; }
   .mealora-reference-final .mealora-reference-image { margin-bottom: 12px; }
 }
+
+
+/* Mealora typography scale refinement */
+.mealora-reference-layout {
+  font-size: 15px;
+}
+.mealora-reference-hero h1 {
+  font-size: clamp(40px, 4.6vw, 54px);
+  line-height: 1.08;
+}
+.mealora-reference-hero > p {
+  font-size: clamp(16px, 1.55vw, 19px);
+  line-height: 1.65;
+}
+.mealora-reference-facts span {
+  font-size: 10px;
+}
+.mealora-reference-facts strong {
+  font-size: 13px;
+}
+.mealora-reference-solution-grid h2 {
+  font-size: 19px;
+  line-height: 1.3;
+}
+.mealora-reference-solution-grid p,
+.mealora-reference-considerations p,
+.mealora-reference-process p {
+  font-size: 15px;
+  line-height: 1.65;
+}
+.mealora-reference-section > h2 {
+  font-size: 24px;
+  line-height: 1.2;
+}
+.mealora-reference-icon {
+  font-size: 22px;
+}
+.mealora-reference-considerations h3,
+.mealora-reference-process h3 {
+  font-size: 16px;
+  line-height: 1.4;
+}
+.mealora-reference-process-grid > article > span {
+  font-size: 14px;
+}
+@media (max-width: 760px) {
+  .mealora-reference-hero h1 { font-size: clamp(36px, 6vw, 46px); }
+  .mealora-reference-solution-grid h2 { font-size: 18px; }
+  .mealora-reference-section > h2 { font-size: 22px; }
+  .mealora-reference-solution-grid p,
+  .mealora-reference-considerations p,
+  .mealora-reference-process p { font-size: 14px; }
+}
+@media (max-width: 560px) {
+  .mealora-reference-hero h1 { font-size: clamp(32px, 8.5vw, 40px); }
+  .mealora-reference-hero > p { font-size: 15px; }
+  .mealora-reference-facts span { font-size: 9px; }
+  .mealora-reference-facts strong { font-size: 12px; }
+  .mealora-reference-solution-grid h2 { font-size: 18px; }
+  .mealora-reference-section > h2 { font-size: 21px; }
+  .mealora-reference-considerations h3,
+  .mealora-reference-process h3 { font-size: 16px; }
+  .mealora-reference-solution-grid p,
+  .mealora-reference-considerations p,
+  .mealora-reference-process p { font-size: 14px; line-height: 1.6; }
+}
