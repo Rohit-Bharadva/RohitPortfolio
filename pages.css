@@ -1271,3 +1271,83 @@
   flex: 1 1 0;
   min-width: 0;
 }
+
+
+/* Mealora process cards — match the supplied reference layout */
+.mealora-reference-process-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 26px;
+  row-gap: 26px;
+}
+.mealora-reference-process-grid > article {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 14px;
+  min-height: 258px;
+  padding: 18px 19px 19px;
+  border: 1px solid #e0e3e7;
+  border-radius: 29px;
+  background: #fff;
+  box-sizing: border-box;
+}
+.mealora-reference-process-grid > article > span {
+  display: block;
+  flex: 0 0 auto;
+  width: auto;
+  margin: 0 0 0 13px;
+  padding: 0;
+  color: #55585d;
+  font-family: var(--font-mono, monospace);
+  font-size: 17px;
+  line-height: 1.25;
+  font-weight: 700;
+  text-align: left;
+}
+.mealora-reference-process-grid > article > div {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 24px 18px;
+  border-radius: 20px;
+  background: #f5f6f8;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 12px;
+  box-sizing: border-box;
+}
+.mealora-reference-process-grid h3 {
+  margin: 0;
+  color: #202329;
+  font-size: 19px;
+  line-height: 1.35;
+  font-weight: 750;
+}
+.mealora-reference-process-grid p {
+  margin: 0;
+  color: #626873;
+  font-size: 18px;
+  line-height: 1.6;
+}
+@media (max-width: 760px) {
+  .mealora-reference-process-grid {
+    column-gap: 16px;
+    row-gap: 16px;
+  }
+  .mealora-reference-process-grid > article {
+    min-height: 0;
+    padding: 16px;
+    border-radius: 23px;
+  }
+  .mealora-reference-process-grid > article > div {
+    padding: 19px 16px;
+    border-radius: 16px;
+  }
+  .mealora-reference-process-grid h3 { font-size: 17px; }
+  .mealora-reference-process-grid p { font-size: 15px; }
+}
+@media (max-width: 560px) {
+  .mealora-reference-process-grid { grid-template-columns: 1fr; }
+  .mealora-reference-process-grid > article { padding: 16px; }
+  .mealora-reference-process-grid > article > span { margin-left: 10px; }
+}
