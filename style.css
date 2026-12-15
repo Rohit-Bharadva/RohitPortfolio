@@ -1117,17 +1117,12 @@ h3 {
   border-color: var(--ink);
   transform: translateY(-2px);
 }
-.footer-email-icon { width: 18px; height: 18px; }
+.footer-email-icon,
 .footer-linkedin-icon {
-  display: inline-grid;
+  display: block;
   width: 19px;
   height: 19px;
-  place-items: center;
-  font-family: Arial, sans-serif;
-  font-size: 18px;
-  line-height: 1;
-  font-weight: 800;
-  letter-spacing: -1.5px;
+  flex: 0 0 auto;
 }
 .footer-bottom {
   display: flex;
