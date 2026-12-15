@@ -13,6 +13,48 @@
     <link rel="stylesheet" href="style.css?v=hero-profile-mobile-20261210" />
     <link rel="stylesheet" href="pages.css?v=mealora-problem-grid-spacing-20261210" />
     <link rel="icon" type="image/x-icon" href="images/R Logo.png" />
+    <style>
+      /* Mealora — styling matched to the Framer case-study reference */
+      .mealora-reference-layout{--mealora-ink:#14161b;--mealora-muted:#565a66;--mealora-line:#e3e5ea;--mealora-blue:#3d5afb;--mealora-paper:#f5f6f8;color:var(--mealora-ink)}
+      .mealora-reference-shell{width:min(100%,960px);margin:0 auto;padding:46px 28px 88px;display:flex;flex-direction:column;gap:76px}
+      .mealora-reference-hero{display:flex;flex-direction:column;gap:22px}
+      .mealora-kicker,.mealora-section-heading>span,.mealora-card-index{font-size:10px;letter-spacing:.13em;font-weight:700;color:var(--mealora-blue)}
+      .mealora-reference-hero h1{max-width:780px;margin:0;font-size:clamp(42px,6vw,64px);line-height:1.06;letter-spacing:-.065em;font-weight:750}
+      .mealora-deck{max-width:740px;margin:0;color:var(--mealora-muted);font-size:18px;line-height:1.7}
+      .mealora-reference-facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:12px 0 10px}
+      .mealora-reference-facts>div{padding:16px;border:1px solid var(--mealora-line);border-radius:12px;background:#fff;display:flex;flex-direction:column;gap:9px}
+      .mealora-reference-facts span{font-size:9px;letter-spacing:.12em;color:#7b8190}.mealora-reference-facts strong{font-size:13px;line-height:1.45}
+      .mealora-reference-image{margin:0;overflow:hidden;border-radius:16px;background:#eceef2;padding:14px;display:flex;justify-content:center;align-items:center}
+      .mealora-reference-image img{display:block;width:100%;height:auto;max-height:none;object-fit:contain;border-radius:9px}
+      .mealora-reference-hero-image{min-height:360px;padding:18px}
+      .mealora-reference-hero-image img{width:min(100%,720px)}
+      .mealora-reference-section{display:flex;flex-direction:column;gap:24px}
+      .mealora-section-heading{display:flex;flex-direction:column;gap:10px}.mealora-section-heading h2{margin:0;font-size:clamp(26px,3.2vw,36px);line-height:1.16;letter-spacing:-.045em}
+      .mealora-overview-grid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);align-items:center;gap:34px}
+      .mealora-overview-grid>p,.mealora-section-intro{margin:0;color:var(--mealora-muted);font-size:15px;line-height:1.8}.mealora-overview-image{padding:12px}
+      .mealora-reference-solution-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+      .mealora-reference-solution-grid article{padding:26px;border:1px solid var(--mealora-line);border-radius:18px;background:#fff;display:flex;flex-direction:column;align-items:flex-start;gap:14px}
+      .mealora-reference-solution-grid h2{margin:0;font-size:21px;letter-spacing:-.035em}.mealora-reference-solution-grid p,.mealora-reference-considerations p,.mealora-reference-process-grid p,.mealora-outcome-grid p,.mealora-role-note p{margin:0;color:var(--mealora-muted);font-size:14px;line-height:1.75}
+      .mealora-reference-considerations{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+      .mealora-reference-considerations article{padding:24px;border:1px solid var(--mealora-line);border-radius:18px;background:#fff;display:flex;flex-direction:column;align-items:flex-start;gap:13px}
+      .mealora-icon{width:42px;height:42px;border-radius:12px;background:#f0f3ff;display:grid;place-items:center}.mealora-icon svg{width:22px;height:22px;fill:none;stroke:var(--mealora-blue);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+      .mealora-reference-considerations h3,.mealora-reference-process-grid h3,.mealora-outcome-grid h3,.mealora-role-note h3{margin:0;font-size:16px;line-height:1.4;letter-spacing:-.02em}
+      .mealora-reference-process-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+      .mealora-reference-process-grid article{display:grid;grid-template-columns:48px minmax(0,1fr);gap:16px;align-items:start;padding:22px 18px;border:1px solid var(--mealora-line);border-radius:16px;background:#fff}
+      .mealora-process-index{width:36px;height:36px;display:grid;place-items:center;border-radius:50%;background:#f0f3ff;color:var(--mealora-blue);font:600 12px 'Geist Mono',monospace}
+      .mealora-reference-process-grid article>div{display:flex;flex-direction:column;gap:8px}
+      .mealora-feature-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--mealora-line)}
+      .mealora-feature-list>div{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:center;padding:17px 10px;border-bottom:1px solid var(--mealora-line)}
+      .mealora-feature-list span,.mealora-outcome-grid article>span{font:600 11px 'Geist Mono',monospace;color:var(--mealora-blue)}.mealora-feature-list p{margin:0;font-size:14px;font-weight:600}
+      .mealora-visual-story{gap:20px}.mealora-visual-story .mealora-reference-image{padding:18px}
+      .mealora-reference-final .mealora-reference-image+ .mealora-reference-image{margin-top:2px}
+      .mealora-outcome-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+      .mealora-outcome-grid article{display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:22px 0;border-top:1px solid var(--mealora-line)}
+      .mealora-role-note{display:flex;flex-direction:column;gap:10px;padding:24px;border-radius:16px;background:#fff;border:1px solid var(--mealora-line)}
+      .mealora-project-navigation{display:flex;justify-content:space-between;gap:20px;padding-top:26px;border-top:1px solid var(--mealora-line)}.mealora-project-navigation a{color:var(--mealora-blue);font-size:13px;font-weight:600;text-decoration:none}.mealora-project-navigation a:last-child{color:var(--mealora-ink)}.mealora-project-navigation a:hover{text-decoration:underline}
+      @media(max-width:760px){.mealora-reference-shell{padding:34px 0 64px;gap:54px}.mealora-reference-hero{gap:18px}.mealora-reference-hero h1{font-size:clamp(38px,10vw,52px)}.mealora-deck{font-size:16px}.mealora-reference-facts{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.mealora-reference-facts>div{padding:13px}.mealora-reference-hero-image{min-height:0;padding:10px}.mealora-overview-grid{grid-template-columns:1fr;gap:20px}.mealora-reference-solution-grid,.mealora-reference-considerations,.mealora-reference-process-grid,.mealora-outcome-grid{grid-template-columns:1fr}.mealora-reference-solution-grid article,.mealora-reference-considerations article{padding:21px}.mealora-feature-list{grid-template-columns:1fr}.mealora-reference-process-grid article{grid-template-columns:42px minmax(0,1fr);padding:18px 14px}.mealora-project-navigation{flex-direction:column;gap:14px}.mealora-section-heading h2{font-size:28px}}
+    </style>
+
   </head>
 
   <body class="cs-body">
@@ -39,45 +81,56 @@
       <article id="mealora-content" class="project-content mealora-study mealora-reference-layout">
         <div class="mealora-reference-shell">
           <header class="mealora-reference-hero">
+            <p class="mealora-kicker">PRODUCT DESIGN / CASE STUDY</p>
             <h1>Plan meals and shop with clarity</h1>
-            <p>A meal-planning and grocery companion that connects recipes, shopping lists, pantry tracking and food budgets in one place.</p>
+            <p class="mealora-deck">A meal-planning and grocery companion that connects recipes, shopping lists, pantry tracking and food budgets in one place.</p>
             <div class="mealora-reference-facts">
               <div><span>PROJECT TYPE</span><strong>Self-initiated concept</strong></div>
-              <div><span>MY ROLE</span><strong>Product / UI/UX Designer</strong></div>
+              <div><span>MY ROLE</span><strong>UI/UX Designer</strong></div>
               <div><span>PLATFORM</span><strong>Mobile app</strong></div>
-              <div><span>DURATION</span><strong>Not specified</strong></div>
+              <div><span>DURATION</span><strong>3 Weeks</strong></div>
             </div>
             <figure class="mealora-reference-image mealora-reference-hero-image">
-              <img src="images/Mealora-01.png" alt="Mealora home and grocery shopping app screens" />
+              <img src="images/Mealora-01.png" alt="Mealora mobile app concept and interface overview" />
             </figure>
           </header>
 
+          <section class="mealora-reference-section mealora-overview">
+            <div class="mealora-section-heading"><span>01 / THE PROJECT</span><h2>A connected way to plan everyday meals</h2></div>
+            <div class="mealora-overview-grid">
+              <p>Mealora is a smart meal-planning and grocery-management concept that brings daily meal planning, recipe discovery, grocery shopping and pantry tracking into one app. It also explores AI-assisted planning and grocery-budget insights, connecting decisions about what to eat with what to buy.</p>
+              <figure class="mealora-reference-image mealora-overview-image"><img src="images/Mealora-Mockup.png" alt="Mealora mobile app screens presented in device mockups" /></figure>
+            </div>
+          </section>
+
           <section class="mealora-reference-solution-grid" aria-label="Problem and solution">
             <article>
+              <span class="mealora-card-index">02 / THE CHALLENGE</span>
               <h2>What are we solving?</h2>
               <p>Planning meals and managing groceries often means switching between separate tools and notes. Choosing recipes, checking ingredients, keeping track of pantry items and staying within budget can turn everyday decisions into a fragmented routine.</p>
             </article>
             <article>
+              <span class="mealora-card-index">03 / THE APPROACH</span>
               <h2>How did we solve it?</h2>
               <p>I developed a connected meal-planning concept that starts with personal preferences and moves through weekly planning, recipe discovery and grocery shopping. Pantry tracking helps users make use of what they already have, while AI-assisted suggestions and budget insights support better planning.</p>
             </article>
           </section>
 
           <section class="mealora-reference-section">
-            <h2>Key Consideration</h2>
+            <div class="mealora-section-heading"><span>04 / DESIGN PRINCIPLES</span><h2>Key considerations</h2></div>
             <div class="mealora-reference-considerations">
               <article>
-                <span class="mealora-reference-icon" aria-hidden="true">▤</span>
+                <span class="mealora-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5.5h16v13H4zM8 9h8M8 12h5M8 15h7"/></svg></span>
                 <h3>Personalize the starting point</h3>
                 <p>Use dietary needs, allergies, household size and cuisine preferences to shape the meal-planning experience.</p>
               </article>
               <article>
-                <span class="mealora-reference-icon" aria-hidden="true">♧</span>
+                <span class="mealora-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4zM7 9h10M7 12h6M7 15h8"/></svg></span>
                 <h3>Move from recipe to shopping list</h3>
                 <p>Connect selected recipes with ingredients and a checklist so planning can turn into action.</p>
               </article>
               <article>
-                <span class="mealora-reference-icon" aria-hidden="true">▣</span>
+                <span class="mealora-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 19V5h14v14zM8 15v-3m4 3V8m4 7v-5"/></svg></span>
                 <h3>Make pantry and budget visible</h3>
                 <p>Show what is already available and help users consider grocery spend before buying more.</p>
               </article>
@@ -85,32 +138,55 @@
           </section>
 
           <section class="mealora-reference-section mealora-reference-process">
-            <h2>The Process</h2>
+            <div class="mealora-section-heading"><span>05 / PROCESS</span><h2>From product scope to interface</h2></div>
             <div class="mealora-reference-process-grid">
-              <article><span>01</span><div><h3>Define the product scope</h3><p>Bring meal planning, recipe discovery, grocery shopping, pantry tracking and budget awareness into one concept.</p></div></article>
-              <article><span>02</span><div><h3>Map the connected journey</h3><p>Connect preferences to meal plans, recipes, shopping lists and pantry updates.</p></div></article>
-              <article><span>03</span><div><h3>Design the core app areas</h3><p>Develop the Home, My Meals, Shop, Pantry and Profile experiences in Figma.</p></div></article>
-              <article><span>04</span><div><h3>Make pantry and budget visible</h3><p>Align navigation, reusable interface patterns and AI-assisted planning concepts across the product.</p></div></article>
+              <article><span class="mealora-process-index">01</span><div><h3>Define the product scope</h3><p>Bring meal planning, recipe discovery, grocery shopping, pantry tracking and budget awareness into one concept.</p></div></article>
+              <article><span class="mealora-process-index">02</span><div><h3>Map the connected journey</h3><p>Connect preferences to meal plans, recipes, shopping lists and pantry updates.</p></div></article>
+              <article><span class="mealora-process-index">03</span><div><h3>Design the core app areas</h3><p>Develop the Home, My Meals, Shop, Pantry and Profile experiences in Figma.</p></div></article>
+              <article><span class="mealora-process-index">04</span><div><h3>Bring the system together</h3><p>Align navigation, reusable interface patterns and AI-assisted planning concepts across the product.</p></div></article>
             </div>
           </section>
 
-          <section class="mealora-reference-section mealora-reference-final">
-            <h2>Final Screens</h2>
-            <figure class="mealora-reference-image">
-              <img src="images/Mealora.png" alt="Mealora onboarding screens showing dietary preferences, meal frequency, allergies, household size and cuisine choices" />
-            </figure>
-            <figure class="mealora-reference-image">
-              <img src="images/Mealora 2.png" alt="Mealora final mobile app screens showing the home, recipe, grocery shop and product details" />
-            </figure>
-            <figure class="mealora-reference-image">
-              <img src="images/Mealora-Mockup.png" alt="Mealora meal planning and pantry management mobile app screens" />
-            </figure>
+          <section class="mealora-reference-section mealora-feature-section">
+            <div class="mealora-section-heading"><span>06 / CORE EXPERIENCE</span><h2>One app, connected essentials</h2></div>
+            <p class="mealora-section-intro">The experience brings the key parts of meal planning and grocery management into one connected flow.</p>
+            <div class="mealora-feature-list">
+              <div><span>01</span><p>Personalized onboarding</p></div>
+              <div><span>02</span><p>Weekly, fortnightly and monthly meal planning</p></div>
+              <div><span>03</span><p>AI meal planner</p></div>
+              <div><span>04</span><p>Recipe discovery</p></div>
+              <div><span>05</span><p>Grocery shop and checklist</p></div>
+              <div><span>06</span><p>Pantry inventory and expiry tracking</p></div>
+              <div><span>07</span><p>Subscription plans</p></div>
+              <div><span>08</span><p>Grocery budget insights</p></div>
+            </div>
           </section>
 
-          <div class="cs-next reveal">
-            <span>All case studies · Next project</span>
-            <h2 onclick="location.href='CaseStudy.html?project=car-rental'">Car Rental App &rarr;</h2>
-          </div>
+          <section class="mealora-reference-section mealora-visual-story">
+            <div class="mealora-section-heading"><span>07 / THE EXPERIENCE</span><h2>Designed around everyday decisions</h2></div>
+            <figure class="mealora-reference-image"><img src="images/Mealora-01.png" alt="Mealora app interface overview" /></figure>
+            <figure class="mealora-reference-image"><img src="images/Mealora 2.png" alt="Mealora recipe discovery, meal planning and grocery shopping screens" /></figure>
+          </section>
+
+          <section class="mealora-reference-section mealora-reference-final">
+            <div class="mealora-section-heading"><span>08 / FINAL DESIGN</span><h2>Final screens</h2></div>
+            <figure class="mealora-reference-image"><img src="images/Mealora-Mockup.png" alt="Mealora mobile application screens in device mockups" /></figure>
+            <figure class="mealora-reference-image"><img src="images/Mealora 2.png" alt="Mealora final mobile app screens" /></figure>
+          </section>
+
+          <section class="mealora-reference-section mealora-outcome">
+            <div class="mealora-section-heading"><span>09 / OUTCOME &amp; REFLECTION</span><h2>What the design brings together</h2></div>
+            <div class="mealora-outcome-grid">
+              <article><span>01</span><h3>What the design delivers</h3><p>A connected mobile product concept linking meal planning, recipe discovery, grocery shopping, pantry tracking and budget management.</p></article>
+              <article><span>02</span><h3>Project status</h3><p>Self-initiated design concept. No validated user outcomes, launch results or business metrics are documented.</p></article>
+            </div>
+            <div class="mealora-role-note"><h3>My role &amp; project context</h3><p>This was a self-initiated product / UI/UX design project. I explored the product concept, planned the app experience and developed the interface direction in Figma. The project describes a proposed feature set and design concept; it does not document formal user-research findings or launch results.</p></div>
+          </section>
+
+          <nav class="mealora-project-navigation" aria-label="Case study navigation">
+            <a href="Projects.html">← All case studies</a>
+            <a href="CaseStudy.html?project=car-rental">Next project: Car Rental App →</a>
+          </nav>
         </div>
       </article>
 
