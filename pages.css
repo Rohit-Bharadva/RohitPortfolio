@@ -1250,3 +1250,24 @@
   .mealora-reference-considerations p,
   .mealora-reference-process p { font-size: 14px; line-height: 1.6; }
 }
+
+
+/* Keep each process index beside its content, not stacked above it */
+.mealora-reference-process-grid > article {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 14px;
+}
+.mealora-reference-process-grid > article > span {
+  display: block;
+  flex: 0 0 28px;
+  width: 28px;
+  margin: 16px 0 0;
+  padding: 0;
+  text-align: center;
+}
+.mealora-reference-process-grid > article > div {
+  flex: 1 1 0;
+  min-width: 0;
+}
