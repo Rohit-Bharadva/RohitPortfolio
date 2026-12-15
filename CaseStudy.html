@@ -15,6 +15,17 @@
     <link rel="icon" type="image/x-icon" href="images/R Logo.png" />
 
     <style>
+      /* Match the case-study content width to the existing navigation width.
+         Navigation styles remain untouched. */
+      .mealora-reference-layout .mealora-reference-shell {
+        width: calc(100vw - var(--section-gutter) - var(--section-gutter));
+        max-width: none;
+        position: relative;
+        left: 50%;
+        transform: translateX(-50%);
+        box-sizing: border-box;
+      }
+
       /* Mealora type system — consistent hierarchy across the full case study */
       .mealora-reference-layout {
         font-family: "Manrope", sans-serif;
