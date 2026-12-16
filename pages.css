@@ -1351,3 +1351,12 @@
   .mealora-reference-process-grid > article { padding: 16px; }
   .mealora-reference-process-grid > article > span { margin-left: 10px; }
 }
+
+/* Keep the next-project panel aligned with the case-study content width. */
+.mealora-reference-layout .cs-next {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  margin-inline: 0;
+}
