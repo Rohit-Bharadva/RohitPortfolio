@@ -1360,3 +1360,105 @@
   box-sizing: border-box;
   margin-inline: 0;
 }
+
+/* Case studies — consistent mobile spacing and page gutters */
+@media (max-width: 767px) {
+  .mealora-reference-layout {
+    padding: 32px 0 0;
+  }
+
+  .mealora-reference-shell {
+    width: calc(100% - 40px);
+    max-width: 1012px;
+  }
+
+  .mealora-reference-hero h1 {
+    margin-bottom: 12px;
+  }
+
+  .mealora-reference-hero-image {
+    margin-bottom: 28px;
+  }
+
+  .mealora-reference-facts {
+    margin: 20px 0 24px;
+    gap: 10px;
+  }
+
+  .mealora-reference-section {
+    margin-bottom: 32px;
+  }
+
+  .mealora-reference-section > h2 {
+    margin-bottom: 14px;
+  }
+
+  .mealora-reference-solution-grid {
+    gap: 12px;
+    margin-bottom: 32px;
+  }
+
+  .mealora-reference-solution-grid > article,
+  .mealora-reference-considerations > article {
+    padding: 17px;
+    border-radius: 14px;
+  }
+
+  .mealora-reference-considerations {
+    gap: 12px;
+  }
+
+  .mealora-reference-process-grid {
+    gap: 12px;
+  }
+
+  .mealora-reference-process-grid > article {
+    padding: 14px;
+    border-radius: 18px;
+  }
+
+  .mealora-reference-process-grid > article > div {
+    padding: 17px 15px;
+  }
+
+  .mealora-reference-final .mealora-reference-image {
+    margin-bottom: 12px;
+    border-radius: 10px;
+  }
+
+  .mealora-reference-layout .cs-next {
+    margin-top: 32px;
+    padding: 24px 0 32px;
+  }
+}
+
+@media (max-width: 420px) {
+  .mealora-reference-layout {
+    padding-top: 26px;
+  }
+
+  .mealora-reference-shell {
+    width: calc(100% - 32px);
+  }
+
+  .mealora-reference-facts > div {
+    padding: 9px 10px;
+  }
+
+  .mealora-reference-solution-grid > article,
+  .mealora-reference-considerations > article {
+    padding: 15px;
+  }
+
+  .mealora-reference-process-grid > article {
+    padding: 12px;
+  }
+
+  .mealora-reference-process-grid > article > div {
+    padding: 15px 13px;
+  }
+
+  .mealora-reference-layout .cs-next {
+    padding-bottom: 28px;
+  }
+}
